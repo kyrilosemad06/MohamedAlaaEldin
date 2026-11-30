@@ -244,6 +244,12 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
  .panel-0 .ticker{margin-right:-3rem}
  .brand img{height:3.8rem}
 }
+/* hover-to-reveal label (clickable) */
+.siderail .tip{pointer-events:none;cursor:pointer;user-select:none;-webkit-user-select:none;transform-origin:100% 50%;transform:translate(12px,-50%) scale(.94);transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s}
+.siderail .tip::before{content:"";position:absolute;top:-.5rem;bottom:-.5rem;right:-1.2rem;width:1.2rem}
+.siderail a:hover .tip,.siderail a:focus-visible .tip{pointer-events:auto;opacity:1;transform:translate(0,-50%) scale(1)}
+.siderail a.active .tip{border-color:var(--gold-hi);color:var(--gold-hi);background:#16130a;font-weight:500;box-shadow:0 0 12px rgba(201,162,75,.3)}
+@media(prefers-reduced-motion:reduce){.siderail .tip{transition-duration:1ms}}
 @media(prefers-reduced-motion:reduce){.siderail .ind{transition-duration:1ms}}
 </style>
 </head>
