@@ -68,26 +68,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.93);backdr
 .btn.solid:hover{background:var(--gold-hi);border-color:var(--gold-hi)}
 .btn.line{color:var(--gold-hi)}
 .btn.line:hover{background:var(--gold);color:#0B0B0C}
-.screen{position:relative;margin:0 0 2.2rem}
-.screen img{width:100%;aspect-ratio:720/439;object-fit:cover;border:5px solid var(--gold);border-radius:8px;background:#000}
-.l3{position:absolute;inset-inline-start:-1rem;bottom:-1.6rem;max-width:88%;animation:l3in .9s 3.2s cubic-bezier(.2,.8,.2,1) both}
-.l3 b{display:block;background:#000;color:var(--text);font-weight:900;padding:.35rem 1rem;font-size:clamp(.95rem,2vw,1.15rem);border-inline-start:5px solid var(--gold)}
-.l3 span.role{display:block;background:var(--gold);color:#0B0B0C;font-weight:700;padding:.2rem 1rem;font-size:.92rem}
-@keyframes l3in{from{opacity:0;transform:translateX(calc(var(--dx,-1) * 2.5rem))}to{opacity:1;transform:none}}
-html[dir=rtl] .l3{--dx:1}
-@media(max-width:860px){.l3{inset-inline-start:.5rem}}
 
-/* ticker */
-.ticker{background:#000;color:var(--text);display:flex;align-items:stretch;overflow:hidden;border-block:1px solid var(--gold)}
-.ticker .tag{flex:none;background:var(--gold);color:#0B0B0C;font-weight:900;padding:.7rem 1.25rem;display:flex;align-items:center;position:relative;z-index:1}
-.ticker .view{overflow:hidden;flex:1;display:flex;align-items:center}
-.track{display:flex;width:max-content;animation:tick 38s linear infinite}
-html[dir=rtl] .track{animation-name:tick-rtl}
-.track span.i{padding-inline:1.6rem;white-space:nowrap;position:relative}
-.track span.i::after{content:"";position:absolute;inset-inline-end:-.2rem;top:50%;width:.45rem;height:.45rem;background:var(--gold);transform:translateY(-50%) rotate(45deg)}
-@keyframes tick{to{transform:translateX(-50%)}}
-@keyframes tick-rtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
-@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;padding-block:.5rem}.track .dup{display:none}.l3{animation:none}html{scroll-behavior:auto}}
 
 /* about */
 .about .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,5vw,4rem)}
@@ -171,13 +152,8 @@ header.top .wrap{width:min(1400px,100% - 2rem)}
 .panel h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1.5rem}
 .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
-.screen img{height:auto}
 .panel .lead{max-width:34rem;color:var(--muted);font-size:1.05rem;line-height:1.75;margin-bottom:1rem}
-.panel dl.facts{margin-bottom:1.25rem}
-.panel dl.facts div{padding:.32rem 0}
 .panel .cta .btn{min-height:2.6rem}
-.panel-0{padding-bottom:0}
-.panel-0 .ticker{margin-top:1.5rem}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem}
 .card{background:var(--bg2);border-top:2px solid var(--gold);padding:1.25rem 1.25rem 1.4rem}
 .card h3{font-size:1.25rem;font-weight:700}
@@ -211,12 +187,10 @@ body{font-size:1.25rem;line-height:1.8}
 .panel h2{font-size:clamp(2.2rem,3.6vw,3.2rem);margin-bottom:1.4rem}
 .panel .lead{font-size:1.25rem}
 .panel .inner{width:min(1100px,100% - 9rem)}
-.l3 b{font-size:1.4rem}.l3 span.role{font-size:1.1rem}
 .org{font-size:1.2rem}.when{font-size:1.15rem}.card h3{font-size:1.5rem}.sub{font-size:1.45rem}
 .courses small,.thumbs figcaption,.certs figcaption{font-size:1.1rem}
 .pill{font-size:1.1rem}.btn{font-size:1.2rem}.link{font-size:1.2rem}
 .soon h2{font-size:clamp(2.8rem,6vw,5rem)}.soon p{font-size:1.3rem}
-.ticker .tag,.track span.i{font-size:1.2rem}
 .gal img{height:clamp(90px,22vh,200px)}
 header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,100% - 2rem)}
 .brand{display:flex;align-items:center;margin-inline-end:auto}
@@ -225,7 +199,7 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
 .lang svg{width:1.7rem;height:1.7rem;flex:none;transition:transform .35s}
 .lang:hover{background:var(--gold);color:#0B0B0C;box-shadow:0 0 0 4px rgba(201,162,75,.18)}
 .lang:hover svg{transform:rotate(30deg)}
-.siderail{position:fixed;right:max(1rem,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;direction:ltr;--step:2.9rem;--ai:0;padding:.5rem .4rem;border-radius:999px;background:rgba(20,20,21,.55);border:1px solid rgba(201,162,75,.28);backdrop-filter:blur(8px);transition:background .25s,border-color .25s}
+.siderail{position:relative;display:flex;flex-direction:column;direction:ltr;--step:2.9rem;--ai:0;padding:.5rem .4rem;border-radius:999px;background:rgba(20,20,21,.55);border:1px solid rgba(201,162,75,.28);backdrop-filter:blur(8px);transition:background .25s,border-color .25s}
 .siderail:hover,.siderail:focus-within{background:rgba(12,12,13,.9);border-color:rgba(201,162,75,.65)}
 .siderail .ind{position:absolute;left:calc(.4rem + .4rem);top:calc(.5rem + (var(--step) - 2rem)/2);width:1.1rem;height:2rem;border-radius:999px;background:rgba(201,162,75,.16);border:1px solid var(--gold);box-shadow:0 0 14px rgba(201,162,75,.5);transform:translateY(calc(var(--ai) * var(--step)));transition:transform 550ms cubic-bezier(.77,0,.175,1);pointer-events:none}
 .siderail a{position:relative;display:grid;place-items:center;width:1.9rem;height:var(--step);border-radius:999px;text-decoration:none}
@@ -237,11 +211,10 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
 .siderail a:hover .tip,.siderail a:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
 @media(max-width:1100px){.panel .inner{width:min(1100px,100% - 8rem)}}
 @media(max-width:700px){
- .siderail{--step:2.5rem;right:.3rem;padding:.4rem .25rem}
+ .siderail{--step:2.5rem;padding:.4rem .25rem}
  .siderail a{width:1.6rem}.siderail .ind{left:calc(.25rem + .25rem);width:1rem}
  .panel{padding-right:3rem}
  .panel .inner{width:min(1100px,100% - 1.6rem)}
- .panel-0 .ticker{margin-right:-3rem}
  .brand img{height:3.8rem}
 }
 /* hover-to-reveal label (clickable) */
@@ -266,44 +239,94 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
 }
 @media(prefers-reduced-motion:reduce){.siderail .scrubtip{transition-duration:1ms}}
 @media(prefers-reduced-motion:reduce){.siderail .ind{transition-duration:1ms}}
+
+/* ===== v2: header, dock, about, cinematic video showcase ===== */
+header.top .wrap{justify-content:center}
+.brand{margin:0}
+.sidedock{position:fixed;right:max(1rem,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+@media(max-width:700px){.sidedock{right:.3rem}}
+.lang{width:3.2rem;height:3.2rem;padding:0;gap:0;justify-content:center;border-radius:50%;background:rgba(20,20,21,.55);backdrop-filter:blur(8px)}
+.lang .lbl{display:none}
+.lang svg{width:1.8rem;height:1.8rem}
+.about-grid{align-items:center}
+.about-copy{min-width:0}
+.facts-grid{list-style:none;padding:0;margin:0 0 1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.fact{display:flex;align-items:center;gap:.8rem;padding:.6rem .8rem;background:linear-gradient(180deg,rgba(201,162,75,.08),rgba(201,162,75,.02));border:1px solid var(--line);border-radius:12px;transition:border-color .2s}
+.fact:hover{border-color:var(--gold)}
+.fact.wide{grid-column:1/-1}
+.fact .ic{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.5);color:var(--gold-hi)}
+.fact .ic svg{width:1.4rem;height:1.4rem}
+.fact .tx{display:flex;flex-direction:column;min-width:0;line-height:1.45}
+.fact small{color:var(--gold);font-size:1rem;font-weight:500}
+.fact b{font-weight:500;font-size:1.1rem;overflow-wrap:anywhere}
+.fact a{text-decoration:none}.fact a:hover{color:var(--gold-hi)}
+.portrait{position:relative;margin:0 auto;height:min(calc(100dvh - var(--hh,5rem) - 5rem),40rem);aspect-ratio:4/5;max-width:100%;border-radius:999px 999px 1.4rem 1.4rem;overflow:hidden;border:1px solid rgba(201,162,75,.55);background:radial-gradient(ellipse 72% 58% at 50% 36%,rgba(232,203,124,.45) 0%,rgba(201,162,75,.17) 48%,transparent 78%),linear-gradient(180deg,#1c1811,#0d0d0e);box-shadow:0 0 70px rgba(201,162,75,.2),0 30px 60px rgba(0,0,0,.55)}
+.portrait::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,rgba(11,11,12,.8));pointer-events:none}
+.portrait img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:108%;max-width:none;height:auto;filter:drop-shadow(0 0 14px rgba(232,203,124,.38)) drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+@media(max-width:860px){.portrait{height:auto;width:min(100%,22rem);order:-1}}
+@media(max-width:520px){.facts-grid{grid-template-columns:1fr}}
+
+.cine{--sh:clamp(16rem,calc(100dvh - var(--hh,5rem) - 15rem),38rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,20rem);gap:1.5rem;align-items:start}
+.stagecol{min-width:0}
+.stage,.nowbar{width:min(100%,calc(var(--sh) * 1.261));margin-inline:auto}
+.stage{position:relative;aspect-ratio:908/720;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(201,162,75,.45);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 50px rgba(201,162,75,.13)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block;transition:opacity .25s ease,transform .4s ease}
+.stage.swap video{opacity:0;transform:scale(1.025)}
+.nowbar{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.8rem}
+.nowbar h3{font-size:1.35rem;font-weight:700}
+.nowbar span#cvn{color:var(--muted);font-size:1.05rem;white-space:nowrap}
+.cine-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:.6rem;max-height:var(--sh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;padding-inline-end:.3rem}
+.clip{display:flex;align-items:center;gap:.85rem;width:100%;padding:.45rem;border-radius:12px;border:1px solid transparent;background:rgba(255,255,255,.025);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.clip:hover{border-color:rgba(201,162,75,.5);background:rgba(201,162,75,.07)}
+.clip[aria-current=true]{border-color:var(--gold);background:rgba(201,162,75,.13);box-shadow:0 0 22px rgba(201,162,75,.2)}
+.clip .th{position:relative;flex:none;width:7rem;aspect-ratio:908/720;border-radius:8px;overflow:hidden;background:#000}
+.clip .th img{width:100%;height:100%;object-fit:cover}
+.clip .dur{position:absolute;inset-inline-end:.3rem;bottom:.3rem;direction:ltr;background:rgba(0,0,0,.78);color:var(--text);padding:0 .4rem;border-radius:4px;font-size:.95rem;line-height:1.5}
+.clip .meta{min-width:0}
+.clip b{display:block;font-weight:500;line-height:1.5}
+.cards-after{margin-top:2.5rem}
+@media(max-width:860px){
+ .cine{grid-template-columns:1fr}
+ .stage,.nowbar{width:100%}
+ .cine-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:.2rem .1rem .7rem}
+ .cine-list li{flex:none;width:9.5rem;scroll-snap-align:start}
+ .clip{flex-direction:column;align-items:stretch;gap:.4rem;padding:.4rem;height:100%}
+ .clip .th{width:100%}
+ .clip b{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.stage video{transition:none}}
 </style>
 </head>
 <body>
 <div id="splash" role="presentation"><img src="assets/logo.png" width="1100" height="671" alt="محمد علاء الدين"></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#p-about"><img src="assets/logo-light.png" width="700" height="427" alt="شعار محمد علاء الدين" data-alt-ar="شعار محمد علاء الدين" data-alt-en="Mohamed Alaa Eldin logo"></a>
-  <button id="lang" class="lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lbl">English</span></button>
 </div></header>
-<nav class="siderail" id="side" aria-label="Sections"><span class="ind" aria-hidden="true"></span><span class="scrubtip" aria-hidden="true"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-media" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></span></a><a href="#p-lecturer" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></span></a><a href="#p-music" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
+<div class="sidedock"><nav class="siderail" id="side" aria-label="Sections"><span class="ind" aria-hidden="true"></span><span class="scrubtip" aria-hidden="true"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-media" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></span></a><a href="#p-lecturer" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></span></a><a href="#p-music" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
+<button id="lang" class="lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lbl">English</span></button></div>
 <div class="viewport"><main class="rail" id="rail">
 <section class="panel panel-0" id="p-about" aria-label="نبذة عامة"><div class="inner about-grid">
-<div>
+<div class="about-copy">
   <h1><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></h1>
   <p class="lead"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة بخبرة واسعة في الصحافة وتنظيم الفعاليات واستراتيجيات التسويق وإدارة الفروع. أجمع بين مهارات التواصل والقيادة والتفكير الإبداعي، وأتكيّف بسهولة مع بيئات العمل السريعة.</span><span class="en" lang="en">A media and public relations specialist with wide experience in journalism, event planning, marketing strategy and branch operations. I bring strong communication and leadership skills, creative thinking, and the ability to adapt in fast-moving environments.</span></p>
-  <dl class="facts">
-    <div><dt><span class="ar" lang="ar">المقر</span><span class="en" lang="en">Based in</span></dt><dd><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></dd></div>
-    <div><dt><span class="ar" lang="ar">اللغات</span><span class="en" lang="en">Languages</span></dt><dd><span class="ar" lang="ar">العربية (لغة أم) · الإنجليزية (جيد)</span><span class="en" lang="en">Arabic (native), English (good)</span></dd></div>
-    <div><dt><span class="ar" lang="ar">رخصة القيادة</span><span class="en" lang="en">Driving license</span></dt><dd><span class="ar" lang="ar">خاصة (سارية)</span><span class="en" lang="en">Private (valid)</span></dd></div>
-    <div><dt><span class="ar" lang="ar">الهوايات</span><span class="en" lang="en">Hobbies</span></dt><dd><span class="ar" lang="ar">السفر، الرياضة، الغناء</span><span class="en" lang="en">Traveling, sports, singing</span></dd></div>
-    <div><dt><span class="ar" lang="ar">الهاتف</span><span class="en" lang="en">Phone</span></dt><dd><a class="ltr" href="tel:+201026281654">+20 102 628 1654</a></dd></div>
-    <div><dt><span class="ar" lang="ar">البريد</span><span class="en" lang="en">Email</span></dt><dd><a class="ltr" href="mailto:Mo7md1234za@gmail.com">Mo7md1234za@gmail.com</a></dd></div>
-  </dl>
+  <ul class="facts-grid"><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="tx"><small><span class="ar" lang="ar">المقر</span><span class="en" lang="en">Based in</span></small><b><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span class="tx"><small><span class="ar" lang="ar">رخصة القيادة</span><span class="en" lang="en">Driving license</span></small><b><span class="ar" lang="ar">خاصة (سارية)</span><span class="en" lang="en">Private (valid)</span></b></span></li><li class="fact wide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span class="tx"><small><span class="ar" lang="ar">اللغات</span><span class="en" lang="en">Languages</span></small><b><span class="ar" lang="ar">العربية (لغة أم) · الإنجليزية (جيد)</span><span class="en" lang="en">Arabic (native), English (good)</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><span class="tx"><small><span class="ar" lang="ar">الهوايات</span><span class="en" lang="en">Hobbies</span></small><b><span class="ar" lang="ar">السفر، الرياضة، الغناء</span><span class="en" lang="en">Traveling, sports, singing</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="tx"><small><span class="ar" lang="ar">الهاتف</span><span class="en" lang="en">Phone</span></small><b><a class="ltr" href="tel:+201026281654">+20 102 628 1654</a></b></span></li><li class="fact wide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="tx"><small><span class="ar" lang="ar">البريد</span><span class="en" lang="en">Email</span></small><b><a class="ltr" href="mailto:Mo7md1234za@gmail.com">Mo7md1234za@gmail.com</a></b></span></li></ul>
   <div class="cta">
     <a class="btn solid" href="https://wa.me/201026281654" target="_blank" rel="noopener"><span class="ar" lang="ar">راسلني على واتساب</span><span class="en" lang="en">Message me on WhatsApp</span></a>
     <a class="btn line" href="https://www.linkedin.com/in/mohammed-alaa-a08548279" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </div>
-<figure class="screen">
-  <img src="assets/hero-tv.jpg" width="720" height="439" alt="محمد علاء الدين في ظهور تليفزيوني" data-alt-ar="محمد علاء الدين في ظهور تليفزيوني" data-alt-en="Mohamed Alaa Eldin during a television appearance" fetchpriority="high">
-  <figcaption class="l3"><b><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></b><span class="role"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة</span><span class="en" lang="en">Media &amp; PR Specialist</span></span></figcaption>
-</figure>
-</div>
-<div class="ticker" role="presentation"><div class="tag"><span class="ar" lang="ar">الملف المهني</span><span class="en" lang="en">Profile</span></div>
-<div class="view"><div class="track" aria-hidden="true"><span class="i"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span></div></div></div>
-</section>
+<figure class="portrait"><img src="assets/portrait.png" width="453" height="481" alt="محمد علاء الدين جلال طه" data-alt-ar="محمد علاء الدين جلال طه" data-alt-en="Mohamed Alaa Eldin Galal Taha" fetchpriority="high"></figure>
+</div></section>
 <section class="panel" id="p-media" aria-label="الصحافة والإعلام"><div class="inner">
 <h2><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></h2>
-<div class="cards">
+<div class="cine">
+<div class="stagecol">
+<div class="stage"><video id="cv" controls playsinline preload="none" src="assets/videos/clip-1.mp4" poster="assets/videos/clip-1.jpg"></video></div>
+<div class="nowbar"><h3 id="cvt"><span class="ar" lang="ar">فيديو 1</span><span class="en" lang="en">Video 1</span></h3><span id="cvn" dir="ltr">1 / 6</span></div>
+</div>
+<ul class="cine-list" id="cl" aria-label="Playlist"></ul>
+</div>
+<div class="cards cards-after">
 <article class="card"><h3><span class="ar" lang="ar">صحفي</span><span class="en" lang="en">Journalist</span></h3><div class="org"><span class="ar" lang="ar">العمل الصحفي</span><span class="en" lang="en">Print and event journalism</span></div><ul><li><span class="ar" lang="ar">كتابة وتحرير المحتوى الصحفي والتحقيقات.</span><span class="en" lang="en">Wrote and edited news content and investigative reports.</span></li><li><span class="ar" lang="ar">تغطية الفعاليات والمناسبات المختلفة.</span><span class="en" lang="en">Covered a wide range of events and occasions.</span></li></ul></article>
 <article class="card"><h3><span class="ar" lang="ar">مدير العلاقات العامة</span><span class="en" lang="en">PR Manager</span></h3><div class="org"><span class="ar" lang="ar">جريدة الشرق المصرية</span><span class="en" lang="en">Al-Sharq Egyptian Newspaper</span></div><ul><li><span class="ar" lang="ar">بناء العلاقات الإعلامية والعامة.</span><span class="en" lang="en">Built media and public relationships.</span></li><li><span class="ar" lang="ar">تنظيم الفعاليات الصحفية ووضع استراتيجيات العلاقات العامة.</span><span class="en" lang="en">Organized press events and developed PR strategies.</span></li></ul></article>
 <article class="card"><h3><span class="ar" lang="ar">المدير التنفيذي</span><span class="en" lang="en">Executive Director</span></h3><div class="org"><span class="ar" lang="ar">جريدة الوسيط الدولية الإعلانية</span><span class="en" lang="en">Al-Waseet International Advertising Newspaper</span></div><ul><li><span class="ar" lang="ar">الإشراف على العمل التحريري وخطط التسويق.</span><span class="en" lang="en">Oversaw editorial operations and marketing plans.</span></li><li><span class="ar" lang="ar">إدارة عملاء الإعلانات وضمان جودة المحتوى.</span><span class="en" lang="en">Managed advertising clients and kept content quality high.</span></li></ul></article>
@@ -372,7 +395,7 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
     root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
     document.title=D[l].t;
     document.querySelector('meta[name=description]').content=D[l].d;
-    btn.querySelector(".lbl").textContent=D[l].btn;btn.setAttribute('aria-label',D[l].al);
+    btn.querySelector(".lbl").textContent=D[l].btn;btn.setAttribute('aria-label',D[l].al);btn.title=D[l].al;
     document.getElementById('lbclose').textContent=D[l].close;
     document.querySelectorAll('[data-alt-'+l+']').forEach(function(e){e.alt=e.getAttribute('data-alt-'+l)});
     if(save){try{localStorage.setItem('lang',l)}catch(e){}
@@ -429,6 +452,7 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
       else a.removeAttribute('aria-current');
     });
     if(push!==false){try{history.replaceState(null,'','#'+panels[i].id)}catch(e){}}
+    var cv=document.getElementById('cv');if(cv&&panels[i].id!=='p-media')cv.pause();
     if(prev!==i){setTimeout(function(){panels[prev].scrollTop=0},750)}
   }
   links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.getAttribute('data-i'))})});
@@ -436,14 +460,14 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
   window.addEventListener('hashchange',function(){go(fromHash(),false)});
   go(fromHash(),false);
   document.addEventListener('keydown',function(e){
-    if(lb.open||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(lb.open||e.altKey||e.ctrlKey||e.metaKey||(e.target.closest&&e.target.closest('video')))return;
     var rtl=root.dir==='rtl';
     if(e.key==='ArrowRight')go(idx+(rtl?-1:1));
     else if(e.key==='ArrowLeft')go(idx+(rtl?1:-1));
   });
   var sx=0,sy=0,tracking=false;
   document.addEventListener('touchstart',function(e){
-    if(lb.open||e.target.closest('nav')||e.touches.length!==1){tracking=false;return}
+    if(lb.open||e.target.closest('nav,.sidedock,.cine-list,video')||e.touches.length!==1){tracking=false;return}
     tracking=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
   },{passive:true});
   document.addEventListener('touchend',function(e){
@@ -508,6 +532,28 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
     ind.addEventListener('dragstart',function(e){e.preventDefault()});
   })();
 
+})();
+(function(){
+  var C=[[44,'فيديو 1','Video 1'],[32,'فيديو 2','Video 2'],[84,'فيديو 3','Video 3'],[19,'فيديو 4','Video 4'],[16,'فيديو 5','Video 5'],[32,'فيديو 6','Video 6']];
+  var v=document.getElementById('cv'),stage=v.parentNode,list=document.getElementById('cl'),
+      tt=document.getElementById('cvt'),tn=document.getElementById('cvn'),cur=0,timer=0;
+  function fmt(d){return Math.floor(d/60)+':'+('0'+d%60).slice(-2)}
+  list.innerHTML=C.map(function(c,i){var n=i+1;
+    return '<li><button class="clip" type="button" data-i="'+i+'"'+(i?'':' aria-current="true"')+'><span class="th"><img src="assets/videos/clip-'+n+'-t.jpg" alt="" loading="lazy" width="360" height="285"><span class="dur">'+fmt(c[0])+'</span></span><span class="meta"><b><span class="ar" lang="ar">'+c[1]+'</span><span class="en" lang="en">'+c[2]+'</span></b></span></button></li>'}).join('');
+  var btns=[].slice.call(list.querySelectorAll('.clip'));
+  function sel(i,play){
+    if(i===cur)return;cur=i;var n=i+1;
+    btns.forEach(function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    tt.querySelector('.ar').textContent=C[i][1];tt.querySelector('.en').textContent=C[i][2];tn.textContent=n+' / '+C.length;
+    v.pause();stage.classList.add('swap');clearTimeout(timer);
+    timer=setTimeout(function(){
+      v.poster='assets/videos/clip-'+n+'.jpg';v.src='assets/videos/clip-'+n+'.mp4';v.load();
+      stage.classList.remove('swap');
+      if(play){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    },260);
+  }
+  btns.forEach(function(b,i){b.addEventListener('click',function(){sel(i,true)})});
+  v.addEventListener('ended',function(){if(cur<C.length-1)sel(cur+1,true)});
 })();
 </script>
 </body>
