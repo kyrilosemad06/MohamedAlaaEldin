@@ -53,12 +53,8 @@ section{padding-block:clamp(3rem,7vw,5.5rem)}
 header.top{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--gold)}
 .top .wrap{display:flex;align-items:center;gap:1.25rem;min-height:4rem;flex-wrap:wrap;padding-block:.4rem}
 .brand{font-weight:900;color:var(--gold-hi);text-decoration:none;font-size:1.1rem;margin-inline-end:auto}
-nav{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none}
-nav a{text-decoration:none;font-size:.95rem;color:var(--muted);white-space:nowrap;padding-block:.3rem}
-nav a:hover{color:var(--gold-hi);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
 .lang{font:inherit;font-weight:700;font-size:.95rem;background:var(--gold);color:#0B0B0C;border:0;border-radius:6px;padding:.35rem .9rem;cursor:pointer;min-height:2.4rem}
 .lang:hover{background:var(--gold-hi)}
-@media(max-width:820px){nav{order:3;width:100%}}
 
 /* hero */
 .hero{padding-block:clamp(2.5rem,6vw,4.5rem) 0;background:radial-gradient(ellipse at 80% 20%,#1d1810 0%,var(--bg) 60%)}
@@ -157,7 +153,6 @@ dialog#lb img{max-height:88vh;width:auto;margin:auto;border-radius:4px;backgroun
 dialog#lb button{position:absolute;top:-2.6rem;inset-inline-end:0;background:var(--gold);color:#0B0B0C;border:0;border-radius:6px;padding:.3rem .9rem;font:inherit;font-weight:700;cursor:pointer}
 
 /* ===== horizontal panels ===== */
-@media(max-width:1500px){html[lang=en] .top .wrap{flex-wrap:wrap}html[lang=en] nav{order:3;width:100%;flex:none;justify-content:center}}
 html,body{height:100%;overflow:hidden}
 body{height:100dvh;overscroll-behavior:none}
 html[dir=rtl]{--d:rtl}
@@ -165,11 +160,7 @@ html[dir=ltr]{--d:ltr}
 header.top{position:fixed;inset-inline:0;top:0}
 .top .wrap{flex-wrap:nowrap}
 .brand{white-space:nowrap}
-nav{flex:1;min-width:0;justify-content:center;gap:.4rem}
-nav a{border-bottom:3px solid transparent;padding:.55rem .6rem;font-size:.9rem;border-radius:4px 4px 0 0;transition:color .3s,border-color .3s,background .3s}
-nav a.active{color:var(--gold-hi);border-bottom-color:var(--gold);background:rgba(201,162,75,.08);font-weight:500}
 header.top .wrap{width:min(1400px,100% - 2rem)}
-@media(max-width:1100px){.top .wrap{flex-wrap:wrap}nav{order:3;width:100%;flex:none;justify-content:flex-start}}
 .viewport{position:fixed;inset:0;overflow:hidden;direction:ltr}
 .rail{display:flex;height:100%;width:max-content;direction:ltr;transform:translate3d(calc(var(--i,0) * -100vw),0,0);transition:transform 700ms cubic-bezier(.77,0,.175,1);will-change:transform;backface-visibility:hidden}
 .panel{flex:0 0 100vw;width:100vw;height:100%;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;direction:var(--d);padding:calc(var(--hh,4.5rem) + 1.5rem) 0 1.5rem;opacity:.25;transition:opacity 700ms ease;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
@@ -212,15 +203,57 @@ header.top .wrap{width:min(1400px,100% - 2rem)}
 .pill{display:inline-block;border:1px solid var(--gold);color:var(--gold-hi);padding:.2rem .9rem;border-radius:999px;font-size:.9rem;margin-bottom:1.1rem}
 .rule{width:5rem;height:4px;background:var(--gold);margin:0 0 1.5rem}
 @media(prefers-reduced-motion:reduce){.rail,.panel{transition-duration:1ms}}
+
+/* ===== scale, logo bar, side rail ===== */
+html{font-size:clamp(10.5px,.5vw + 4.6px,13px)}
+body{font-size:1.25rem;line-height:1.8}
+.panel h1{font-size:clamp(2.3rem,min(4.4vw,7vh),3.8rem)}
+.panel h2{font-size:clamp(2.2rem,3.6vw,3.2rem);margin-bottom:1.4rem}
+.panel .lead{font-size:1.25rem}
+.panel .inner{width:min(1100px,100% - 9rem)}
+.l3 b{font-size:1.4rem}.l3 span.role{font-size:1.1rem}
+.org{font-size:1.2rem}.when{font-size:1.15rem}.card h3{font-size:1.5rem}.sub{font-size:1.45rem}
+.courses small,.thumbs figcaption,.certs figcaption{font-size:1.1rem}
+.pill{font-size:1.1rem}.btn{font-size:1.2rem}.link{font-size:1.2rem}
+.soon h2{font-size:clamp(2.8rem,6vw,5rem)}.soon p{font-size:1.3rem}
+.ticker .tag,.track span.i{font-size:1.2rem}
+.gal img{height:clamp(90px,22vh,200px)}
+header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,100% - 2rem)}
+.brand{display:flex;align-items:center;margin-inline-end:auto}
+.brand img{height:4.8rem;width:auto}
+.lang{display:inline-flex;align-items:center;gap:.6rem;background:rgba(201,162,75,.08);color:var(--gold-hi);border:1px solid var(--gold);padding:.35rem 1.1rem .35rem .9rem;border-radius:999px;font-size:1.2rem;font-weight:500;min-height:3rem;transition:background .2s,color .2s,box-shadow .2s}
+.lang svg{width:1.7rem;height:1.7rem;flex:none;transition:transform .35s}
+.lang:hover{background:var(--gold);color:#0B0B0C;box-shadow:0 0 0 4px rgba(201,162,75,.18)}
+.lang:hover svg{transform:rotate(30deg)}
+.siderail{position:fixed;right:max(1rem,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;direction:ltr;--step:2.9rem;--ai:0;padding:.5rem .4rem;border-radius:999px;background:rgba(20,20,21,.55);border:1px solid rgba(201,162,75,.28);backdrop-filter:blur(8px);transition:background .25s,border-color .25s}
+.siderail:hover,.siderail:focus-within{background:rgba(12,12,13,.9);border-color:rgba(201,162,75,.65)}
+.siderail .ind{position:absolute;left:calc(.4rem + .4rem);top:calc(.5rem + (var(--step) - 2rem)/2);width:1.1rem;height:2rem;border-radius:999px;background:rgba(201,162,75,.16);border:1px solid var(--gold);box-shadow:0 0 14px rgba(201,162,75,.5);transform:translateY(calc(var(--ai) * var(--step)));transition:transform 550ms cubic-bezier(.77,0,.175,1);pointer-events:none}
+.siderail a{position:relative;display:grid;place-items:center;width:1.9rem;height:var(--step);border-radius:999px;text-decoration:none}
+.siderail .dot{width:.55rem;height:.55rem;border-radius:50%;background:#6c6757;transition:transform .18s,background .18s;position:relative}
+.siderail a:hover .dot{background:var(--gold-hi);transform:scale(1.5)}
+.siderail a.active .dot{background:var(--gold-hi);transform:scale(1)}
+.siderail a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-1px}
+.siderail .tip{position:absolute;right:calc(100% + 1rem);top:50%;transform:translate(8px,-50%);opacity:0;pointer-events:none;white-space:nowrap;background:#000;color:var(--text);border:1px solid var(--gold);padding:.35rem .9rem;border-radius:6px;font-size:1.2rem;line-height:1.5;direction:var(--d);transition:opacity .18s,transform .18s}
+.siderail a:hover .tip,.siderail a:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+@media(max-width:1100px){.panel .inner{width:min(1100px,100% - 8rem)}}
+@media(max-width:700px){
+ .siderail{--step:2.5rem;right:.3rem;padding:.4rem .25rem}
+ .siderail a{width:1.6rem}.siderail .ind{left:calc(.25rem + .25rem);width:1rem}
+ .panel{padding-right:3rem}
+ .panel .inner{width:min(1100px,100% - 1.6rem)}
+ .panel-0 .ticker{margin-right:-3rem}
+ .brand img{height:3.8rem}
+}
+@media(prefers-reduced-motion:reduce){.siderail .ind{transition-duration:1ms}}
 </style>
 </head>
 <body>
 <div id="splash" role="presentation"><img src="assets/logo.png" width="1100" height="671" alt="محمد علاء الدين"></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#p-about" data-i="0"><span class="ar" lang="ar">محمد علاء الدين</span><span class="en" lang="en">Mohamed Alaa Eldin</span></a>
-  <nav aria-label="Main"><a href="#p-about" data-i="0"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></a><a href="#p-media" data-i="1"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></a><a href="#p-lecturer" data-i="2"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></a><a href="#p-business" data-i="3"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></a><a href="#p-events" data-i="4"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></a><a href="#p-awards" data-i="5"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></a><a href="#p-books" data-i="6"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></a><a href="#p-music" data-i="7"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></a></nav>
-  <button id="lang" class="lang" type="button" aria-label="Switch to English">English</button>
+  <a class="brand" href="#p-about"><img src="assets/logo-light.png" width="700" height="427" alt="شعار محمد علاء الدين" data-alt-ar="شعار محمد علاء الدين" data-alt-en="Mohamed Alaa Eldin logo"></a>
+  <button id="lang" class="lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lbl">English</span></button>
 </div></header>
+<nav class="siderail" id="side" aria-label="Sections"><span class="ind"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-media" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></span></a><a href="#p-lecturer" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></span></a><a href="#p-music" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
 <div class="viewport"><main class="rail" id="rail">
 <section class="panel panel-0" id="p-about" aria-label="نبذة عامة"><div class="inner about-grid">
 <div>
@@ -318,7 +351,7 @@ header.top .wrap{width:min(1400px,100% - 2rem)}
     root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
     document.title=D[l].t;
     document.querySelector('meta[name=description]').content=D[l].d;
-    btn.textContent=D[l].btn;btn.setAttribute('aria-label',D[l].al);
+    btn.querySelector(".lbl").textContent=D[l].btn;btn.setAttribute('aria-label',D[l].al);
     document.getElementById('lbclose').textContent=D[l].close;
     document.querySelectorAll('[data-alt-'+l+']').forEach(function(e){e.alt=e.getAttribute('data-alt-'+l)});
     if(save){try{localStorage.setItem('lang',l)}catch(e){}
@@ -355,7 +388,7 @@ header.top .wrap{width:min(1400px,100% - 2rem)}
 
 (function(){
   var root=document.documentElement,rail=document.getElementById('rail'),
-      panels=[].slice.call(rail.children),links=[].slice.call(document.querySelectorAll('nav a[data-i]')),
+      panels=[].slice.call(rail.children),links=[].slice.call(document.querySelectorAll('.siderail a[data-i]')),
       hdr=document.querySelector('header.top'),lb=document.getElementById('lb'),idx=0;
   function hh(){root.style.setProperty('--hh',hdr.offsetHeight+'px')}
   hh();window.addEventListener('resize',hh);
@@ -363,7 +396,7 @@ header.top .wrap{width:min(1400px,100% - 2rem)}
   function go(i,push){
     i=Math.max(0,Math.min(panels.length-1,i));
     var prev=idx;idx=i;
-    rail.style.setProperty('--i',i);
+    rail.style.setProperty('--i',i);document.getElementById('side').style.setProperty('--ai',i);
     panels.forEach(function(p,k){
       var on=k===i;p.classList.toggle('active',on);
       if(on){p.removeAttribute('inert');p.setAttribute('aria-hidden','false')}
@@ -371,7 +404,7 @@ header.top .wrap{width:min(1400px,100% - 2rem)}
     });
     links.forEach(function(a,k){
       a.classList.toggle('active',k===i);
-      if(k===i){a.setAttribute('aria-current','page');try{a.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})}catch(e){}}
+      if(k===i){a.setAttribute('aria-current','page');}
       else a.removeAttribute('aria-current');
     });
     if(push!==false){try{history.replaceState(null,'','#'+panels[i].id)}catch(e){}}
