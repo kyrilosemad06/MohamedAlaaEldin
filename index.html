@@ -155,120 +155,156 @@ dialog#lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);ma
 dialog#lb::backdrop{background:rgba(0,0,0,.92)}
 dialog#lb img{max-height:88vh;width:auto;margin:auto;border-radius:4px;background:#fff}
 dialog#lb button{position:absolute;top:-2.6rem;inset-inline-end:0;background:var(--gold);color:#0B0B0C;border:0;border-radius:6px;padding:.3rem .9rem;font:inherit;font-weight:700;cursor:pointer}
+
+/* ===== horizontal panels ===== */
+@media(max-width:1500px){html[lang=en] .top .wrap{flex-wrap:wrap}html[lang=en] nav{order:3;width:100%;flex:none;justify-content:center}}
+html,body{height:100%;overflow:hidden}
+body{height:100dvh;overscroll-behavior:none}
+html[dir=rtl]{--d:rtl}
+html[dir=ltr]{--d:ltr}
+header.top{position:fixed;inset-inline:0;top:0}
+.top .wrap{flex-wrap:nowrap}
+.brand{white-space:nowrap}
+nav{flex:1;min-width:0;justify-content:center;gap:.4rem}
+nav a{border-bottom:3px solid transparent;padding:.55rem .6rem;font-size:.9rem;border-radius:4px 4px 0 0;transition:color .3s,border-color .3s,background .3s}
+nav a.active{color:var(--gold-hi);border-bottom-color:var(--gold);background:rgba(201,162,75,.08);font-weight:500}
+header.top .wrap{width:min(1400px,100% - 2rem)}
+@media(max-width:1100px){.top .wrap{flex-wrap:wrap}nav{order:3;width:100%;flex:none;justify-content:flex-start}}
+.viewport{position:fixed;inset:0;overflow:hidden;direction:ltr}
+.rail{display:flex;height:100%;width:max-content;direction:ltr;transform:translate3d(calc(var(--i,0) * -100vw),0,0);transition:transform 700ms cubic-bezier(.77,0,.175,1);will-change:transform;backface-visibility:hidden}
+.panel{flex:0 0 100vw;width:100vw;height:100%;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;direction:var(--d);padding:calc(var(--hh,4.5rem) + 1.5rem) 0 1.5rem;opacity:.25;transition:opacity 700ms ease;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.panel.active{opacity:1}
+.panel .inner{width:min(1120px,100% - 2.5rem);margin-inline:auto;margin-block:auto}
+.panel h1{font-size:clamp(1.9rem,min(4.4vw,7vh),3.4rem);font-weight:900;margin-bottom:1rem;line-height:1.3}
+.panel h1,.panel h2{text-wrap:balance}
+.panel h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1.5rem}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.screen img{height:auto}
+.panel .lead{max-width:34rem;color:var(--muted);font-size:1.05rem;line-height:1.75;margin-bottom:1rem}
+.panel dl.facts{margin-bottom:1.25rem}
+.panel dl.facts div{padding:.32rem 0}
+.panel .cta .btn{min-height:2.6rem}
+.panel-0{padding-bottom:0}
+.panel-0 .ticker{margin-top:1.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem}
+.card{background:var(--bg2);border-top:2px solid var(--gold);padding:1.25rem 1.25rem 1.4rem}
+.card h3{font-size:1.25rem;font-weight:700}
+.card ul{margin-top:.6rem;padding-inline-start:1.2rem;color:var(--muted)}
+.card li{margin-bottom:.2rem}
+.sub{font-size:1.15rem;color:var(--gold-hi);margin:2rem 0 .7rem;font-weight:700}
+.skills-all{list-style:none;padding:0;columns:3 14rem;column-gap:2rem;border-top:2px solid var(--gold)}
+.skills-all li{padding:.4rem 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.events{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(1.25rem,3vw,2.5rem);align-items:start}
+@media(max-width:860px){.events{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.gal img{object-position:center 20%;width:100%;height:clamp(130px,26vh,260px);object-fit:cover;border-radius:6px;border:1px solid var(--gold)}
+.awards{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(1.25rem,3vw,3rem);align-items:start}
+@media(max-width:860px){.awards{grid-template-columns:1fr}}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.thumbs figure{margin:0}
+.thumbs .thumb{aspect-ratio:3/4;width:100%}
+.thumbs .thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.thumbs figcaption{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.degree-note{color:var(--muted);margin-top:.8rem}
+.soon h2{font-size:clamp(2.4rem,7vw,5.5rem);line-height:1.2}
+.soon p{max-width:32rem;color:var(--muted);font-size:1.15rem}
+.pill{display:inline-block;border:1px solid var(--gold);color:var(--gold-hi);padding:.2rem .9rem;border-radius:999px;font-size:.9rem;margin-bottom:1.1rem}
+.rule{width:5rem;height:4px;background:var(--gold);margin:0 0 1.5rem}
+@media(prefers-reduced-motion:reduce){.rail,.panel{transition-duration:1ms}}
 </style>
 </head>
 <body>
 <div id="splash" role="presentation"><img src="assets/logo.png" width="1100" height="671" alt="محمد علاء الدين"></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top"><span class="ar" lang="ar">محمد علاء الدين</span><span class="en" lang="en">Mohamed Alaa Eldin</span></a>
-  <nav aria-label="Main">
-    <a href="#about"><span class="ar" lang="ar">نبذة</span><span class="en" lang="en">About</span></a>
-    <a href="#experience"><span class="ar" lang="ar">الخبرات</span><span class="en" lang="en">Experience</span></a>
-    <a href="#skills"><span class="ar" lang="ar">المهارات</span><span class="en" lang="en">Skills</span></a>
-    <a href="#education"><span class="ar" lang="ar">التعليم</span><span class="en" lang="en">Education</span></a>
-    <a href="#moments"><span class="ar" lang="ar">لحظات</span><span class="en" lang="en">Moments</span></a>
-    <a href="#contact"><span class="ar" lang="ar">تواصل</span><span class="en" lang="en">Contact</span></a>
-  </nav>
+  <a class="brand" href="#p-about" data-i="0"><span class="ar" lang="ar">محمد علاء الدين</span><span class="en" lang="en">Mohamed Alaa Eldin</span></a>
+  <nav aria-label="Main"><a href="#p-about" data-i="0"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></a><a href="#p-media" data-i="1"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></a><a href="#p-lecturer" data-i="2"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></a><a href="#p-business" data-i="3"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></a><a href="#p-events" data-i="4"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></a><a href="#p-awards" data-i="5"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></a><a href="#p-books" data-i="6"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></a><a href="#p-music" data-i="7"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></a></nav>
   <button id="lang" class="lang" type="button" aria-label="Switch to English">English</button>
 </div></header>
-
-<main id="top">
-<section class="hero" style="padding-bottom:0">
-  <div class="wrap grid">
-    <div>
-      <h1><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></h1>
-      <p class="lead"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة بخبرة واسعة في الصحافة وتنظيم الفعاليات واستراتيجيات التسويق وإدارة الفروع. أجمع بين مهارات التواصل والقيادة والتفكير الإبداعي، وأتكيّف بسهولة مع بيئات العمل السريعة.</span><span class="en" lang="en">A media and public relations specialist with wide experience in journalism, event planning, marketing strategy and branch operations. I bring strong communication and leadership skills, creative thinking, and the ability to adapt in fast-moving environments.</span></p>
-      <div class="cta">
-        <a class="btn solid" href="#contact"><span class="ar" lang="ar">تواصل معي</span><span class="en" lang="en">Get in touch</span></a>
-        <a class="btn line" href="#experience"><span class="ar" lang="ar">الخبرات</span><span class="en" lang="en">See my experience</span></a>
-      </div>
-    </div>
-    <figure class="screen">
-      <img src="assets/hero-tv.jpg" width="720" height="439" alt="محمد علاء الدين في ظهور تليفزيوني" data-alt-ar="محمد علاء الدين في ظهور تليفزيوني" data-alt-en="Mohamed Alaa Eldin during a television appearance" fetchpriority="high">
-      <figcaption class="l3"><b><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></b><span class="role"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة</span><span class="en" lang="en">Media &amp; PR Specialist</span></span></figcaption>
-    </figure>
+<div class="viewport"><main class="rail" id="rail">
+<section class="panel panel-0" id="p-about" aria-label="نبذة عامة"><div class="inner about-grid">
+<div>
+  <h1><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></h1>
+  <p class="lead"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة بخبرة واسعة في الصحافة وتنظيم الفعاليات واستراتيجيات التسويق وإدارة الفروع. أجمع بين مهارات التواصل والقيادة والتفكير الإبداعي، وأتكيّف بسهولة مع بيئات العمل السريعة.</span><span class="en" lang="en">A media and public relations specialist with wide experience in journalism, event planning, marketing strategy and branch operations. I bring strong communication and leadership skills, creative thinking, and the ability to adapt in fast-moving environments.</span></p>
+  <dl class="facts">
+    <div><dt><span class="ar" lang="ar">المقر</span><span class="en" lang="en">Based in</span></dt><dd><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></dd></div>
+    <div><dt><span class="ar" lang="ar">اللغات</span><span class="en" lang="en">Languages</span></dt><dd><span class="ar" lang="ar">العربية (لغة أم) · الإنجليزية (جيد)</span><span class="en" lang="en">Arabic (native), English (good)</span></dd></div>
+    <div><dt><span class="ar" lang="ar">رخصة القيادة</span><span class="en" lang="en">Driving license</span></dt><dd><span class="ar" lang="ar">خاصة (سارية)</span><span class="en" lang="en">Private (valid)</span></dd></div>
+    <div><dt><span class="ar" lang="ar">الهوايات</span><span class="en" lang="en">Hobbies</span></dt><dd><span class="ar" lang="ar">السفر، الرياضة، الغناء</span><span class="en" lang="en">Traveling, sports, singing</span></dd></div>
+    <div><dt><span class="ar" lang="ar">الهاتف</span><span class="en" lang="en">Phone</span></dt><dd><a class="ltr" href="tel:+201026281654">+20 102 628 1654</a></dd></div>
+    <div><dt><span class="ar" lang="ar">البريد</span><span class="en" lang="en">Email</span></dt><dd><a class="ltr" href="mailto:Mo7md1234za@gmail.com">Mo7md1234za@gmail.com</a></dd></div>
+  </dl>
+  <div class="cta">
+    <a class="btn solid" href="https://wa.me/201026281654" target="_blank" rel="noopener"><span class="ar" lang="ar">راسلني على واتساب</span><span class="en" lang="en">Message me on WhatsApp</span></a>
+    <a class="btn line" href="https://www.linkedin.com/in/mohammed-alaa-a08548279" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <div class="ticker" role="presentation">
-    <div class="tag"><span class="ar" lang="ar">الملف المهني</span><span class="en" lang="en">Profile</span></div>
-    <div class="view"><div class="track" aria-hidden="true"><span class="i"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span></div></div>
-  </div>
+</div>
+<figure class="screen">
+  <img src="assets/hero-tv.jpg" width="720" height="439" alt="محمد علاء الدين في ظهور تليفزيوني" data-alt-ar="محمد علاء الدين في ظهور تليفزيوني" data-alt-en="Mohamed Alaa Eldin during a television appearance" fetchpriority="high">
+  <figcaption class="l3"><b><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></b><span class="role"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة</span><span class="en" lang="en">Media &amp; PR Specialist</span></span></figcaption>
+</figure>
+</div>
+<div class="ticker" role="presentation"><div class="tag"><span class="ar" lang="ar">الملف المهني</span><span class="en" lang="en">Profile</span></div>
+<div class="view"><div class="track" aria-hidden="true"><span class="i"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">صحافة</span><span class="en" lang="en">Journalism</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">علاقات عامة</span><span class="en" lang="en">Public relations</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تنظيم فعاليات</span><span class="en" lang="en">Event management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">تسويق استراتيجي</span><span class="en" lang="en">Strategic marketing</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة مشاريع</span><span class="en" lang="en">Project management</span></span><span class="i dup" aria-hidden="true"><span class="ar" lang="ar">إدارة فروع</span><span class="en" lang="en">Branch operations</span></span></div></div></div>
 </section>
-
-<section id="about" class="about"><div class="wrap">
-  <h2><span class="ar" lang="ar">نبذة</span><span class="en" lang="en">About</span></h2>
-  <div class="cols">
-    <p><span class="ar" lang="ar">بدأت مسيرتي بالدراسة في قسم الإعلام بجامعة أسيوط، ثم عملت في الصحافة والعلاقات العامة وتنظيم الفعاليات، وانتقلت بعدها إلى إدارة المشروعات والفروع. أحب العمل الذي يجمع بين الناس والأفكار والتنفيذ الدقيق.</span><span class="en" lang="en">I studied media at Assiut University, then worked in journalism, public relations and event management before moving into project and branch management. I enjoy work that brings together people, ideas and careful execution.</span></p>
-    <dl class="facts">
-      <div><dt><span class="ar" lang="ar">المقر</span><span class="en" lang="en">Based in</span></dt><dd><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></dd></div>
-      <div><dt><span class="ar" lang="ar">اللغات</span><span class="en" lang="en">Languages</span></dt><dd><span class="ar" lang="ar">العربية (لغة أم) · الإنجليزية (جيد)</span><span class="en" lang="en">Arabic (native), English (good)</span></dd></div>
-      <div><dt><span class="ar" lang="ar">رخصة القيادة</span><span class="en" lang="en">Driving license</span></dt><dd><span class="ar" lang="ar">خاصة (سارية)</span><span class="en" lang="en">Private (valid)</span></dd></div>
-      <div><dt><span class="ar" lang="ar">الهوايات</span><span class="en" lang="en">Hobbies</span></dt><dd><span class="ar" lang="ar">السفر، الرياضة، الغناء</span><span class="en" lang="en">Traveling, sports, singing</span></dd></div>
-    </dl>
-  </div>
+<section class="panel" id="p-media" aria-label="الصحافة والإعلام"><div class="inner">
+<h2><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></h2>
+<div class="cards">
+<article class="card"><h3><span class="ar" lang="ar">صحفي</span><span class="en" lang="en">Journalist</span></h3><div class="org"><span class="ar" lang="ar">العمل الصحفي</span><span class="en" lang="en">Print and event journalism</span></div><ul><li><span class="ar" lang="ar">كتابة وتحرير المحتوى الصحفي والتحقيقات.</span><span class="en" lang="en">Wrote and edited news content and investigative reports.</span></li><li><span class="ar" lang="ar">تغطية الفعاليات والمناسبات المختلفة.</span><span class="en" lang="en">Covered a wide range of events and occasions.</span></li></ul></article>
+<article class="card"><h3><span class="ar" lang="ar">مدير العلاقات العامة</span><span class="en" lang="en">PR Manager</span></h3><div class="org"><span class="ar" lang="ar">جريدة الشرق المصرية</span><span class="en" lang="en">Al-Sharq Egyptian Newspaper</span></div><ul><li><span class="ar" lang="ar">بناء العلاقات الإعلامية والعامة.</span><span class="en" lang="en">Built media and public relationships.</span></li><li><span class="ar" lang="ar">تنظيم الفعاليات الصحفية ووضع استراتيجيات العلاقات العامة.</span><span class="en" lang="en">Organized press events and developed PR strategies.</span></li></ul></article>
+<article class="card"><h3><span class="ar" lang="ar">المدير التنفيذي</span><span class="en" lang="en">Executive Director</span></h3><div class="org"><span class="ar" lang="ar">جريدة الوسيط الدولية الإعلانية</span><span class="en" lang="en">Al-Waseet International Advertising Newspaper</span></div><ul><li><span class="ar" lang="ar">الإشراف على العمل التحريري وخطط التسويق.</span><span class="en" lang="en">Oversaw editorial operations and marketing plans.</span></li><li><span class="ar" lang="ar">إدارة عملاء الإعلانات وضمان جودة المحتوى.</span><span class="en" lang="en">Managed advertising clients and kept content quality high.</span></li></ul></article>
+</div></div></section>
+<section class="panel soon" id="p-lecturer" aria-label="محاضر ومونيتور"><div class="inner">
+<span class="pill"><span class="ar" lang="ar">قريبًا</span><span class="en" lang="en">Coming soon</span></span><div class="rule"></div>
+<h2><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer & Monitor</span></h2>
+<p><span class="ar" lang="ar">هذا القسم قيد الإعداد، وسيتم عرض الأعمال هنا قريبًا.</span><span class="en" lang="en">This section is being prepared. The work will be shown here soon.</span></p>
 </div></section>
-
-<section id="experience" class="band"><div class="wrap">
-  <h2><span class="ar" lang="ar">الخبرات المهنية</span><span class="en" lang="en">Professional experience</span></h2>
-  <ol class="tl"><li><h3><span class="ar" lang="ar">مدير مشروع</span><span class="en" lang="en">Project Manager</span></h3><div class="org"><span class="ar" lang="ar">الجمعية التعاونية للبناء والإسكان للعاملين باتحاد الإذاعة والتليفزيون بأسيوط</span><span class="en" lang="en">Cooperative Association for Housing and Construction for Employees of the Radio and Television Union, Assiut</span></div><span class="when"><span class="ar" lang="ar">يوليو 2023 – أبريل 2025</span><span class="en" lang="en">July 2023 – April 2025</span></span><br><ul><li><span class="ar" lang="ar">إدارة وتنفيذ مشروعات الإسكان بالتعاون مع أعضاء الجمعية (مشروع أبراج الإعلاميين بمدينة أسيوط).</span><span class="en" lang="en">Managed and delivered housing projects together with the association's members (the Media Professionals' Towers project in Assiut).</span></li><li><span class="ar" lang="ar">التنسيق مع الجهات المعنية لضمان سير العمل بكفاءة وجودة عالية.</span><span class="en" lang="en">Coordinated with the relevant authorities to keep work efficient and high quality.</span></li><li><span class="ar" lang="ar">متابعة الجوانب المالية والإدارية لمختلف المشروعات.</span><span class="en" lang="en">Monitored the financial and administrative side of each project.</span></li></ul><button class="link" type="button" data-zoom="assets/cert-experience.jpg"><img src="assets/cert-experience.jpg" alt="" hidden><span class="ar" lang="ar">عرض شهادة الخبرة</span><span class="en" lang="en">View the reference letter</span></button></li><li><h3><span class="ar" lang="ar">مدير فرع</span><span class="en" lang="en">Branch Manager</span></h3><div class="org"><span class="ar" lang="ar">آخر ساعة – معجنات خاصة</span><span class="en" lang="en">Akher Sa'a – Special Pastry</span></div><ul><li><span class="ar" lang="ar">إدارة العمليات اليومية للفرع.</span><span class="en" lang="en">Ran the branch's daily operations.</span></li><li><span class="ar" lang="ar">قيادة الفريق لتحقيق أهداف المبيعات وتجاوزها.</span><span class="en" lang="en">Led the team to meet and exceed sales targets.</span></li><li><span class="ar" lang="ar">متابعة مستويات المخزون والتنسيق مع الموردين.</span><span class="en" lang="en">Tracked stock levels and coordinated with suppliers.</span></li></ul></li><li><h3><span class="ar" lang="ar">المدير التنفيذي</span><span class="en" lang="en">Executive Director</span></h3><div class="org"><span class="ar" lang="ar">جريدة الوسيط الدولية الإعلانية</span><span class="en" lang="en">Al-Waseet International Advertising Newspaper</span></div><ul><li><span class="ar" lang="ar">الإشراف على العمل التحريري وخطط التسويق.</span><span class="en" lang="en">Oversaw editorial operations and marketing plans.</span></li><li><span class="ar" lang="ar">إدارة عملاء الإعلانات وضمان جودة المحتوى.</span><span class="en" lang="en">Managed advertising clients and kept content quality high.</span></li></ul></li><li><h3><span class="ar" lang="ar">مدير العلاقات العامة</span><span class="en" lang="en">PR Manager</span></h3><div class="org"><span class="ar" lang="ar">جريدة الشرق المصرية</span><span class="en" lang="en">Al-Sharq Egyptian Newspaper</span></div><ul><li><span class="ar" lang="ar">بناء العلاقات الإعلامية والعامة.</span><span class="en" lang="en">Built media and public relationships.</span></li><li><span class="ar" lang="ar">تنظيم الفعاليات الصحفية ووضع استراتيجيات العلاقات العامة.</span><span class="en" lang="en">Organized press events and developed PR strategies.</span></li></ul></li><li><h3><span class="ar" lang="ar">صحفي</span><span class="en" lang="en">Journalist</span></h3><div class="org"><span class="ar" lang="ar">العمل الصحفي</span><span class="en" lang="en">Print and event journalism</span></div><ul><li><span class="ar" lang="ar">كتابة وتحرير المحتوى الصحفي والتحقيقات.</span><span class="en" lang="en">Wrote and edited news content and investigative reports.</span></li><li><span class="ar" lang="ar">تغطية الفعاليات والمناسبات المختلفة.</span><span class="en" lang="en">Covered a wide range of events and occasions.</span></li></ul></li><li><h3><span class="ar" lang="ar">مؤسس ومنظّم فعاليات</span><span class="en" lang="en">Founder & Event Organizer</span></h3><div class="org"><span class="ar" lang="ar">افتتاحات مصر للفعاليات</span><span class="en" lang="en">Iftitahat Masr for Events</span></div><ul><li><span class="ar" lang="ar">تنظيم فعاليات عامة وخاصة تشمل الافتتاحات وحفلات الزفاف.</span><span class="en" lang="en">Organized public and private events, including openings and weddings.</span></li><li><span class="ar" lang="ar">إدارة العلاقة مع العملاء وتنفيذ الفعالية بالكامل.</span><span class="en" lang="en">Managed client relations and full event delivery.</span></li></ul></li></ol>
+<section class="panel" id="p-business" aria-label="تطوير الأعمال"><div class="inner">
+<h2><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></h2>
+<div class="cards">
+<article class="card"><h3><span class="ar" lang="ar">مدير مشروع</span><span class="en" lang="en">Project Manager</span></h3><div class="org"><span class="ar" lang="ar">الجمعية التعاونية للبناء والإسكان للعاملين باتحاد الإذاعة والتليفزيون بأسيوط</span><span class="en" lang="en">Cooperative Association for Housing and Construction for Employees of the Radio and Television Union, Assiut</span></div><span class="when"><span class="ar" lang="ar">يوليو 2023 – أبريل 2025</span><span class="en" lang="en">July 2023 – April 2025</span></span><br><ul><li><span class="ar" lang="ar">إدارة وتنفيذ مشروعات الإسكان بالتعاون مع أعضاء الجمعية (مشروع أبراج الإعلاميين بمدينة أسيوط).</span><span class="en" lang="en">Managed and delivered housing projects together with the association's members (the Media Professionals' Towers project in Assiut).</span></li><li><span class="ar" lang="ar">التنسيق مع الجهات المعنية لضمان سير العمل بكفاءة وجودة عالية.</span><span class="en" lang="en">Coordinated with the relevant authorities to keep work efficient and high quality.</span></li><li><span class="ar" lang="ar">متابعة الجوانب المالية والإدارية لمختلف المشروعات.</span><span class="en" lang="en">Monitored the financial and administrative side of each project.</span></li></ul><button class="link" type="button" data-zoom="assets/cert-experience.jpg"><span class="ar" lang="ar">عرض شهادة الخبرة</span><span class="en" lang="en">View the reference letter</span></button></article>
+<article class="card"><h3><span class="ar" lang="ar">مدير فرع</span><span class="en" lang="en">Branch Manager</span></h3><div class="org"><span class="ar" lang="ar">آخر ساعة – معجنات خاصة</span><span class="en" lang="en">Akher Sa'a – Special Pastry</span></div><ul><li><span class="ar" lang="ar">إدارة العمليات اليومية للفرع.</span><span class="en" lang="en">Ran the branch's daily operations.</span></li><li><span class="ar" lang="ar">قيادة الفريق لتحقيق أهداف المبيعات وتجاوزها.</span><span class="en" lang="en">Led the team to meet and exceed sales targets.</span></li><li><span class="ar" lang="ar">متابعة مستويات المخزون والتنسيق مع الموردين.</span><span class="en" lang="en">Tracked stock levels and coordinated with suppliers.</span></li></ul></article>
+</div>
+<h3 class="sub"><span class="ar" lang="ar">المهارات</span><span class="en" lang="en">Key skills</span></h3>
+<ul class="skills-all"><li><span class="ar" lang="ar">القيادة الإبداعية</span><span class="en" lang="en">Creative leadership</span></li><li><span class="ar" lang="ar">إدارة المنتجات</span><span class="en" lang="en">Product management</span></li><li><span class="ar" lang="ar">حل المشكلات المعقدة</span><span class="en" lang="en">Complex problem solving</span></li><li><span class="ar" lang="ar">الإدارة الإعلامية</span><span class="en" lang="en">Media management</span></li><li><span class="ar" lang="ar">التسويق الاستراتيجي</span><span class="en" lang="en">Strategic marketing</span></li><li>Google Analytics</li><li><span class="ar" lang="ar">التواصل والإقناع</span><span class="en" lang="en">Communication and persuasion</span></li><li><span class="ar" lang="ar">العمل الجماعي والتعاون</span><span class="en" lang="en">Teamwork and collaboration</span></li><li><span class="ar" lang="ar">الحاسب الآلي: إدخال البيانات والطباعة والكتابة</span><span class="en" lang="en">Computer skills: data entry, printing and typing</span></li><li><span class="ar" lang="ar">المرونة والقدرة على التكيّف</span><span class="en" lang="en">Flexibility and adaptability</span></li></ul>
 </div></section>
-
-<section id="skills"><div class="wrap">
-  <h2><span class="ar" lang="ar">المهارات</span><span class="en" lang="en">Key skills</span></h2>
-  <div class="skills">
-    <div><h3><span class="ar" lang="ar">مهارات مهنية</span><span class="en" lang="en">Professional</span></h3><ul><li><span class="ar" lang="ar">القيادة الإبداعية</span><span class="en" lang="en">Creative leadership</span></li><li><span class="ar" lang="ar">إدارة المنتجات</span><span class="en" lang="en">Product management</span></li><li><span class="ar" lang="ar">حل المشكلات المعقدة</span><span class="en" lang="en">Complex problem solving</span></li><li><span class="ar" lang="ar">الإدارة الإعلامية</span><span class="en" lang="en">Media management</span></li><li><span class="ar" lang="ar">التسويق الاستراتيجي</span><span class="en" lang="en">Strategic marketing</span></li><li><span class="ar" lang="ar">التواصل والإقناع</span><span class="en" lang="en">Communication and persuasion</span></li></ul></div>
-    <div><h3><span class="ar" lang="ar">أدوات وأسلوب عمل</span><span class="en" lang="en">Tools and working style</span></h3><ul><li>Google Analytics</li><li><span class="ar" lang="ar">العمل الجماعي والتعاون</span><span class="en" lang="en">Teamwork and collaboration</span></li><li><span class="ar" lang="ar">الحاسب الآلي: إدخال البيانات والطباعة والكتابة</span><span class="en" lang="en">Computer skills: data entry, printing and typing</span></li><li><span class="ar" lang="ar">المرونة والقدرة على التكيّف</span><span class="en" lang="en">Flexibility and adaptability</span></li></ul></div>
-  </div>
+<section class="panel" id="p-events" aria-label="تنظيم الحفلات والافتتاحات"><div class="inner">
+<h2><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></h2>
+<div class="events">
+<article class="card"><h3><span class="ar" lang="ar">مؤسس ومنظّم فعاليات</span><span class="en" lang="en">Founder & Event Organizer</span></h3><div class="org"><span class="ar" lang="ar">افتتاحات مصر للفعاليات</span><span class="en" lang="en">Iftitahat Masr for Events</span></div><ul><li><span class="ar" lang="ar">تنظيم فعاليات عامة وخاصة تشمل الافتتاحات وحفلات الزفاف.</span><span class="en" lang="en">Organized public and private events, including openings and weddings.</span></li><li><span class="ar" lang="ar">إدارة العلاقة مع العملاء وتنفيذ الفعالية بالكامل.</span><span class="en" lang="en">Managed client relations and full event delivery.</span></li></ul></article>
+<div class="gal">
+<img src="assets/moment-1.jpg" loading="lazy" alt="محمد علاء الدين مع ضيفة في مناسبة" data-alt-ar="محمد علاء الدين مع ضيفة في مناسبة" data-alt-en="Mohamed Alaa Eldin with a guest at an event">
+<img src="assets/moment-2.jpg" loading="lazy" alt="محمد علاء الدين مع ضيف في فعالية" data-alt-ar="محمد علاء الدين مع ضيف في فعالية" data-alt-en="Mohamed Alaa Eldin with a guest at an event">
+<img src="assets/moment-3.jpg" loading="lazy" alt="محمد علاء الدين مع ضيفة في لقاء" data-alt-ar="محمد علاء الدين مع ضيفة في لقاء" data-alt-en="Mohamed Alaa Eldin with a guest at a meeting">
+<img src="assets/moment-4.jpg" loading="lazy" alt="لقطة سيلفي من فعالية" data-alt-ar="لقطة سيلفي من فعالية" data-alt-en="A selfie at an event">
+</div></div></div></section>
+<section class="panel" id="p-awards" aria-label="شهادات وتكريمات"><div class="inner">
+<h2><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></h2>
+<div class="awards">
+<div>
+<ul class="courses skills-all" style="columns:1">
+<li><strong><span class="ar" lang="ar">ليسانس الآداب – تخصص الإعلام</span><span class="en" lang="en">Bachelor's degree in Media</span></strong><small><span class="ar" lang="ar">جامعة أسيوط – دور يونيو 2019 · التقدير العام: جيد (72.10%)</span><span class="en" lang="en">Assiut University – class of 2019 · Overall grade: Good (72.10%)</span></small></li>
+<li><span class="ar" lang="ar">العلاقات العامة والتخطيط الاستراتيجي والتنفيذ</span><span class="en" lang="en">Public Relations and Strategic Planning &amp; Execution</span></li>
+<li><span class="ar" lang="ar">أساسيات التسويق الرقمي</span><span class="en" lang="en">Digital Marketing Fundamentals</span><small><span class="ar" lang="ar">الكلية الكندية الدولية</span><span class="en" lang="en">Canadian International College</span></small></li>
+<li><span class="ar" lang="ar">ورشة إنتاج الإعلان التليفزيوني</span><span class="en" lang="en">TV Advertisement Production Workshop</span><small><span class="ar" lang="ar">الجامعة الأمريكية بالقاهرة</span><span class="en" lang="en">The American University in Cairo</span></small></li>
+<li><span class="ar" lang="ar">حاضنة أعمال الشركات الصغيرة والمتوسطة – أسيوط، سبتمبر 2024</span><span class="en" lang="en">SME business incubator, Assiut – September 2024</span><small><span class="ar" lang="ar">أثر بالتعاون مع بلان إنترناشونال إيجيبت</span><span class="en" lang="en">Athar with Plan International Egypt</span></small></li>
+</ul></div>
+<div class="thumbs">
+<figure><button class="thumb" type="button" data-zoom="assets/cert-degree.jpg"><img src="assets/cert-degree.jpg" loading="lazy" alt="شهادة تخرج جامعة أسيوط" data-alt-ar="شهادة تخرج جامعة أسيوط" data-alt-en="Assiut University graduation certificate"></button><figcaption><span class="ar" lang="ar">شهادة التخرج</span><span class="en" lang="en">Graduation certificate</span></figcaption></figure>
+<figure><button class="thumb" type="button" data-zoom="assets/cert-athar.jpg"><img src="assets/cert-athar.jpg" loading="lazy" alt="شهادة المشاركة في حاضنة الأعمال" data-alt-ar="شهادة المشاركة في حاضنة الأعمال" data-alt-en="Business incubator participation certificate"></button><figcaption><span class="ar" lang="ar">شهادة حاضنة الأعمال</span><span class="en" lang="en">Incubator certificate</span></figcaption></figure>
+<figure><button class="thumb" type="button" data-zoom="assets/cert-experience.jpg"><img src="assets/cert-experience.jpg" loading="lazy" alt="شهادة خبرة من الجمعية التعاونية" data-alt-ar="شهادة خبرة من الجمعية التعاونية" data-alt-en="Reference letter from the cooperative association"></button><figcaption><span class="ar" lang="ar">شهادة خبرة</span><span class="en" lang="en">Reference letter</span></figcaption></figure>
+</div></div></div></section>
+<section class="panel soon" id="p-books" aria-label="المؤلفات (بقلمي ♥)"><div class="inner">
+<span class="pill"><span class="ar" lang="ar">قريبًا</span><span class="en" lang="en">Coming soon</span></span><div class="rule"></div>
+<h2><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></h2>
+<p><span class="ar" lang="ar">هذا القسم قيد الإعداد، وسيتم عرض الأعمال هنا قريبًا.</span><span class="en" lang="en">This section is being prepared. The work will be shown here soon.</span></p>
 </div></section>
-
-<section id="education" class="band"><div class="wrap">
-  <h2><span class="ar" lang="ar">التعليم والدورات</span><span class="en" lang="en">Education and courses</span></h2>
-  <div class="edu">
-    <div class="degree">
-      <button class="thumb" type="button" data-zoom="assets/cert-degree.jpg"><img src="assets/cert-degree.jpg" loading="lazy" alt="شهادة تخرج جامعة أسيوط" data-alt-ar="شهادة تخرج جامعة أسيوط" data-alt-en="Assiut University graduation certificate"></button>
-      <div>
-        <h3><span class="ar" lang="ar">ليسانس الآداب – تخصص الإعلام</span><span class="en" lang="en">Bachelor's degree in Media</span></h3>
-        <p><span class="ar" lang="ar">جامعة أسيوط – دور يونيو 2019</span><span class="en" lang="en">Assiut University – class of 2019</span></p>
-        <p><span class="ar" lang="ar">التقدير العام: جيد (72.10%)</span><span class="en" lang="en">Overall grade: Good (72.10%)</span></p>
-      </div>
-    </div>
-    <div>
-      <ul class="courses">
-        <li><span class="ar" lang="ar">العلاقات العامة والتخطيط الاستراتيجي والتنفيذ</span><span class="en" lang="en">Public Relations and Strategic Planning &amp; Execution</span></li>
-        <li><span class="ar" lang="ar">أساسيات التسويق الرقمي</span><span class="en" lang="en">Digital Marketing Fundamentals</span><small><span class="ar" lang="ar">الكلية الكندية الدولية</span><span class="en" lang="en">Canadian International College</span></small></li>
-        <li><span class="ar" lang="ar">ورشة إنتاج الإعلان التليفزيوني</span><span class="en" lang="en">TV Advertisement Production Workshop</span><small><span class="ar" lang="ar">الجامعة الأمريكية بالقاهرة</span><span class="en" lang="en">The American University in Cairo</span></small></li>
-        <li><span class="ar" lang="ar">حاضنة أعمال الشركات الصغيرة والمتوسطة – أسيوط، سبتمبر 2024</span><span class="en" lang="en">SME business incubator, Assiut – September 2024</span><small><span class="ar" lang="ar">أثر بالتعاون مع بلان إنترناشونال إيجيبت</span><span class="en" lang="en">Athar with Plan International Egypt</span></small></li>
-      </ul>
-      <div class="certs">
-        <figure><button class="thumb" type="button" data-zoom="assets/cert-athar.jpg"><img src="assets/cert-athar.jpg" loading="lazy" alt="شهادة المشاركة في حاضنة الأعمال" data-alt-ar="شهادة المشاركة في حاضنة الأعمال" data-alt-en="Business incubator participation certificate"></button><figcaption><span class="ar" lang="ar">شهادة حاضنة الأعمال</span><span class="en" lang="en">Incubator certificate</span></figcaption></figure>
-        <figure><button class="thumb" type="button" data-zoom="assets/cert-experience.jpg"><img src="assets/cert-experience.jpg" loading="lazy" alt="شهادة خبرة من الجمعية التعاونية" data-alt-ar="شهادة خبرة من الجمعية التعاونية" data-alt-en="Reference letter from the cooperative association"></button><figcaption><span class="ar" lang="ar">شهادة خبرة</span><span class="en" lang="en">Reference letter</span></figcaption></figure>
-      </div>
-    </div>
-  </div>
+<section class="panel soon" id="p-music" aria-label="إنتاج الأغاني"><div class="inner">
+<span class="pill"><span class="ar" lang="ar">قريبًا</span><span class="en" lang="en">Coming soon</span></span><div class="rule"></div>
+<h2><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></h2>
+<p><span class="ar" lang="ar">هذا القسم قيد الإعداد، وسيتم عرض الأعمال هنا قريبًا.</span><span class="en" lang="en">This section is being prepared. The work will be shown here soon.</span></p>
 </div></section>
-
-<section id="moments"><div class="wrap">
-  <h2><span class="ar" lang="ar">لحظات</span><span class="en" lang="en">Moments</span></h2>
-  <div class="moments">
-    <figure><img src="assets/moment-1.jpg" loading="lazy" alt="محمد علاء الدين مع ضيفة في مناسبة" data-alt-ar="محمد علاء الدين مع ضيفة في مناسبة" data-alt-en="Mohamed Alaa Eldin with a guest at an event"></figure>
-    <figure><img src="assets/moment-2.jpg" loading="lazy" alt="محمد علاء الدين مع ضيف في فعالية" data-alt-ar="محمد علاء الدين مع ضيف في فعالية" data-alt-en="Mohamed Alaa Eldin with a guest at an event"></figure>
-    <figure><img src="assets/moment-3.jpg" loading="lazy" alt="محمد علاء الدين مع ضيفة في لقاء" data-alt-ar="محمد علاء الدين مع ضيفة في لقاء" data-alt-en="Mohamed Alaa Eldin with a guest at a meeting"></figure>
-    <figure><img src="assets/moment-4.jpg" loading="lazy" alt="لقطة سيلفي من فعالية" data-alt-ar="لقطة سيلفي من فعالية" data-alt-en="A selfie at an event"></figure>
-  </div>
-</div></section>
-</main>
-
-<footer id="contact" class="contact"><div class="wrap">
-  <h2><span class="ar" lang="ar">تواصل معي</span><span class="en" lang="en">Get in touch</span></h2>
-  <ul class="cl">
-    <li><small><span class="ar" lang="ar">الهاتف</span><span class="en" lang="en">Phone</span></small><a class="ltr" href="tel:+201026281654">+20 102 628 1654</a></li>
-    <li><small><span class="ar" lang="ar">واتساب</span><span class="en" lang="en">WhatsApp</span></small><a href="https://wa.me/201026281654" target="_blank" rel="noopener"><span class="ar" lang="ar">راسلني على واتساب</span><span class="en" lang="en">Message me on WhatsApp</span></a></li>
-    <li><small><span class="ar" lang="ar">البريد الإلكتروني</span><span class="en" lang="en">Email</span></small><a class="ltr" href="mailto:Mo7md1234za@gmail.com">Mo7md1234za@gmail.com</a></li>
-    <li><small>LinkedIn</small><a href="https://www.linkedin.com/in/mohammed-alaa-a08548279" target="_blank" rel="noopener"><span class="ar" lang="ar">الملف على لينكدإن</span><span class="en" lang="en">LinkedIn profile</span></a></li>
-    <li><small><span class="ar" lang="ar">الموقع</span><span class="en" lang="en">Location</span></small><span><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></span></li>
-  </ul>
-  <p class="copy">© 2026 <span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></p>
-</div></footer>
-
+</main></div>
 <dialog id="lb"><button id="lbclose" type="button">Close</button><img alt=""></dialog>
 <script>
 (function(){
@@ -315,6 +351,52 @@ dialog#lb button{position:absolute;top:-2.6rem;inset-inline-end:0;background:var
       document.addEventListener('keydown',end,{once:true});
     }else{sp.remove()}
   }
+})();
+
+(function(){
+  var root=document.documentElement,rail=document.getElementById('rail'),
+      panels=[].slice.call(rail.children),links=[].slice.call(document.querySelectorAll('nav a[data-i]')),
+      hdr=document.querySelector('header.top'),lb=document.getElementById('lb'),idx=0;
+  function hh(){root.style.setProperty('--hh',hdr.offsetHeight+'px')}
+  hh();window.addEventListener('resize',hh);
+  if(window.ResizeObserver)new ResizeObserver(hh).observe(hdr);
+  function go(i,push){
+    i=Math.max(0,Math.min(panels.length-1,i));
+    var prev=idx;idx=i;
+    rail.style.setProperty('--i',i);
+    panels.forEach(function(p,k){
+      var on=k===i;p.classList.toggle('active',on);
+      if(on){p.removeAttribute('inert');p.setAttribute('aria-hidden','false')}
+      else{p.setAttribute('inert','');p.setAttribute('aria-hidden','true')}
+    });
+    links.forEach(function(a,k){
+      a.classList.toggle('active',k===i);
+      if(k===i){a.setAttribute('aria-current','page');try{a.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})}catch(e){}}
+      else a.removeAttribute('aria-current');
+    });
+    if(push!==false){try{history.replaceState(null,'','#'+panels[i].id)}catch(e){}}
+    if(prev!==i){setTimeout(function(){panels[prev].scrollTop=0},750)}
+  }
+  links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.getAttribute('data-i'))})});
+  function fromHash(){var h=(location.hash||'').slice(1);for(var k=0;k<panels.length;k++){if(panels[k].id===h)return k}return 0}
+  window.addEventListener('hashchange',function(){go(fromHash(),false)});
+  go(fromHash(),false);
+  document.addEventListener('keydown',function(e){
+    if(lb.open||e.altKey||e.ctrlKey||e.metaKey)return;
+    var rtl=root.dir==='rtl';
+    if(e.key==='ArrowRight')go(idx+(rtl?-1:1));
+    else if(e.key==='ArrowLeft')go(idx+(rtl?1:-1));
+  });
+  var sx=0,sy=0,tracking=false;
+  document.addEventListener('touchstart',function(e){
+    if(lb.open||e.target.closest('nav')||e.touches.length!==1){tracking=false;return}
+    tracking=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!tracking)return;tracking=false;
+    var t=e.changedTouches[0],dx=sx-t.clientX,dy=sy-t.clientY;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(idx+(dx>0?1:-1));
+  },{passive:true});
 })();
 </script>
 </body>
