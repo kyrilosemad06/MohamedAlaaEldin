@@ -286,6 +286,98 @@ header.top .wrap{justify-content:center}
 .cbtn{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(201,162,75,.4);background:transparent;color:var(--gold-hi);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .cbtn svg{width:1.3rem;height:1.3rem}
 .cbtn:hover{background:var(--gold);color:#0B0B0C;border-color:var(--gold)}
+
+/* ===== horizontal focus gallery (lecturer & monitor) ===== */
+.hgal{--gh:clamp(13rem,calc(100dvh - var(--hh,5rem) - 19rem),32rem);position:relative;width:100vw;margin-inline:calc(50% - 50vw);height:calc(var(--gh) + 3rem);overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hgal.drag{cursor:grabbing}
+.hgal:focus-visible{outline-offset:-6px;outline-width:2px}
+.hgi{--w:min(calc(var(--gh) * var(--ar)),78vw);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:var(--ar);margin:0;border-radius:14px;overflow:hidden;background:#111;border:1px solid rgba(201,162,75,.28);box-shadow:0 18px 40px rgba(0,0,0,.5);will-change:transform,opacity;cursor:pointer;transition:border-color .4s,box-shadow .4s}
+.hgi.on{border-color:rgba(201,162,75,.75);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 60px rgba(201,162,75,.16);cursor:zoom-in}
+.hgi img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.hgi img.ld{opacity:1}
+@media(max-width:700px){.hgi{--w:min(calc(var(--gh) * var(--ar)),80vw)}}
+.hnav{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:.5rem}
+.hcount{min-width:6rem;text-align:center;color:var(--muted);font-size:1.15rem;letter-spacing:.14em;direction:ltr}
+.cbtn:disabled{opacity:.3;pointer-events:none}
+
+/* ===== fullscreen viewer ===== */
+#gv{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none;direction:ltr;overflow:hidden}
+#gv.open{visibility:visible;pointer-events:auto}
+#gv .gvbg{position:absolute;inset:0;background:rgba(6,6,7,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .5s ease}
+#gv.on .gvbg{opacity:1}
+#gv .gvstage{position:absolute;inset:0;touch-action:none;cursor:default}
+.gvs{position:absolute;inset:0;will-change:transform,opacity}
+.gvimg{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:10px;object-fit:cover;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.6);-webkit-user-drag:none;user-select:none;will-change:transform}
+.gvbar{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:max(1rem,env(safe-area-inset-top)) max(1.2rem,env(safe-area-inset-right)) 0 max(1.2rem,env(safe-area-inset-left));pointer-events:none;opacity:0;transition:opacity .45s ease .1s}
+#gv.on .gvbar,#gv.on .gvnav{opacity:1}
+.gvcount{color:var(--text);font-size:1.3rem;letter-spacing:.18em;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.gvx,.gvnav{pointer-events:auto;width:3.4rem;height:3.4rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(201,162,75,.5);background:rgba(20,20,21,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold-hi);cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .45s}
+.gvx svg,.gvnav svg{width:1.5rem;height:1.5rem}
+.gvx:hover,.gvnav:hover{background:var(--gold);color:#0B0B0C;border-color:var(--gold)}
+.gvnav{position:absolute;top:50%;margin-top:-1.7rem;opacity:0}
+.gvp{left:max(1.2rem,env(safe-area-inset-left))}
+.gvn{right:max(1.2rem,env(safe-area-inset-right))}
+.gvnav[hidden]{display:none}
+@media(max-width:700px){
+ .gvnav{top:auto;bottom:max(1.2rem,env(safe-area-inset-bottom));margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){#gv .gvbg,.gvbar{transition-duration:1ms}}
+
+/* ===== editorial story slider (business development) ===== */
+#p-business .inner{margin-block:0 auto}
+.sp{--o:0 50%}
+html[dir=rtl] .sp{--o:100% 50%}
+.sp-h{font-size:clamp(1.9rem,3vw,2.6rem) !important;margin-bottom:.2rem !important}
+.sp-top{position:sticky;top:calc(var(--hh,5rem) + .2rem);z-index:6;padding:.6rem 0 .5rem;background:linear-gradient(var(--bg) 84%,rgba(11,11,12,0))}
+.sp-nav{display:flex;align-items:center;gap:.9rem;direction:ltr}
+.sp-steps{flex:1;display:flex;direction:var(--d);gap:.55rem;min-width:0}
+.sp-step{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5rem;background:none;border:0;padding:.35rem 0;font:inherit;color:var(--muted);cursor:pointer;text-align:start;transition:color .3s}
+.sp-step:hover{color:var(--text)}
+.sp-step.on{color:var(--gold-hi)}
+.sp-lab{display:flex;gap:.45rem;align-items:baseline;font-size:1.05rem;font-weight:500;white-space:nowrap;line-height:1.3}
+.sp-lab .en{letter-spacing:.16em;font-size:.95rem}
+.sp-lab b{font-weight:700;letter-spacing:.06em}
+.sp-bar{position:relative;display:block;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.sp-bar i{position:absolute;inset:0;background:var(--gold);opacity:.6;transform:scaleX(0);transform-origin:var(--o);transition:opacity .3s,background .3s}
+.sp-step.on .sp-bar i{background:var(--gold-hi);opacity:1;box-shadow:0 0 10px rgba(232,203,124,.6)}
+.sp-up{display:flex;align-items:baseline;gap:.5rem;margin:.35rem 0 0;padding:.1rem 0;background:none;border:0;font:inherit;font-size:1.05rem;color:var(--muted);cursor:pointer;max-width:100%;text-align:start;transition:color .2s,opacity .3s}
+.sp-up:hover{color:var(--gold-hi)}
+.sp-up[hidden]{display:flex;visibility:hidden}
+.sp-up .k{color:var(--gold);flex:none}
+.sp-up .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sp-frame{position:relative;overflow:hidden;margin-top:1.3rem;touch-action:pan-y;overscroll-behavior-x:contain;outline-offset:-4px}
+.sp-frame.drag{cursor:grabbing}
+.sp-slide{position:absolute;top:0;left:0;width:100%;will-change:transform,opacity}
+.sp-fig{position:relative;margin:0;height:clamp(15rem,52dvh,34rem);display:flex;gap:.7rem;border-radius:18px;overflow:hidden;border:1px solid rgba(201,162,75,.4);background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sp-bg{position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(28px) saturate(1.2) brightness(.42);pointer-events:none;-webkit-user-drag:none}
+.sp-img{position:relative;z-index:1;flex:1 1 0;min-width:0;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;opacity:0;transition:opacity .5s}
+.sp-img.ld{opacity:1}
+.sp-body{max-width:46rem;margin:2.2rem auto 1rem;text-align:start;direction:rtl}
+.sp-meta{display:flex;align-items:baseline;gap:.7rem;direction:ltr;justify-content:flex-end;color:var(--gold)}
+.sp-no{font-size:clamp(3.2rem,6vw,4.8rem);font-weight:900;line-height:1;color:var(--gold)}
+.sp-of{font-size:1.2rem;color:var(--muted);letter-spacing:.12em}
+.sp-title{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:900;line-height:1.4;margin:.3rem 0 1rem;color:var(--text);text-wrap:balance}
+.sp-body .rule{margin-bottom:1.6rem}
+.sp-text{user-select:text;-webkit-user-select:text;cursor:auto;text-wrap:pretty}
+.sp-text p{font-size:1.32rem;line-height:2.05;margin:0 0 1.15rem}
+.sp-text p.lead{font-size:1.5rem;color:var(--gold-hi);font-weight:500;line-height:1.9;margin-bottom:1.5rem}
+.sp-text h4{font-size:1.5rem;font-weight:700;color:var(--gold-hi);line-height:1.6;margin:2.1rem 0 .7rem}
+.sp-text ul{margin:0 0 1.2rem;padding-inline-start:1.5rem;font-size:1.3rem;line-height:2}
+.sp-text li{margin-bottom:.3rem}
+.sp-text li::marker{color:var(--gold)}
+.sp-pt{margin:1.7rem 0 1.2rem;padding-inline-start:1.3rem;border-inline-start:3px solid var(--gold)}
+.sp-pt h5{font-size:1.4rem;font-weight:700;line-height:1.6;margin:0 0 .5rem;color:var(--text)}
+.sp-pt p:last-child{margin-bottom:0}
+.sp-q{margin:2rem 0 1rem;padding:1.2rem 1.5rem;background:linear-gradient(180deg,rgba(201,162,75,.1),rgba(201,162,75,.03));border:1px solid rgba(201,162,75,.35);border-radius:14px}
+.sp-q p{margin:0 0 .3rem;font-size:1.45rem;font-weight:700;color:var(--gold-hi);line-height:1.9}
+.sp-q p:last-child{margin-bottom:0}
+@media(max-width:700px){
+ .sp-lab .w{display:none}
+ .sp-nav{gap:.5rem}
+ .sp-body{margin-top:1.6rem}
+ .sp-text p{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){.sp-img,.hgi img{transition-duration:1ms}}
 </style>
 </head>
 <body>
@@ -317,19 +409,131 @@ header.top .wrap{justify-content:center}
 <article class="card"><h3><span class="ar" lang="ar">مدير العلاقات العامة</span><span class="en" lang="en">PR Manager</span></h3><div class="org"><span class="ar" lang="ar">جريدة الشرق المصرية</span><span class="en" lang="en">Al-Sharq Egyptian Newspaper</span></div><ul><li><span class="ar" lang="ar">بناء العلاقات الإعلامية والعامة.</span><span class="en" lang="en">Built media and public relationships.</span></li><li><span class="ar" lang="ar">تنظيم الفعاليات الصحفية ووضع استراتيجيات العلاقات العامة.</span><span class="en" lang="en">Organized press events and developed PR strategies.</span></li></ul></article>
 <article class="card"><h3><span class="ar" lang="ar">المدير التنفيذي</span><span class="en" lang="en">Executive Director</span></h3><div class="org"><span class="ar" lang="ar">جريدة الوسيط الدولية الإعلانية</span><span class="en" lang="en">Al-Waseet International Advertising Newspaper</span></div><ul><li><span class="ar" lang="ar">الإشراف على العمل التحريري وخطط التسويق.</span><span class="en" lang="en">Oversaw editorial operations and marketing plans.</span></li><li><span class="ar" lang="ar">إدارة عملاء الإعلانات وضمان جودة المحتوى.</span><span class="en" lang="en">Managed advertising clients and kept content quality high.</span></li></ul></article>
 </div></div></section>
-<section class="panel soon" id="p-lecturer" aria-label="محاضر ومونيتور"><div class="inner">
-<span class="pill"><span class="ar" lang="ar">قريبًا</span><span class="en" lang="en">Coming soon</span></span><div class="rule"></div>
-<h2><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer & Monitor</span></h2>
-<p><span class="ar" lang="ar">هذا القسم قيد الإعداد، وسيتم عرض الأعمال هنا قريبًا.</span><span class="en" lang="en">This section is being prepared. The work will be shown here soon.</span></p>
+<section class="panel" id="p-lecturer" aria-label="محاضر ومونيتور"><div class="inner">
+<h2><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></h2>
+<div class="hgal" id="hg" tabindex="0" role="region" aria-roledescription="carousel"><div class="hgt"><figure class="hgi" style="--ar:1.7771" data-full="assets/gallery/lecturer-1-full.jpg"><img data-src="assets/gallery/lecturer-1.jpg" width="1100" height="619" decoding="async" draggable="false" alt="محاضر يقدّم ورشة في المركز الجامعي للتطوير المهني" data-alt-ar="محاضر يقدّم ورشة في المركز الجامعي للتطوير المهني" data-alt-en="Presenting a workshop at the University Center for Career Development"></figure><figure class="hgi" style="--ar:1.7771" data-full="assets/gallery/lecturer-2-full.jpg"><img data-src="assets/gallery/lecturer-2.jpg" width="1100" height="619" decoding="async" draggable="false" alt="محاضر يشرح فكرة على الشاشة أمام الحضور" data-alt-ar="محاضر يشرح فكرة على الشاشة أمام الحضور" data-alt-en="Explaining an idea on screen in front of the audience"></figure></div></div>
+<div class="hnav"><button class="cbtn" id="hgL" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="hcount" id="hgn" aria-live="polite">01 / 02</span><button class="cbtn" id="hgR" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
 </div></section>
-<section class="panel" id="p-business" aria-label="تطوير الأعمال"><div class="inner">
-<h2><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></h2>
-<div class="cards">
-<article class="card"><h3><span class="ar" lang="ar">مدير مشروع</span><span class="en" lang="en">Project Manager</span></h3><div class="org"><span class="ar" lang="ar">الجمعية التعاونية للبناء والإسكان للعاملين باتحاد الإذاعة والتليفزيون بأسيوط</span><span class="en" lang="en">Cooperative Association for Housing and Construction for Employees of the Radio and Television Union, Assiut</span></div><span class="when"><span class="ar" lang="ar">يوليو 2023 – أبريل 2025</span><span class="en" lang="en">July 2023 – April 2025</span></span><br><ul><li><span class="ar" lang="ar">إدارة وتنفيذ مشروعات الإسكان بالتعاون مع أعضاء الجمعية (مشروع أبراج الإعلاميين بمدينة أسيوط).</span><span class="en" lang="en">Managed and delivered housing projects together with the association's members (the Media Professionals' Towers project in Assiut).</span></li><li><span class="ar" lang="ar">التنسيق مع الجهات المعنية لضمان سير العمل بكفاءة وجودة عالية.</span><span class="en" lang="en">Coordinated with the relevant authorities to keep work efficient and high quality.</span></li><li><span class="ar" lang="ar">متابعة الجوانب المالية والإدارية لمختلف المشروعات.</span><span class="en" lang="en">Monitored the financial and administrative side of each project.</span></li></ul><button class="link" type="button" data-zoom="assets/cert-experience.jpg"><span class="ar" lang="ar">عرض شهادة الخبرة</span><span class="en" lang="en">View the reference letter</span></button></article>
-<article class="card"><h3><span class="ar" lang="ar">مدير فرع</span><span class="en" lang="en">Branch Manager</span></h3><div class="org"><span class="ar" lang="ar">آخر ساعة – معجنات خاصة</span><span class="en" lang="en">Akher Sa'a – Special Pastry</span></div><ul><li><span class="ar" lang="ar">إدارة العمليات اليومية للفرع.</span><span class="en" lang="en">Ran the branch's daily operations.</span></li><li><span class="ar" lang="ar">قيادة الفريق لتحقيق أهداف المبيعات وتجاوزها.</span><span class="en" lang="en">Led the team to meet and exceed sales targets.</span></li><li><span class="ar" lang="ar">متابعة مستويات المخزون والتنسيق مع الموردين.</span><span class="en" lang="en">Tracked stock levels and coordinated with suppliers.</span></li></ul></article>
+<section class="panel" id="p-business" aria-label="تطوير الأعمال"><div class="inner sp" id="sp">
+<h2 class="sp-h"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></h2>
+<div class="sp-top">
+<div class="sp-nav"><button class="cbtn" id="spL" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="sp-steps"><button class="sp-step" type="button" data-i="0"><span class="sp-lab"><span class="w"><span class="ar" lang="ar">قصة</span><span class="en" lang="en">STORY</span></span><b>01</b></span><span class="sp-bar"><i></i></span></button><button class="sp-step" type="button" data-i="1"><span class="sp-lab"><span class="w"><span class="ar" lang="ar">قصة</span><span class="en" lang="en">STORY</span></span><b>02</b></span><span class="sp-bar"><i></i></span></button><button class="sp-step" type="button" data-i="2"><span class="sp-lab"><span class="w"><span class="ar" lang="ar">قصة</span><span class="en" lang="en">STORY</span></span><b>03</b></span><span class="sp-bar"><i></i></span></button><button class="sp-step" type="button" data-i="3"><span class="sp-lab"><span class="w"><span class="ar" lang="ar">قصة</span><span class="en" lang="en">STORY</span></span><b>04</b></span><span class="sp-bar"><i></i></span></button><button class="sp-step" type="button" data-i="4"><span class="sp-lab"><span class="w"><span class="ar" lang="ar">قصة</span><span class="en" lang="en">STORY</span></span><b>05</b></span><span class="sp-bar"><i></i></span></button><button class="sp-step" type="button" data-i="5"><span class="sp-lab"><span class="w"><span class="ar" lang="ar">قصة</span><span class="en" lang="en">STORY</span></span><b>06</b></span><span class="sp-bar"><i></i></span></button><button class="sp-step" type="button" data-i="6"><span class="sp-lab"><span class="w"><span class="ar" lang="ar">قصة</span><span class="en" lang="en">STORY</span></span><b>07</b></span><span class="sp-bar"><i></i></span></button></div><button class="cbtn" id="spR" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<button class="sp-up" id="spup" type="button"><span class="k"><span class="ar" lang="ar">التالي:</span><span class="en" lang="en">Up next:</span></span><span class="t" lang="ar" dir="rtl"></span></button>
 </div>
-<h3 class="sub"><span class="ar" lang="ar">المهارات</span><span class="en" lang="en">Key skills</span></h3>
-<ul class="skills-all"><li><span class="ar" lang="ar">القيادة الإبداعية</span><span class="en" lang="en">Creative leadership</span></li><li><span class="ar" lang="ar">إدارة المنتجات</span><span class="en" lang="en">Product management</span></li><li><span class="ar" lang="ar">حل المشكلات المعقدة</span><span class="en" lang="en">Complex problem solving</span></li><li><span class="ar" lang="ar">الإدارة الإعلامية</span><span class="en" lang="en">Media management</span></li><li><span class="ar" lang="ar">التسويق الاستراتيجي</span><span class="en" lang="en">Strategic marketing</span></li><li>Google Analytics</li><li><span class="ar" lang="ar">التواصل والإقناع</span><span class="en" lang="en">Communication and persuasion</span></li><li><span class="ar" lang="ar">العمل الجماعي والتعاون</span><span class="en" lang="en">Teamwork and collaboration</span></li><li><span class="ar" lang="ar">الحاسب الآلي: إدخال البيانات والطباعة والكتابة</span><span class="en" lang="en">Computer skills: data entry, printing and typing</span></li><li><span class="ar" lang="ar">المرونة والقدرة على التكيّف</span><span class="en" lang="en">Flexibility and adaptability</span></li></ul>
+<div class="sp-frame" id="spf" tabindex="0" role="region" aria-roledescription="carousel">
+<article class="sp-slide" data-i="0" aria-roledescription="slide" aria-label="1 / 7">
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-1.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-1.webp" alt="علوم الرياضة.. من الإحباط إلى مسار التحكيم" draggable="false" decoding="async"></figure>
+<div class="sp-body" lang="ar" dir="rtl">
+<div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">01</span></div>
+<h3 class="sp-title">علوم الرياضة.. من الإحباط إلى مسار التحكيم</h3><div class="rule"></div>
+<div class="sp-text">
+<p>من فترة كلمتني أم فاضلة من أسيوط بتشتكيلي من بنتها البنت كانت علمي علوم ومجابتش المجموع اللي كانت بتحلم بيه فدخلت كلية علوم الرياضة (التربية الرياضية سابقاً)</p>
+<p>الأم بتقولي بنتي محبطة وقاعدة طول الليل والنهار على الموبايل ومش شايفة مستقبل للكلية ونفسي ربنا يكرمها وتفلح.</p>
+<p>قعدت أتكلم مع البنت ووالدتها عشان نرسم خطة عمل (Career Path) تحول الكلية دي من مجرد شهادة لمشروع ناجح ومربح</p>
+<h4>الاقتراح الأول</h4>
+<p>قولتلها تركزي في لعبة زي الكاراتيه أو الألعاب الفردية فيها بطولات وفلوس كويسة وعقود في أندية كبيرة زي الأهلي والزمالك وسموحة.</p>
+<p>هنا ظهرت عقبة واقعية الأم قالتلي إحنا عيلة محافظة وبنخاف على بنتنا من السفر الكتير والمعسكرات بره المحافظة.</p>
+<h4>🔹 الحل البديل (تطوير الخطة بما يناسب الواقع)</h4>
+<p>كمطور أعمال مهمتك مش إنك تفرض حل مثالي مهمتك تلاقي الحل الأنسب لظروف العميل</p>
+<p>فوراً غيرنا المسار وقولتلها خلاص الحل في التحكيم الرياضي (حكمات كرة القدم) بالاتحاد المصري ⚽🚩</p>
+<h4>ليه المسار ده عبقري للبنت ؟</h4>
+<div class="sp-pt"><h5>١- مناسب لظروف العيلة</h5><p>هتشترك في نادي في أسيوط لمدة سنة تجهز بدنياً وتبدأ تحكم مباريات الناشئين والدرجات الأدنى جوه منطقة أسيوط يعني جنب بيتها وأهلها.</p></div>
+<div class="sp-pt"><h5>٢- استغلال وقت الموبايل</h5><p>بعتلها كتاب قانون التحكيم (PDF) عشان تستغل قعدتها على الموبايل في إنها تذاكر وتثقف نفسها رياضياً.</p></div>
+<div class="sp-pt"><h5>٣- مستقبل مضمون ومربح</h5><p>على ما تتخرج من الكلية هتكون خدت خبرة وشهادات معتمدة وساعتها تقدر تترقى وتحكم في الدوري الممتاز وتوصل للشارة الدولية وهي واقفة على أرض صلبة.</p></div>
+<h4>الرسالة من القصة دي لكل أب وأم وكل شاب</h4>
+<blockquote class="sp-q"><p>مفيش حاجة اسمها كلية ملهاش مستقبل</p><p>في حاجة اسمها رؤية وتخطيط</p><p>أي مجال ليه مستقبل</p></blockquote>
+</div></div></article><article class="sp-slide" data-i="1" aria-roledescription="slide" aria-label="2 / 7">
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-2.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-2.webp" alt="توسّع معمل تحاليل بلا فروع جديدة" draggable="false" decoding="async"></figure>
+<div class="sp-body" lang="ar" dir="rtl">
+<div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">02</span></div>
+<h3 class="sp-title">توسّع معمل تحاليل بلا فروع جديدة</h3><div class="rule"></div>
+<div class="sp-text">
+<p>خطة توسع حقيقية اشتغلت عليها لمعمل تحاليل طبية قررنا فيها إننا مش هننافس المعامل العملاقة في الإعلانات ولا في الأسعار هنافس باستراتيجية جديدة ونكسب حصة سوقية ضخمة في أسيوط ومراكزها من غير ما نصرف ملايين في فتح فروع جديدة</p>
+<p>الزتونة كانت في تطبيق فكرتين بره الصندوق تماماً</p>
+<h4>أولاً: ضرب البيروقراطية بلوحة تحكم</h4>
+<p>أكبر أزمة بتواجه موظف الجامعة أو عضو النقابة (زي المهندسين والأطباء) لما يروح معمل كبير، هي دوامة خطاب التحويل الورقي روح النقابة اختم، ارجع المعمل، استنى المراجعة!</p>
+<p>الحل اللي صممناه بدل ما ننافس في السعر نافسنا في الراحة والسرعة</p>
+<p>عرضنا على إدارات النقابات والهيئات ربطهم بـ بوابة رقمية مجانية (B2B Corporate Portal) الموظف يدخل ببياناته من موبايله يطلع أمر التحليل في ثواني والموافقة توصل للمعمل فوراً.</p>
+<p>بكده كسبنا ولاء آلاف الموظفين وخلصناهم من صداع الروتين</p>
+<h4>ثانياً: احتلال القرى بـ &quot;صفر إيجارات&quot;</h4>
+<p>لو حبيت تفتح فرع لمعمل في قرية كبيرة زي &quot;مير&quot; أو &quot;بني عدي&quot; هتحتاج إيجار، تجهيزات، تراخيص، وموظفين بمئات الآلاف.</p>
+<p>الحل العبقري بدل ما نفتح فرع روحنا لأكبر صيدلية في القرية وحولتها لنقطة سحب معتمدة</p>
+<ul><li>بندرب ممرض الصيدلية على بروتوكول سحب العينات الخاص بالمعمل.</li><li>بنوفر لهم حافظة عينات مبردة (Cooling Box)</li><li>مندوب موتوسيكل بيعدي مرتين في اليوم يجمع العينات وينقلها للمعمل الرئيسي في أسيوط.</li></ul>
+<h4>النتيجة؟ مكسب للطرفين (Win-Win)</h4>
+<p>الصيدلي بياخد عمولة محترمة وكمان بيضمن إن المريض هيشتري منه العلاج أول ما نتيجة التحليل تطلع والمعمل قدر يغطي القرية بالكامل ويجمع عيناتها من غير ما يدفع جنيه واحد إيجار أو تراخيص</p>
+</div></div></article><article class="sp-slide" data-i="2" aria-roledescription="slide" aria-label="3 / 7">
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-3.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-3.webp" alt="نموذج عمل وخطة توسع متكاملة" draggable="false" decoding="async"></figure>
+<div class="sp-body" lang="ar" dir="rtl">
+<div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">03</span></div>
+<h3 class="sp-title">نموذج عمل وخطة توسع متكاملة</h3><div class="rule"></div>
+<div class="sp-text">
+<p class=lead>لشركة المتحدة وود لتجارة واستيراد وتصدير الأخشاب</p>
+<h4>🔹 أولاً: منصة الربط بالمنفعة قفل الدائرة على 3 شرائح</h4>
+<div class="sp-pt"><h5>1️⃣ مهندس الديكور (صانع القرار)</h5><p>كتالوج 3D جاهز بخامات الشركة الحصرية</p><p>أول ما يعتمد الخامة في مقايسة شقة أو فيلا (مثلاً بـ 150 ألف جنيه) بينزله 5% كاش باك فوري (7,500 جنيه) على محفظته بمجرد السحب من المخزن كده بنضمن ولاء المهندس بأقل تكلفة تسويقية</p></div>
+<div class="sp-pt"><h5>2️⃣ النجار وصاحب الورشة</h5><p>تسجيل مجاني برقم تليفونه وبس والمنصة بتبعتله زبون جاهز من السوشيال ميديا وفوق ده بياخد 3% خصم فوري + 2% رصيد تراكمي على فاتورته من المخزن</p><p>النجار هنا مستحيل يشتري من أي منافس لأن الشركة بقت مصدر رزقه (الزبون + الخصم)</p></div>
+<div class="sp-pt"><h5>3️⃣ المطورين العقاريين (B2B)</h5><p>إصدار بونات تشطيب للمطورين في أسيوط الجديدة وناصر بقيمة 15 ألف جنيه بتباع للمطور بـ 7,500 جنيه يوزعها كهدايا لعملائه العميل بيدخل مخازن الشركة مجبراً لاستبدال البون وده يضمن مبيعات بملايين للكومباوند الواحد</p></div>
+<h4>ثانياً: احتلال المشهد البصري بـ (حملة الواجهات الحرة)</h4>
+<p>بدل ما نأجر لوحات إعلانية (Outdoor) بتكلفة شهرية بتروح في الهوا نجدد واجهات أكبر 50 معرض وورشة في أسيوط مجاناً وبـ كلمة شرف من غير عقود منفرة</p>
+<div class="sp-pt"><h5>الذكاء المالي</h5><p>الواجهة الفخمة (كلادينج وليد وسيكوريت) تكلفتها في السوق توصل لـ 80 ألف جنيه لكن بقوة المستورد نعمل مقايضة خشب مع مصانع الكلادينج والزجاج فتنزل التكلفة لـ 30 ألف جنيه بس للواجهة</p></div>
+<div class="sp-pt"><h5>التصميم الذكي</h5><p>70% من اليافطة باسم ورشة العميل (عشان نرفع برستيجه قدام زباينه وجيرانه) و 30% لوجو وهوية المستورد.</p></div>
+<div class="sp-pt"><h5>الحسبة التجارية (ROI)</h5><p>سحب الورشة الشهري (حوالي 40 ألف جنيه) بيحقق صافي ربح للمستورد حوالي 6,000 جنيه شهرياً</p><p>يعني الشركة تسترد ثمن الواجهة بالكامل في 5 شهور فقط وبعدها الورشة تتحول لماكينة سحب أرباح صافية لسنين وصاحبها مستحيل يشيل اليافطة عشان ميبوظش شكل محله</p></div>
+</div></div></article><article class="sp-slide" data-i="3" aria-roledescription="slide" aria-label="4 / 7">
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-4.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-4.webp" alt="موهبة الرسم.. نواة براند أزياء" draggable="false" decoding="async"></figure>
+<div class="sp-body" lang="ar" dir="rtl">
+<div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">04</span></div>
+<h3 class="sp-title">موهبة الرسم.. نواة براند أزياء</h3><div class="rule"></div>
+<div class="sp-text">
+<p>من كام يوم تواصلت معايا أم فاضلة بتدور على حل لبنتها اللي في الصف الخامس الابتدائي</p>
+<p>البنت عندها موهبة حلوة في الرسم لكن للأسف زي أغلب الجيل ده وقتها كله ضايع على التيك توك والسوشيال ميديا</p>
+<p>الأم حاولت تنمي موهبتها وراحت أماكن حكومية زي قصر الثقافة لكن للأسف دخلت في دوامة الروتين (لما نفتح التقديم.. لما المجموعة تكمل.. ومفيش أي خطوة عملية).</p>
+<p>هنا كان دوري كمطور أعمال إني أبص للموهبة دي بعين السوق مش بعين الهواية</p>
+<h4>تشخيص المشكلة</h4>
+<p>الرسم الحر (بورتريهات ومناظر طبيعية) جميل كهواية لكن في سوق العمل المنافسة فيه شرسة ومردوده بطيء.</p>
+<h4>🔹 الحل: التخصص المبكر</h4>
+<p>اقترحت على الأم إننا نوجه موهبة البنت من دلوقتي لتخصص مطلوب جداً وبيأكل عيش بجد وهو تصميم الأزياء (Fashion Design). 👗✂️</p>
+<p>ورسمنا خطة عملية فوراً: بدل الانتظار في طوابير الروتين نجيب لها مدربة متخصصة (خريجة فنون جميلة أو فنون تطبيقية) تأسسها صح في:</p>
+<ul><li>أبعاد ورسم &quot;المانيكان&quot; وتناسق الجسم.</li><li>أساسيات الباترون والقص.</li><li>أنواع الأقمشة والخامات المناسبة لكل تصميم</li></ul>
+<h4>النتيجة المبهرة</h4>
+<p>البنت كانت قاعدة معانا وسمعت الكلام بتركيز وأول ما روحت البيت مسكت الورقة والقلم وبعتتلي الرسمة اللي في الصورة دي!</p>
+<p>لو ركزتوا في الرسمة هتلاقوا طفلة في خامسة ابتدائي بتفكر بعقلية مصممة راسمة قصة فستان وتفاصيل أكمام وتصميم تاني محتشم بكاب للمحجبات</p>
+<blockquote class="sp-q"><p>دي مش مجرد رسمة دي نواة براند أزياء مصري بيبدأ يتشكل من بدري</p></blockquote>
+</div></div></article><article class="sp-slide" data-i="4" aria-roledescription="slide" aria-label="5 / 7">
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-5a.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-5a.webp" alt="تطوير أعمال لدكتورة نفسية" draggable="false" decoding="async"><img class="sp-img" data-src="assets/stories/story-5b.webp" alt="تطوير أعمال لدكتورة نفسية" draggable="false" decoding="async"></figure>
+<div class="sp-body" lang="ar" dir="rtl">
+<div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">05</span></div>
+<h3 class="sp-title">تطوير أعمال لدكتورة نفسية</h3><div class="rule"></div>
+<div class="sp-text">
+<div class="sp-pt"><h5>المرحلة الأولى: تعظيم قيمة الساعة (High-Ticket Positioning)</h5><p>بدل ما الكشف في العيادة بـ 400 جنيه، بنسجلها على منصات طبية ونفسية متخصصة (زي شيزلونج، فيزيتا، ولبيه) ونبني ليها حضور رقمي قوي يرفع قيمة الجلسة لـ 700 و 1000 جنيه لعملاء من مصر والخليج.. نفس المجهود، بس بأكتر من ضعف العائد!</p></div>
+<div class="sp-pt"><h5>🔹 المرحلة الثانية: الدخل السلبي (بيع الخبرة مش الوقت)</h5><p>بدل ما تشرح نفس الكلام 100 مرة في العيادة، هنسجل كورس أو اتنين متخصصين ونرفعهم على منصات زي (المنتور) وغيرها.</p><p>لو الكورس بـ 100 جنيه بس، واشترك فيه 1000 شخص.. أدي 100,000 جنيه بتدخل حسابها وهي نايمة، من مجهود اتعمل مرة واحدة!</p></div>
+<div class="sp-pt"><h5>المرحلة الثالثة: متجر منتجات الصحة النفسية (E-commerce)</h5><p>هنعمل موقع إلكتروني باسمها، نبيع عليه منتجات ملموسة بتساعد الناس في حياتهم اليومية (زي الكوتشينة النفسية، خاتم القلق، وسلسلة التوتر).</p><p>لو باعت 2000 قطعة فقط على مدار السنة بمتوسط 500 جنيه.. أدي أول مليون جنيه مبيعات بعيداً عن كرسي العيادة!</p></div>
+<div class="sp-pt"><h5>🔹 المرحلة الرابعة: قمة الصحة النفسية (B2B Events &amp; Sponsorships)</h5><p>على مدار سنة، هنأسس لأكبر مؤتمر ومعرض متخصص للصحة النفسية في الصعيد، ونبيع فيه مساحات عرض (Booths) ورعايات لشركات الأدوية والمكملات والجهات المتخصصة (10 شركات × 20 ألف جنيه = 200,000 جنيه رعايات فقط غير التذاكر والتكريمات)</p></div>
+</div></div></article><article class="sp-slide" data-i="5" aria-roledescription="slide" aria-label="6 / 7">
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-6.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-6.webp" alt="مشروع فني وروحاني: الشيخ والمنشد مصطفى جمال" draggable="false" decoding="async"></figure>
+<div class="sp-body" lang="ar" dir="rtl">
+<div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">06</span></div>
+<h3 class="sp-title">مشروع فني وروحاني: الشيخ والمنشد مصطفى جمال</h3><div class="rule"></div>
+<div class="sp-text">
+<p class=lead>مشروع فني وروحاني ضخم لصوت صعيدي أصيل له ثقل وحضور طاغي وهو فضيلة الشيخ والمنشد مصطفى جمال</p>
+<div class="sp-pt"><h5>أولاً: صناعة الهوية والبصمة البصرية (Branding)</h5><p>بدل الاكتفاء بفيديوهات الحفلات الطويلة نقدم كليبات روحانية سينمائية قصيرة (3 دقائق - 4K) في أماكن ساحرة في الصعيد (نيل أسيوط وقت الغروب، مقامات تاريخية) نخاطب بيها العالم على يوتيوب بعنوانين وكلمات مفتاحية عالمية (Sufi Meditation - Egyptian Soul) عشان نخلق جواز سفر للعالمية</p></div>
+<div class="sp-pt"><h5>ثانياً: السياحة الإنشادية (Spiritual Tourism)</h5><p>ننقل الإنشاد من مجرد حفلة لتجربة سياحية متكاملة بالتعاون مع شركات السياحة في الأقصر وأسوان</p><p>أمسيات خاصة للسياح الأجانب في أماكن أثرية وده بيفتح باب دخل بالعملة الصعبة وبرستيج عالمي مختلف تماماً.</p></div>
+<div class="sp-pt"><h5>ثالثاً: المحتوى التخصصي والبودكاست (Digital Assets)</h5><p>إطلاق بودكاست باسم (حكايات الحناجر) يحكي فيه تاريخ عمالقة الإنشاد زي النقشبندي وطوبار أو سيكولوجية المدح</p><p>ده بيخلق رأس مال رقمي يعيش لسنين وبيخليه الخيار الأول للشركات الكبرى والفعاليات الثقافية الرسمية.</p></div>
+<div class="sp-pt"><h5>رابعاً: تنويع مصادر الدخل (Merchandising &amp; Tech)</h5><ul><li>منصة إلكترونية متكاملة للحجز ومعرفة المواعيد المتاحة.</li><li>خط منتجات خاص بالبراند (سبح محفور عليها أبيات من قصائده، عطر شرقي خاص باسمه)</li><li>التوسع في مواسم جديدة (تكبيرات عيد، أنشودة تخرج، أنشودة وطنية بروح صوفية، وكول تون)</li></ul></div>
+<div class="sp-pt"><h5>خامساً: الرؤية بعيدة المدى (المسابقات والمنصات)</h5><p>التجهيز للمشاركة في محافل محلية ودولية زي (مهرجان محكي القلعة، مهرجان فاس بالمغرب، منشد الشارقة، وعطر الكلام)</p><p>وصولاً لإنتاج مسلسل كارتوني قصير (8 حلقات) بشخصيته الكرتونية يحكي عن المديح والطرق الصوفية لمنصات زي Watch It وشاهد.</p></div>
+</div></div></article><article class="sp-slide" data-i="6" aria-roledescription="slide" aria-label="7 / 7">
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-7.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-7.webp" alt="خطة توسع لبراند أزياء وشنط راقٍ" draggable="false" decoding="async"></figure>
+<div class="sp-body" lang="ar" dir="rtl">
+<div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">07</span></div>
+<h3 class="sp-title">خطة توسع لبراند أزياء وشنط راقٍ</h3><div class="rule"></div>
+<div class="sp-text">
+<p class=lead>خطة توسع (Expansion Plan) لبراند أزياء وشنط راقي جداً موجود في الزمالك والشيخ زايد، عشان ندخله سوق الصعيد بقوة</p>
+<p>بس بدل الحل التقليدي المكلف (تأجير محل، تشطيب، وموظفين بمئات الآلاف) صممت لهم نموذج هجين (Hybrid Model) يخليهم يبيعوا بمئات الآلاف شهرياً ومخاطرة تكاد تكون صفر</p>
+<p>الزتونة في خطة الاختراق (Market Entry) كانت مبنية على 3 خطوات عملية</p>
+<div class="sp-pt"><h5>أولاً: تحويل العميلة لشريكة نجاح (VIP Style Ambassadors)</h5><p>بدل الإعلانات الممولة اللي بتحرق فلوس على الفاضي بنختار 20 سيدة مجتمع مؤثرة في أسيوط والمنيا وسوهاج (طبيبات، صيدلانيات، سيدات أعمال)</p><p>كل سفيرة بيكون ليها كتالوج رقمي راقي (Digital Lookbook) وكود خصم باسمها تشاركه في دايرتها المغلقة والسيستم بيحسب عمولتها أوتوماتيك يعني مبيعات مضمونة من خلال الثقة مش الإعلان.</p></div>
+<div class="sp-pt"><h5>ثانياً: بوتيك ليوم واحد بس (1-Day Exclusive Pop-up)</h5><p>بدل ما نفتح فرع ثابت بننزل أسيوط أو سوهاج أو أي محافظة يوم جمعة واحد في قاعة فندقية راقية ونستضيف 50 سيدة VIP فقط</p><p>وعشان نضمن الجدية ونغطي تكاليف المكان قبل ما نتحرك من القاهرة، الدخول بـ (VIP Pass) بـ 250 جنيه بتتخصم بالكامل من مشتريات العميلة جوه القاعة</p><p>يعني العميلة بتعاين وتشتري وهي مطمنة والبراند بيحقق مبيعات يوم واحد تعادل مبيعات شهر ومن غير ما يدفع جنيه من جيبه في التجهيزات.</p></div>
+<div class="sp-pt"><h5>ثالثاً: الوصول للعميل في ملعبه (B2B &amp; Partnerships)</h5><p>ربطنا التوسع بشراكات ذكية مع كبرى الأندية (زي وادي دجلة وسيتي كلوب) وتطبيقات الدفع والجمعيات (زي Lucky و Money Fellows) عشان البراند يكون قدام العميل في كل مكان بيصرف فيه.</p></div>
+</div></div></article>
+</div>
+<span id="splive" class="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
 </div></section>
 <section class="panel" id="p-events" aria-label="تنظيم الحفلات والافتتاحات"><div class="inner">
 <h2><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></h2>
@@ -368,6 +572,9 @@ header.top .wrap{justify-content:center}
 <p><span class="ar" lang="ar">هذا القسم قيد الإعداد، وسيتم عرض الأعمال هنا قريبًا.</span><span class="en" lang="en">This section is being prepared. The work will be shown here soon.</span></p>
 </div></section>
 </main></div>
+<div id="gv" role="dialog" aria-modal="true"><div class="gvbg"></div><div class="gvstage" id="gvstage"></div>
+<div class="gvbar"><span class="gvcount" id="gvcount" dir="ltr"></span><button class="gvx" id="gvx" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<button class="gvnav gvp" id="gvP" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="gvnav gvn" id="gvN" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
 <dialog id="lb"><button id="lbclose" type="button">Close</button><img alt=""></dialog>
 <script>
 (function(){
@@ -453,7 +660,7 @@ header.top .wrap{justify-content:center}
   });
   var sx=0,sy=0,tracking=false;
   document.addEventListener('touchstart',function(e){
-    if(lb.open||e.target.closest('nav,.sidedock,#car,video')||e.touches.length!==1){tracking=false;return}
+    if(lb.open||e.target.closest('nav,.sidedock,#car,video,.hgal,.sp-frame,.sp-top,#gv')||e.touches.length!==1){tracking=false;return}
     tracking=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
   },{passive:true});
   document.addEventListener('touchend',function(e){
@@ -606,6 +813,321 @@ header.top .wrap{justify-content:center}
     if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();move(sg())}
     else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();move(-sg())}
   });
+  labels();measure();
+})();
+
+/* ===== lecturer gallery + fullscreen viewer ===== */
+(function(){
+  var root=document.documentElement,hg=document.getElementById('hg');
+  if(!hg)return;
+  var items=[].slice.call(hg.querySelectorAll('.hgi')),N=items.length,
+      imgs=items.map(function(x){return x.querySelector('img')}),
+      cn=document.getElementById('hgn'),bL=document.getElementById('hgL'),bR=document.getElementById('hgR'),
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
+      C=[],Wd=[],step=1,cp=0,act=-1,raf=0,dr=null,fs=13,hidden=-1;
+  function sg(){return root.dir==='rtl'?-1:1}
+  function pad(n){return (n<10?'0':'')+n}
+  function ar(){return root.lang==='ar'}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function load(i){var im=imgs[i];if(im&&!im.src&&im.dataset.src){im.onload=function(){im.classList.add('ld')};im.src=im.dataset.src;if(im.complete&&im.naturalWidth)im.classList.add('ld')}}
+  function measure(){
+    fs=parseFloat(getComputedStyle(root).fontSize)||13;
+    var gap=fs*1.6,mh=0,sum=0,i;
+    for(i=0;i<N;i++){Wd[i]=items[i].offsetWidth;mh=Math.max(mh,items[i].offsetHeight);sum+=Wd[i]}
+    C[0]=0;for(i=1;i<N;i++)C[i]=C[i-1]+(Wd[i-1]+Wd[i])/2+gap;
+    step=sum/N+gap;
+    hg.style.height=(mh+fs*3)+'px';
+    cp=C[Math.max(0,act)]||0;render(true);
+  }
+  function setActive(k){
+    act=k;
+    items.forEach(function(x,i){x.classList.toggle('on',i===k);
+      if(i===k)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
+    cn.textContent=pad(k+1)+' / '+pad(N);
+    bL.disabled=sg()>0?k===0:k===N-1;bR.disabled=sg()>0?k===N-1:k===0;
+  }
+  function render(force){
+    var s=sg(),best=0,bd=1e9,i,dist,d,x,sc,o,st,comp=innerWidth<=700?.74:1;
+    for(i=0;i<N;i++){
+      dist=Math.abs(C[i]-cp);if(dist<bd){bd=dist;best=i}
+      d=dist/step;x=s*(C[i]-cp)*comp;
+      sc=Math.max(.5,1-.17*d);
+      o=d<=1?1-.42*d:Math.max(0,.58-.3*(d-1));
+      st=items[i].style;
+      st.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),-50%,0) scale('+sc.toFixed(3)+')';
+      st.opacity=i===hidden?0:o.toFixed(3);
+      st.zIndex=Math.round(100-d*10);
+      st.visibility=(o<.02||i===hidden)?'hidden':'visible';
+      if(d<2.6)load(i);
+    }
+    if(best!==act||force)setActive(best);
+  }
+  function go(i,dur){
+    i=clamp(i,0,N-1);cancelAnimationFrame(raf);
+    var from=cp,to=C[i],st=performance.now();dur=reduce?1:(dur||520);
+    (function tick(now){var k=Math.min(1,(now-st)/dur),e=1-Math.pow(1-k,3);
+      cp=from+(to-from)*e;render();if(k<1)raf=requestAnimationFrame(tick)})(st);
+  }
+  function jump(i){cancelAnimationFrame(raf);i=clamp(i,0,N-1);cp=C[i];render()}
+  function nearest(v){var b=0,bd=1e9;for(var i=0;i<N;i++){var d=Math.abs(C[i]-v);if(d<bd){bd=d;b=i}}return b}
+
+  /* drag / swipe / click */
+  hg.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    cancelAnimationFrame(raf);
+    dr={id:e.pointerId,x:e.clientX,cp:cp,moved:false,lx:e.clientX,lt:performance.now(),v:0,it:e.target.closest('.hgi')};
+  });
+  hg.addEventListener('pointermove',function(e){
+    if(!dr||e.pointerId!==dr.id)return;
+    var dx=e.clientX-dr.x,s=sg();
+    if(!dr.moved){if(Math.abs(dx)<6)return;dr.moved=true;try{hg.setPointerCapture(e.pointerId)}catch(_){}hg.classList.add('drag')}
+    var v=dr.cp-s*dx,lo=C[0],hi=C[N-1];
+    if(v<lo)v=lo+(v-lo)*.35;else if(v>hi)v=hi+(v-hi)*.35;
+    cp=v;render();
+    var now=performance.now();dr.v=(e.clientX-dr.lx)/Math.max(1,now-dr.lt)*.6+dr.v*.4;dr.lx=e.clientX;dr.lt=now;
+  });
+  function end(e){
+    if(!dr||e.pointerId!==dr.id)return;
+    var d=dr;dr=null;hg.classList.remove('drag');
+    if(d.moved){
+      var base=nearest(cp),t=nearest(clamp(cp-sg()*d.v*170,C[0],C[N-1]));
+      go(clamp(t,base-2,base+2),480);
+    }else if(e.type==='pointerup'&&d.it){
+      var i=items.indexOf(d.it);
+      if(i===act)openViewer(i);else go(i);
+    }else go(nearest(cp),300);
+  }
+  hg.addEventListener('pointerup',end);hg.addEventListener('pointercancel',end);
+  bL.addEventListener('click',function(){go(act-sg())});
+  bR.addEventListener('click',function(){go(act+sg())});
+  hg.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();go(act+sg())}
+    else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();go(act-sg())}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer(act)}
+  });
+  function labels(){
+    var a=ar(),L=a?['السابق','التالي']:['Previous image','Next image'];
+    bL.setAttribute('aria-label',sg()>0?L[0]:L[1]);bR.setAttribute('aria-label',sg()>0?L[1]:L[0]);
+    hg.setAttribute('aria-label',a?'معرض الصور':'Photo gallery');
+    items.forEach(function(x,i){x.setAttribute('aria-label',(a?'صورة ':'Image ')+(i+1)+(a?' من ':' of ')+N)});
+    gx.setAttribute('aria-label',a?'إغلاق':'Close');
+    gP.setAttribute('aria-label',sg()>0?L[0]:L[1]);gN.setAttribute('aria-label',sg()>0?L[1]:L[0]);
+    gv.setAttribute('aria-label',a?'عارض الصور':'Image viewer');
+  }
+
+  /* ---------- fullscreen viewer ---------- */
+  var gv=document.getElementById('gv'),stage=document.getElementById('gvstage'),gc=document.getElementById('gvcount'),
+      gx=document.getElementById('gvx'),gP=document.getElementById('gvP'),gN=document.getElementById('gvN'),
+      isOpen=false,vi=0,cur=null,busy=false,lastFocus=null,closing=false,
+      locked=[].slice.call(document.querySelectorAll('.viewport,header.top,.sidedock'));
+  function ratio(i){return +items[i].style.getPropertyValue('--ar')||1.7778}
+  function fit(r){
+    var vw=innerWidth,vh=innerHeight,m=vw<=700?{t:70,b:92,l:12,r:12}:{t:76,b:76,l:104,r:104},
+        aw=vw-m.l-m.r,ah=vh-m.t-m.b,w=Math.min(aw,ah*r),h=w/r;
+    return{x:m.l+(aw-w)/2,y:m.t+(ah-h)/2,w:w,h:h};
+  }
+  function mk(i){
+    var wrap=document.createElement('div'),im=document.createElement('img'),f=fit(ratio(i));
+    wrap.className='gvs';im.className='gvimg';im.draggable=false;
+    im.alt=imgs[i].alt;im.src=imgs[i].currentSrc||imgs[i].dataset.src;
+    im.style.width=f.w+'px';im.style.height=f.h+'px';
+    im.style.transform='translate('+f.x+'px,'+f.y+'px)';
+    wrap.appendChild(im);stage.appendChild(wrap);
+    var full=new Image();full.src=items[i].dataset.full;
+    (full.decode?full.decode():Promise.resolve()).then(function(){if(im.isConnected)im.src=full.src}).catch(function(){});
+    return{wrap:wrap,im:im,i:i};
+  }
+  function upd(){
+    gc.textContent=pad(vi+1)+' / '+pad(N);
+    gP.hidden=gN.hidden=N<2;
+  }
+  function openViewer(i){
+    if(isOpen)return;isOpen=true;closing=false;vi=i;lastFocus=document.activeElement;
+    var sr=items[i].getBoundingClientRect();
+    cur=mk(i);upd();
+    locked.forEach(function(x){x.setAttribute('inert','')});
+    hidden=i;render();
+    gv.classList.add('open');
+    requestAnimationFrame(function(){gv.classList.add('on')});
+    var f=fit(ratio(i)),dur=reduce?1:640;
+    cur.im.animate([{transform:'translate('+sr.left+'px,'+sr.top+'px) scale('+(sr.width/f.w)+','+(sr.height/f.h)+')'},
+      {transform:'translate('+f.x+'px,'+f.y+'px) scale(1)'}],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)'});
+    gx.focus({preventScroll:true});
+  }
+  function closeViewer(){
+    if(!isOpen||closing)return;closing=true;
+    var i=vi;jump(i);hidden=i;render();
+    var tr=items[i].getBoundingClientRect(),f=fit(ratio(i)),im=cur.im,dur=reduce?1:560;
+    cur.wrap.style.transform='';cur.wrap.style.opacity='';
+    gv.classList.remove('on');
+    var a=im.animate([{transform:'translate('+f.x+'px,'+f.y+'px) scale(1)'},
+      {transform:'translate('+tr.left+'px,'+tr.top+'px) scale('+(tr.width/f.w)+','+(tr.height/f.h)+')'}],
+      {duration:dur,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
+    a.onfinish=function(){
+      hidden=-1;render();
+      requestAnimationFrame(function(){
+        gv.classList.remove('open');stage.innerHTML='';cur=null;isOpen=false;closing=false;
+        locked.forEach(function(x){x.removeAttribute('inert')});
+        try{(lastFocus&&lastFocus.focus?lastFocus:hg).focus({preventScroll:true})}catch(_){}
+      });
+    };
+  }
+  function swap(n,dir,fromDx){
+    if(!isOpen||closing||busy||n<0||n>=N)return;busy=true;
+    var s=sg(),dist=Math.min(innerWidth*.35,420),old=cur,dur=reduce?1:420;
+    vi=n;jump(n);upd();
+    cur=mk(n);
+    cur.wrap.animate([{transform:'translateX('+(s*dir*dist*.8)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:dur+60,easing:'cubic-bezier(.2,.8,.2,1)'});
+    var oa=old.wrap.animate([{transform:'translateX('+(fromDx||0)+'px)',opacity:+(old.wrap.style.opacity||1)},{transform:'translateX('+(-s*dir*dist*.8)+'px)',opacity:0}],{duration:dur,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    oa.onfinish=function(){old.wrap.remove();busy=false};
+  }
+  function move(d){swap(vi+d,d>0?1:-1,0)}
+  gx.addEventListener('click',closeViewer);
+  gP.addEventListener('click',function(){move(-sg())});
+  gN.addEventListener('click',function(){move(sg())});
+  /* swipe in viewer */
+  var vd=null;
+  stage.addEventListener('pointerdown',function(e){
+    if(!isOpen||closing||busy||(e.pointerType==='mouse'&&e.button!==0))return;
+    vd={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,lx:e.clientX,lt:performance.now(),v:0,onImg:!!e.target.closest('.gvimg')};
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!vd||e.pointerId!==vd.id||!cur)return;
+    var dx=e.clientX-vd.x;
+    if(!vd.moved){if(Math.abs(dx)<8)return;vd.moved=true;try{stage.setPointerCapture(e.pointerId)}catch(_){}}
+    cur.wrap.style.transform='translateX('+dx+'px)';
+    cur.wrap.style.opacity=String(Math.max(.4,1-Math.abs(dx)/(innerWidth*.9)));
+    var now=performance.now();vd.v=(e.clientX-vd.lx)/Math.max(1,now-vd.lt)*.6+vd.v*.4;vd.lx=e.clientX;vd.lt=now;
+  });
+  function vend(e){
+    if(!vd||e.pointerId!==vd.id)return;
+    var d=vd;vd=null;if(!cur)return;
+    var dx=e.clientX-d.x,s=sg();
+    if(d.moved){
+      var go_=(Math.abs(dx)>innerWidth*.16||Math.abs(d.v)>.5)&&((dx*s<0)?vi+1<N:vi>0);
+      if(go_){var dir=(dx*s<0)?1:-1;swap(vi+dir,dir,dx)}
+      else{cur.wrap.animate([{transform:'translateX('+dx+'px)',opacity:+cur.wrap.style.opacity||1},{transform:'none',opacity:1}],{duration:reduce?1:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+        cur.wrap.style.transform='';cur.wrap.style.opacity=''}
+    }else if(e.type==='pointerup'&&!d.onImg){closeViewer()}
+  }
+  stage.addEventListener('pointerup',vend);stage.addEventListener('pointercancel',vend);
+  /* keyboard (captured so the site's panel navigation never sees it) */
+  document.addEventListener('keydown',function(e){
+    if(!isOpen)return;
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    var k=e.key;
+    if(k==='Escape'){e.preventDefault();e.stopPropagation();closeViewer()}
+    else if(k==='ArrowRight'){e.preventDefault();e.stopPropagation();move(sg())}
+    else if(k==='ArrowLeft'){e.preventDefault();e.stopPropagation();move(-sg())}
+    else if(k==='Tab'){
+      var f=[gx,gP,gN].filter(function(b){return !b.hidden}),a=document.activeElement,ix=f.indexOf(a);
+      e.preventDefault();f[(ix+(e.shiftKey?-1:1)+f.length)%f.length].focus();
+    }
+  },true);
+  window.addEventListener('resize',function(){
+    if(!isOpen||!cur||closing)return;
+    var f=fit(ratio(vi));cur.im.style.width=f.w+'px';cur.im.style.height=f.h+'px';
+    cur.im.style.transform='translate('+f.x+'px,'+f.y+'px)';
+  });
+  if(window.ResizeObserver)new ResizeObserver(measure).observe(hg);
+  window.addEventListener('resize',measure);
+  new MutationObserver(function(){labels();measure()}).observe(root,{attributes:true,attributeFilter:['dir','lang']});
+  labels();measure();
+})();
+
+/* ===== business development: editorial story slider ===== */
+(function(){
+  var sp=document.getElementById('sp');if(!sp)return;
+  var root=document.documentElement,T=["علوم الرياضة.. من الإحباط إلى مسار التحكيم", "توسّع معمل تحاليل بلا فروع جديدة", "نموذج عمل وخطة توسع متكاملة", "موهبة الرسم.. نواة براند أزياء", "تطوير أعمال لدكتورة نفسية", "مشروع فني وروحاني: الشيخ والمنشد مصطفى جمال", "خطة توسع لبراند أزياء وشنط راقٍ"],N=T.length,
+      frame=document.getElementById('spf'),slides=[].slice.call(frame.querySelectorAll('.sp-slide')),
+      steps=[].slice.call(sp.querySelectorAll('.sp-step')),fills=steps.map(function(b){return b.querySelector('i')}),
+      bL=document.getElementById('spL'),bR=document.getElementById('spR'),up=document.getElementById('spup'),
+      upt=up.querySelector('.t'),live=document.getElementById('splive'),panel=sp.closest('.panel'),
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
+      pos=0,act=-1,W=0,H=[],raf=0,dr=null,shown=0;
+  function sg(){return root.dir==='rtl'?-1:1}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function ar(){return root.lang==='ar'}
+  function load(i){if(i<0||i>=N)return;[].forEach.call(slides[i].querySelectorAll('img[data-src]'),function(im){
+    im.onload=function(){im.classList.add('ld')};im.src=im.dataset.src;im.removeAttribute('data-src');if(im.complete&&im.naturalWidth)im.classList.add('ld')})}
+  function measure(){W=frame.clientWidth;H=slides.map(function(x){return x.offsetHeight});render()}
+  function render(){
+    var s=sg(),p=clamp(pos,0,N-1),i,d,ad,st,lo=Math.floor(p),hi=Math.min(N-1,lo+1),f=p-lo;
+    for(i=0;i<N;i++){
+      d=i-pos;ad=Math.abs(d);st=slides[i].style;
+      st.transform='translate3d('+(s*d*W).toFixed(1)+'px,0,0)';
+      st.opacity=(1-.65*Math.min(ad,1)).toFixed(3);
+      st.visibility=ad>=1?'hidden':'visible';
+      fills[i].style.transform='scaleX('+clamp(p-i+1,0,1).toFixed(3)+')';
+    }
+    if(H.length)frame.style.height=(H[lo]+((H[hi]||H[lo])-H[lo])*f).toFixed(1)+'px';
+    var k=Math.round(p);if(k!==act)setActive(k);
+  }
+  function setActive(k){
+    act=k;
+    steps.forEach(function(b,i){b.classList.toggle('on',i===k);if(i===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+    slides.forEach(function(x,i){if(i===k){x.removeAttribute('inert');x.setAttribute('aria-hidden','false')}else{x.setAttribute('inert','');x.setAttribute('aria-hidden','true')}});
+    var last=k===N-1;up.hidden=last;if(!last)upt.textContent=T[k+1];
+    bL.disabled=sg()>0?k===0:k===N-1;bR.disabled=sg()>0?k===N-1:k===0;
+    live.textContent=(ar()?'القصة ':'Story ')+(k+1)+(ar()?' من ':' of ')+N+': '+T[k];
+    load(k);load(k+1);load(k-1);
+  }
+  function toTop(i){if(i!==shown){shown=i;try{panel.scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(_){panel.scrollTop=0}}}
+  function go(t,dur){
+    t=clamp(Math.round(t),0,N-1);toTop(t);cancelAnimationFrame(raf);
+    var from=pos,st=performance.now();dur=reduce?1:(dur||620);
+    (function tick(now){var k=Math.min(1,(now-st)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      pos=from+(t-from)*e;render();if(k<1)raf=requestAnimationFrame(tick);else{pos=t;render()}})(st);
+  }
+  function move(n){go(act+n)}
+  function hasSel(){var s=window.getSelection&&getSelection();return !!(s&&!s.isCollapsed&&String(s).length>0)}
+  /* drag / swipe — mouse drags that start on text are left to text selection */
+  frame.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'){if(e.button!==0||e.target.closest('.sp-text,.sp-title'))return}
+    if(hasSel())return;
+    cancelAnimationFrame(raf);
+    dr={id:e.pointerId,x:e.clientX,y:e.clientY,p:pos,moved:false,lx:e.clientX,lt:performance.now(),v:0};
+  });
+  frame.addEventListener('pointermove',function(e){
+    if(!dr||e.pointerId!==dr.id)return;
+    var dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+    if(!dr.moved){
+      if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+      if(Math.abs(dx)<Math.abs(dy)*1.4){dr=null;return}
+      dr.moved=true;try{frame.setPointerCapture(e.pointerId)}catch(_){}frame.classList.add('drag');
+    }
+    var p=dr.p-sg()*dx/W;
+    if(p<0)p*=.35;else if(p>N-1)p=N-1+(p-(N-1))*.35;
+    pos=p;render();
+    var now=performance.now();dr.v=(e.clientX-dr.lx)/Math.max(1,now-dr.lt)*.6+dr.v*.4;dr.lx=e.clientX;dr.lt=now;
+  });
+  function end(e){
+    if(!dr||e.pointerId!==dr.id)return;
+    var d=dr;dr=null;frame.classList.remove('drag');
+    if(!d.moved)return;
+    var base=Math.round(d.p),t=Math.round(pos-sg()*d.v*220/W);
+    go(clamp(t,base-1,base+1),520);
+  }
+  frame.addEventListener('pointerup',end);frame.addEventListener('pointercancel',end);
+  /* controls */
+  bL.addEventListener('click',function(){move(-sg())});
+  bR.addEventListener('click',function(){move(sg())});
+  steps.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  up.addEventListener('click',function(){move(1)});
+  sp.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();move(sg())}
+    else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();move(-sg())}
+  });
+  function labels(){
+    var a=ar(),L=a?['القصة السابقة','القصة التالية']:['Previous story','Next story'];
+    bL.setAttribute('aria-label',sg()>0?L[0]:L[1]);bR.setAttribute('aria-label',sg()>0?L[1]:L[0]);
+    frame.setAttribute('aria-label',a?'قصص تطوير الأعمال':'Business development stories');
+  }
+  if(window.ResizeObserver){var ro=new ResizeObserver(measure);ro.observe(frame);slides.forEach(function(x){ro.observe(x)})}
+  window.addEventListener('resize',measure);
+  new MutationObserver(function(){labels();setActive(act);render()}).observe(root,{attributes:true,attributeFilter:['dir','lang']});
   labels();measure();
 })();
 </script>
