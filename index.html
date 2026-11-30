@@ -250,6 +250,21 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
 .siderail a:hover .tip,.siderail a:focus-visible .tip{pointer-events:auto;opacity:1;transform:translate(0,-50%) scale(1)}
 .siderail a.active .tip{border-color:var(--gold-hi);color:var(--gold-hi);background:#16130a;font-weight:500;box-shadow:0 0 12px rgba(201,162,75,.3)}
 @media(prefers-reduced-motion:reduce){.siderail .tip{transition-duration:1ms}}
+/* mobile draggable scrubber */
+.siderail .ind{transition:transform 550ms cubic-bezier(.77,0,.175,1),width .2s,height .2s,left .2s,top .2s,background .2s,box-shadow .2s}
+.siderail .scrubtip{position:absolute;right:calc(100% + 1rem);top:calc(.5rem + (var(--ai) + .5) * var(--step));transform:translate(10px,-50%) scale(.94);transform-origin:100% 50%;opacity:0;pointer-events:none;white-space:nowrap;background:#000;color:var(--gold-hi);border:1px solid var(--gold-hi);padding:.35rem .9rem;border-radius:6px;font-size:1.2rem;font-weight:500;line-height:1.5;direction:var(--d);box-shadow:0 0 12px rgba(201,162,75,.3);transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1),top 550ms cubic-bezier(.77,0,.175,1)}
+.siderail.dragging .scrubtip{opacity:1;transform:translate(0,-50%) scale(1);transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1)}
+.siderail.dragging{background:rgba(12,12,13,.9);border-color:rgba(201,162,75,.65)}
+.siderail.dragging .ind{left:calc(.8rem - .15rem);top:calc(.5rem + (var(--step) - 2.5rem)/2);width:1.4rem;height:2.5rem;background:rgba(201,162,75,.3);box-shadow:0 0 22px rgba(201,162,75,.85);transition:width .2s,height .2s,left .2s,top .2s,background .2s,box-shadow .2s}
+.siderail.dragging a .tip{opacity:0 !important}
+.rail.scrubbing{transition:none}
+.rail.scrubbing .panel{opacity:1;transition:none}
+@media(max-width:700px),(pointer:coarse){
+ .siderail .ind{z-index:2;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ .siderail .ind::after{content:"";position:absolute;inset:-.45rem -1rem}
+ .siderail.dragging .ind{cursor:grabbing;left:calc(.5rem - .2rem);width:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){.siderail .scrubtip{transition-duration:1ms}}
 @media(prefers-reduced-motion:reduce){.siderail .ind{transition-duration:1ms}}
 </style>
 </head>
@@ -259,7 +274,7 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
   <a class="brand" href="#p-about"><img src="assets/logo-light.png" width="700" height="427" alt="شعار محمد علاء الدين" data-alt-ar="شعار محمد علاء الدين" data-alt-en="Mohamed Alaa Eldin logo"></a>
   <button id="lang" class="lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lbl">English</span></button>
 </div></header>
-<nav class="siderail" id="side" aria-label="Sections"><span class="ind"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-media" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></span></a><a href="#p-lecturer" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></span></a><a href="#p-music" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
+<nav class="siderail" id="side" aria-label="Sections"><span class="ind" aria-hidden="true"></span><span class="scrubtip" aria-hidden="true"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-media" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></span></a><a href="#p-lecturer" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></span></a><a href="#p-music" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
 <div class="viewport"><main class="rail" id="rail">
 <section class="panel panel-0" id="p-about" aria-label="نبذة عامة"><div class="inner about-grid">
 <div>
@@ -436,6 +451,60 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
     var t=e.changedTouches[0],dx=sx-t.clientX,dy=sy-t.clientY;
     if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(idx+(dx>0?1:-1));
   },{passive:true});
+  /* Samsung-Gallery-style scrubber (touch / coarse pointers) */
+  (function(){
+    var side=document.getElementById('side'),ind=side.querySelector('.ind'),stip=side.querySelector('.scrubtip'),
+        n=panels.length,dragging=false,pid=null,target=0,grab=0,raf=0,cur=-1,y0=0,stepPx=1;
+    var tips=links.map(function(a){return a.querySelector('.tip').innerHTML});
+    function clamp(v){return Math.max(0,Math.min(n-1,v))}
+    function pos(e){return clamp((e.clientY-y0)/stepPx-.5)}
+    function mark(i){
+      if(i===cur)return;cur=i;
+      panels.forEach(function(p,k){p.classList.toggle('active',k===i)});
+      links.forEach(function(a,k){a.classList.toggle('active',k===i)});
+      stip.innerHTML=tips[i];
+      try{if(navigator.vibrate)navigator.vibrate(6)}catch(e){}
+    }
+    function frame(){
+      raf=0;
+      rail.style.setProperty('--i',target);
+      side.style.setProperty('--ai',target);
+      mark(Math.round(target));
+    }
+    ind.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      var r=links[0].getBoundingClientRect();y0=r.top;stepPx=r.height||1;
+      dragging=true;pid=e.pointerId;
+      try{ind.setPointerCapture(pid)}catch(_){}
+      grab=pos(e)-idx;target=idx;cur=idx;stip.innerHTML=tips[idx];
+      side.classList.add('dragging');rail.classList.add('scrubbing');
+      e.preventDefault();
+    });
+    ind.addEventListener('pointermove',function(e){
+      if(!dragging||e.pointerId!==pid)return;
+      target=clamp(pos(e)-grab);
+      if(!raf)raf=requestAnimationFrame(frame);
+      e.preventDefault();
+    });
+    function end(e){
+      if(!dragging||(e&&e.pointerId!==pid))return;
+      dragging=false;
+      if(raf){cancelAnimationFrame(raf);raf=0}
+      var final=Math.round(clamp(target));
+      try{ind.releasePointerCapture(pid)}catch(_){}
+      rail.style.setProperty('--i',target);side.style.setProperty('--ai',target);
+      side.classList.remove('dragging');rail.classList.remove('scrubbing');
+      void rail.offsetWidth;void ind.offsetWidth;
+      cur=-1;
+      go(final);
+    }
+    ind.addEventListener('pointerup',end);
+    ind.addEventListener('pointercancel',end);
+    ind.addEventListener('lostpointercapture',end);
+    ind.addEventListener('contextmenu',function(e){e.preventDefault()});
+    ind.addEventListener('dragstart',function(e){e.preventDefault()});
+  })();
+
 })();
 </script>
 </body>
