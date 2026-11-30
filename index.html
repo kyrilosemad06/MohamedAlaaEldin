@@ -261,7 +261,7 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
 .rail.scrubbing .panel{opacity:1;transition:none}
 @media(max-width:700px),(pointer:coarse){
  .siderail .ind{z-index:2;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
- .siderail .ind::after{content:"";position:absolute;inset:-.45rem -1rem}
+ .siderail .ind::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:64px;transform:translate(-50%,-50%)}
  .siderail.dragging .ind{cursor:grabbing;left:calc(.5rem - .2rem);width:1.4rem}
 }
 @media(prefers-reduced-motion:reduce){.siderail .scrubtip{transition-duration:1ms}}
@@ -454,7 +454,7 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
   /* Samsung-Gallery-style scrubber (touch / coarse pointers) */
   (function(){
     var side=document.getElementById('side'),ind=side.querySelector('.ind'),stip=side.querySelector('.scrubtip'),
-        n=panels.length,dragging=false,pid=null,target=0,grab=0,raf=0,cur=-1,y0=0,stepPx=1;
+        n=panels.length,dragging=false,pid=null,target=0,grab=0,raf=0,cur=-1,y0=0,stepPx=1,sx0=0,sy0=0,moved=false;
     var tips=links.map(function(a){return a.querySelector('.tip').innerHTML});
     function clamp(v){return Math.max(0,Math.min(n-1,v))}
     function pos(e){return clamp((e.clientY-y0)/stepPx-.5)}
@@ -476,12 +476,13 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
       var r=links[0].getBoundingClientRect();y0=r.top;stepPx=r.height||1;
       dragging=true;pid=e.pointerId;
       try{ind.setPointerCapture(pid)}catch(_){}
-      grab=pos(e)-idx;target=idx;cur=idx;stip.innerHTML=tips[idx];
+      grab=pos(e)-idx;target=idx;cur=idx;stip.innerHTML=tips[idx];sx0=e.clientX;sy0=e.clientY;moved=false;
       side.classList.add('dragging');rail.classList.add('scrubbing');
       e.preventDefault();
     });
     ind.addEventListener('pointermove',function(e){
       if(!dragging||e.pointerId!==pid)return;
+      if(Math.abs(e.clientY-sy0)>6||Math.abs(e.clientX-sx0)>6)moved=true;
       target=clamp(pos(e)-grab);
       if(!raf)raf=requestAnimationFrame(frame);
       e.preventDefault();
@@ -491,6 +492,8 @@ header.top .wrap{flex-wrap:nowrap !important;min-height:5rem;width:min(1500px,10
       dragging=false;
       if(raf){cancelAnimationFrame(raf);raf=0}
       var final=Math.round(clamp(target));
+      /* a plain tap inside the enlarged area opens the dot under the finger */
+      if(!moved&&e&&e.type==='pointerup'){final=Math.round(clamp(Math.floor((e.clientY-y0)/stepPx)))}
       try{ind.releasePointerCapture(pid)}catch(_){}
       rail.style.setProperty('--i',target);side.style.setProperty('--ai',target);
       side.classList.remove('dragging');rail.classList.remove('scrubbing');
