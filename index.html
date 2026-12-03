@@ -387,6 +387,36 @@ html[dir=rtl] .sp{--o:100% 50%}
 .panel h2{text-align:center}
 .soon .inner{text-align:center}
 .soon .rule,.soon p{margin-inline:auto}
+
+/* ===== split: journalism / media screens ===== */
+#p-media .carousel{--ch:clamp(14rem,calc(100dvh - var(--hh,5rem) - 15rem),38rem)}
+
+/* ===== interactive 3D book (isolated: everything is prefixed .bk-) ===== */
+.bk{--bh:clamp(290px,calc(100dvh - var(--hh,5rem) - 17rem),540px);--bw:calc(var(--bh)*.67);--bt:calc(var(--bh)*.085)}
+.bk-stage{position:relative;height:calc(var(--bh)*1.14);display:grid;place-items:center;perspective:1600px;perspective-origin:50% 36%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline-offset:4px;border-radius:18px}
+.bk-stage.drag{cursor:grabbing}
+.bk-stage::before{content:"";position:absolute;inset:4% 12%;background:radial-gradient(ellipse 55% 50% at 50% 48%,rgba(201,162,75,.16),rgba(201,162,75,.05) 55%,transparent 75%);pointer-events:none}
+.bk-shadow{position:absolute;left:50%;bottom:3%;width:calc(var(--bw)*1.15);height:calc(var(--bh)*.1);margin-left:calc(var(--bw)*-.575);background:radial-gradient(ellipse at center,rgba(0,0,0,.75),rgba(0,0,0,.35) 45%,transparent 72%);filter:blur(7px);pointer-events:none;will-change:transform,opacity}
+.bk-book{position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(17deg);will-change:transform;margin-bottom:calc(var(--bh)*.03)}
+.bk-face,.bk-layer{position:absolute;inset:0}
+.bk-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk-front{transform:translateZ(calc(var(--bt)/2))}
+.bk-back{transform:rotateY(180deg) translateZ(calc(var(--bt)/2))}
+.bk-face img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.bk-fx{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(assets/book/slab.png) center/100% 100% no-repeat;mask:url(assets/book/slab.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent calc(var(--gx,50%) - 24%),rgba(255,255,255,var(--ga,0)) var(--gx,50%),transparent calc(var(--gx,50%) + 24%)),rgba(0,0,0,var(--sh,0))}
+.bk-layer{--pg:#ece9df;-webkit-mask:url(assets/book/slab.png) center/100% 100% no-repeat;mask:url(assets/book/slab.png) center/100% 100% no-repeat;background:linear-gradient(90deg,#0a1211 0,#13241f 5%,#0d1a17 10%,var(--pg) 10.01%,var(--pg) 100%)}
+.bk-layer:nth-child(even){--pg:#d3cfc2}
+.bk-layer:nth-child(3n){--pg:#e3dfd3}
+.bk-hint{margin:.4rem 0 0;text-align:center;color:var(--muted);font-size:1.05rem;letter-spacing:.03em}
+.bk-desc{max-width:50rem;margin:1.8rem auto 0;text-align:start}
+.bk-intro{font-size:1.45rem;line-height:2;color:var(--gold-hi);font-weight:500;margin:0 0 1.6rem;text-wrap:pretty}
+.bk-pt{margin:0 0 1.5rem;padding-inline-start:1.3rem;border-inline-start:3px solid var(--gold)}
+.bk-pt h4{font-size:1.45rem;font-weight:700;line-height:1.6;color:var(--text);margin:0 0 .35rem}
+.bk-pt p{font-size:1.28rem;line-height:2;color:var(--muted);margin:0;text-wrap:pretty}
+.bk-goal{margin:2rem 0 .5rem;padding:1.3rem 1.6rem;background:linear-gradient(180deg,rgba(201,162,75,.1),rgba(201,162,75,.03));border:1px solid rgba(201,162,75,.35);border-radius:14px}
+.bk-goal h4{font-size:1.45rem;font-weight:700;color:var(--gold-hi);margin:0 0 .5rem}
+.bk-goal p{font-size:1.3rem;line-height:2;margin:0;text-wrap:pretty}
+@media(prefers-reduced-motion:reduce){.bk-shadow{transition:none}}
 </style>
 </head>
 <body>
@@ -394,7 +424,7 @@ html[dir=rtl] .sp{--o:100% 50%}
 <header class="top"><div class="wrap">
   <a class="brand" href="#p-about"><img src="assets/logo-light.png" width="700" height="427" alt="شعار محمد علاء الدين" data-alt-ar="شعار محمد علاء الدين" data-alt-en="Mohamed Alaa Eldin logo"></a>
 </div></header>
-<div class="sidedock"><nav class="siderail" id="side" aria-label="Sections"><span class="ind" aria-hidden="true"></span><span class="scrubtip" aria-hidden="true"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-media" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></span></a><a href="#p-lecturer" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></span></a><a href="#p-music" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
+<div class="sidedock"><nav class="siderail" id="side" aria-label="Sections"><span class="ind" aria-hidden="true"></span><span class="scrubtip" aria-hidden="true"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-journalism" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة</span><span class="en" lang="en">Journalism</span></span></a><a href="#p-media" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الإعلام</span><span class="en" lang="en">Media</span></span></a><a href="#p-lecturer" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></span></a><a href="#p-music" data-i="8"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
 <button id="lang" class="lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lbl">English</span></button></div>
 <div class="viewport"><main class="rail" id="rail">
 <section class="panel panel-0" id="p-about" aria-label="نبذة عامة"><div class="inner about-grid">
@@ -409,15 +439,19 @@ html[dir=rtl] .sp{--o:100% 50%}
 </div>
 <figure class="portrait"><img src="assets/portrait.png" width="453" height="481" alt="محمد علاء الدين جلال طه" data-alt-ar="محمد علاء الدين جلال طه" data-alt-en="Mohamed Alaa Eldin Galal Taha" fetchpriority="high"></figure>
 </div></section>
-<section class="panel" id="p-media" aria-label="الصحافة والإعلام"><div class="inner">
-<h2><span class="ar" lang="ar">الصحافة والإعلام</span><span class="en" lang="en">Journalism &amp; Media</span></h2>
-<div class="carousel" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Videos"><div class="ctrack"></div></div>
-<div class="cnav"><button class="cbtn" id="carL" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="cnow" aria-live="polite"><h3 id="cart"><span class="ar" lang="ar">فيديو 1</span><span class="en" lang="en">Video 1</span></h3><span id="carn" dir="ltr">1 / 6</span></div><button class="cbtn" id="carR" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
-<div class="cards cards-after">
+<section class="panel" id="p-journalism" aria-label="الصحافة"><div class="inner">
+<h2><span class="ar" lang="ar">الصحافة</span><span class="en" lang="en">Journalism</span></h2>
+<div class="cards">
 <article class="card"><h3><span class="ar" lang="ar">صحفي</span><span class="en" lang="en">Journalist</span></h3><div class="org"><span class="ar" lang="ar">العمل الصحفي</span><span class="en" lang="en">Print and event journalism</span></div><ul><li><span class="ar" lang="ar">كتابة وتحرير المحتوى الصحفي والتحقيقات.</span><span class="en" lang="en">Wrote and edited news content and investigative reports.</span></li><li><span class="ar" lang="ar">تغطية الفعاليات والمناسبات المختلفة.</span><span class="en" lang="en">Covered a wide range of events and occasions.</span></li></ul></article>
 <article class="card"><h3><span class="ar" lang="ar">مدير العلاقات العامة</span><span class="en" lang="en">PR Manager</span></h3><div class="org"><span class="ar" lang="ar">جريدة الشرق المصرية</span><span class="en" lang="en">Al-Sharq Egyptian Newspaper</span></div><ul><li><span class="ar" lang="ar">بناء العلاقات الإعلامية والعامة.</span><span class="en" lang="en">Built media and public relationships.</span></li><li><span class="ar" lang="ar">تنظيم الفعاليات الصحفية ووضع استراتيجيات العلاقات العامة.</span><span class="en" lang="en">Organized press events and developed PR strategies.</span></li></ul></article>
 <article class="card"><h3><span class="ar" lang="ar">المدير التنفيذي</span><span class="en" lang="en">Executive Director</span></h3><div class="org"><span class="ar" lang="ar">جريدة الوسيط الدولية الإعلانية</span><span class="en" lang="en">Al-Waseet International Advertising Newspaper</span></div><ul><li><span class="ar" lang="ar">الإشراف على العمل التحريري وخطط التسويق.</span><span class="en" lang="en">Oversaw editorial operations and marketing plans.</span></li><li><span class="ar" lang="ar">إدارة عملاء الإعلانات وضمان جودة المحتوى.</span><span class="en" lang="en">Managed advertising clients and kept content quality high.</span></li></ul></article>
-</div></div></section>
+</div>
+</div></section>
+<section class="panel" id="p-media" aria-label="الإعلام"><div class="inner">
+<h2><span class="ar" lang="ar">الإعلام</span><span class="en" lang="en">Media</span></h2>
+<div class="carousel" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Videos"><div class="ctrack"></div></div>
+<div class="cnav"><button class="cbtn" id="carL" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="cnow" aria-live="polite"><h3 id="cart"><span class="ar" lang="ar">فيديو 1</span><span class="en" lang="en">Video 1</span></h3><span id="carn" dir="ltr">1 / 6</span></div><button class="cbtn" id="carR" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+</div></section>
 <section class="panel" id="p-lecturer" aria-label="محاضر ومونيتور"><div class="inner">
 <h2><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></h2>
 <div class="hgal" id="hg" tabindex="0" role="region" aria-roledescription="carousel"><div class="hgt"><figure class="hgi" style="--ar:1.7771" data-full="assets/gallery/lecturer-1-full.jpg"><img data-src="assets/gallery/lecturer-1.jpg" width="1100" height="619" decoding="async" draggable="false" alt="محاضر يقدّم ورشة في المركز الجامعي للتطوير المهني" data-alt-ar="محاضر يقدّم ورشة في المركز الجامعي للتطوير المهني" data-alt-en="Presenting a workshop at the University Center for Career Development"></figure><figure class="hgi" style="--ar:1.7771" data-full="assets/gallery/lecturer-2-full.jpg"><img data-src="assets/gallery/lecturer-2.jpg" width="1100" height="619" decoding="async" draggable="false" alt="محاضر يشرح فكرة على الشاشة أمام الحضور" data-alt-ar="محاضر يشرح فكرة على الشاشة أمام الحضور" data-alt-en="Explaining an idea on screen in front of the audience"></figure></div></div>
@@ -507,7 +541,7 @@ html[dir=rtl] .sp{--o:100% 50%}
 <p>لو ركزتوا في الرسمة هتلاقوا طفلة في خامسة ابتدائي بتفكر بعقلية مصممة راسمة قصة فستان وتفاصيل أكمام وتصميم تاني محتشم بكاب للمحجبات</p>
 <blockquote class="sp-q"><p>دي مش مجرد رسمة دي نواة براند أزياء مصري بيبدأ يتشكل من بدري</p></blockquote>
 </div></div></article><article class="sp-slide" data-i="4" aria-roledescription="slide" aria-label="5 / 7">
-<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-5a.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-5a.webp" alt="تطوير أعمال لدكتورة نفسية" draggable="false" decoding="async"><img class="sp-img" data-src="assets/stories/story-5b.webp" alt="تطوير أعمال لدكتورة نفسية" draggable="false" decoding="async"></figure>
+<figure class="sp-fig"><img class="sp-bg" data-src="assets/stories/story-5a-v2.webp" alt="" aria-hidden="true" draggable="false"><img class="sp-img" data-src="assets/stories/story-5a-v2.webp" alt="تطوير أعمال لدكتورة نفسية" draggable="false" decoding="async"><img class="sp-img" data-src="assets/stories/story-5b-v2.webp" alt="تطوير أعمال لدكتورة نفسية" draggable="false" decoding="async"></figure>
 <div class="sp-body" lang="ar" dir="rtl">
 <div class="sp-meta"><span class="sp-of">/ 07</span><span class="sp-no">05</span></div>
 <h3 class="sp-title">تطوير أعمال لدكتورة نفسية</h3><div class="rule"></div>
@@ -570,10 +604,25 @@ html[dir=rtl] .sp{--o:100% 50%}
 <figure><button class="thumb" type="button" data-zoom="assets/cert-athar.jpg"><img src="assets/cert-athar.jpg" loading="lazy" alt="شهادة المشاركة في حاضنة الأعمال" data-alt-ar="شهادة المشاركة في حاضنة الأعمال" data-alt-en="Business incubator participation certificate"></button><figcaption><span class="ar" lang="ar">شهادة حاضنة الأعمال</span><span class="en" lang="en">Incubator certificate</span></figcaption></figure>
 <figure><button class="thumb" type="button" data-zoom="assets/cert-experience.jpg"><img src="assets/cert-experience.jpg" loading="lazy" alt="شهادة خبرة من الجمعية التعاونية" data-alt-ar="شهادة خبرة من الجمعية التعاونية" data-alt-en="Reference letter from the cooperative association"></button><figcaption><span class="ar" lang="ar">شهادة خبرة</span><span class="en" lang="en">Reference letter</span></figcaption></figure>
 </div></div></div></section>
-<section class="panel soon" id="p-books" aria-label="المؤلفات (بقلمي ♥)"><div class="inner">
-<span class="pill"><span class="ar" lang="ar">قريبًا</span><span class="en" lang="en">Coming soon</span></span><div class="rule"></div>
+<section class="panel" id="p-books" aria-label="المؤلفات (بقلمي ♥)"><div class="inner">
 <h2><span class="ar" lang="ar">المؤلفات (بقلمي ♥)</span><span class="en" lang="en">Publications (My Pen ♥)</span></h2>
-<p><span class="ar" lang="ar">هذا القسم قيد الإعداد، وسيتم عرض الأعمال هنا قريبًا.</span><span class="en" lang="en">This section is being prepared. The work will be shown here soon.</span></p>
+<div class="bk">
+  <div class="bk-stage" id="bkStage" tabindex="0" role="group" aria-roledescription="3D book" aria-label="نفس 404">
+    <div class="bk-shadow"></div>
+    <div class="bk-book" id="bkBook">
+      <div class="bk-face bk-back"><img src="assets/book/back.webp" width="840" height="1254" alt="الغلاف الخلفي لكتاب نفس 404" data-alt-ar="الغلاف الخلفي لكتاب نفس 404" data-alt-en="Back cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
+      <div class="bk-face bk-front"><img src="assets/book/front.webp" width="840" height="1254" alt="الغلاف الأمامي لكتاب نفس 404" data-alt-ar="الغلاف الأمامي لكتاب نفس 404" data-alt-en="Front cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
+    </div>
+  </div>
+  <p class="bk-hint"><span class="ar" lang="ar">اسحب الكتاب لتدويره</span><span class="en" lang="en">Drag the book to rotate it</span></p>
+</div>
+<div class="bk-desc">
+<p class="bk-intro"><span class="ar" lang="ar">الكتاب ده عبارة عن دليل عملي للعلاج النفسي وتطوير الذات بس مكتوب بلغة الشباب (جيل Z) عشان يفهموه بسهولة ومقسم بطريقة جديدة خالص في 15 فصل</span><span class="en" lang="en">This book is a practical guide to psychological healing and self-development, written in the language of young people (Gen Z) so it's easy to understand, and organized in a completely new way across 15 chapters.</span></p>
+<div class="bk-pt"><h4><span class="ar" lang="ar">تشريح المشكلة</span><span class="en" lang="en">Dissecting the Problem</span></h4><p><span class="ar" lang="ar">بنمسك 15 أزمة نفسية منتشرة بينا (زي صدمات الطفولة، أو الهروب من المسؤولية) وبنحكي 45 قصة واقعية لناس مرت بيها.</span><span class="en" lang="en">We take on 15 common psychological crises among us (like childhood trauma or running away from responsibility) and tell 45 real stories of people who went through them.</span></p></div>
+<div class="bk-pt"><h4><span class="ar" lang="ar">دروس من التاريخ والأنبياء</span><span class="en" lang="en">Lessons from History and the Prophets</span></h4><p><span class="ar" lang="ar">بنربط كل أزمة بحضارة قديمة عانت منها والأهم إننا بنربطها بقصة نبي من أنبياء الله (زي صدمة سيدنا يوسف لما إخواته رموه في البئر، أو هروب سيدنا يونس لما ساب قومه) عشان نعرف إزاي الأنبياء اتعاملوا مع الوجع النفسي وانتصروا عليه.</span><span class="en" lang="en">We link each crisis to an ancient civilization that suffered from it and, most importantly, to the story of one of God's prophets (like the trauma of Prophet Yusuf when his brothers threw him into the well, or the flight of Prophet Yunus when he left his people), to see how the prophets dealt with emotional pain and overcame it.</span></p></div>
+<div class="bk-pt"><h4><span class="ar" lang="ar">العلاج العملي</span><span class="en" lang="en">Practical Healing</span></h4><p><span class="ar" lang="ar">في نهاية كل فصل بندي القارئ خطوات عملية واضحة (زي منهج تعليمي خطوة بخطوة) يطبقها في حياته عشان يتعافى من الأزمة دي.</span><span class="en" lang="en">At the end of every chapter, we give the reader clear practical steps (like a step-by-step course) to apply in their life and recover from that crisis.</span></p></div>
+<div class="bk-goal"><h4><span class="ar" lang="ar">والهدف الكبير من الكتاب</span><span class="en" lang="en">The Big Goal of the Book</span></h4><p><span class="ar" lang="ar">إننا نرجع للإنسان العربي توازنه وقوته النفسية وكمان عملنا فيه فكرة جديدة لأول مرة في الوطن العربي وهي إن كل قارئ يقدر يمسح كود في آخر الكتاب ويرفع صورته عشان نحط صور 24 قارئ حقيقي على غلاف كل طبعة جديدة كنوع من التكريم ليهم كأبطال نجحوا في رحلة التغيير</span><span class="en" lang="en">To give the Arab person back their balance and psychological strength. We also introduced a first-of-its-kind idea in the Arab world: every reader can scan a code at the end of the book and upload their photo, so that the photos of 24 real readers appear on the cover of every new edition, as a tribute to them as heroes who succeeded in their journey of change.</span></p></div>
+</div>
 </div></section>
 <section class="panel" id="p-music" aria-label="إنتاج الأغاني"><div class="inner">
 <h2><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></h2>
@@ -669,7 +718,7 @@ html[dir=rtl] .sp{--o:100% 50%}
   });
   var sx=0,sy=0,tracking=false;
   document.addEventListener('touchstart',function(e){
-    if(lb.open||e.target.closest('nav,.sidedock,.carousel,video,.hgal,.sp-frame,.sp-top,#gv')||e.touches.length!==1){tracking=false;return}
+    if(lb.open||e.target.closest('nav,.sidedock,.carousel,video,.hgal,.sp-frame,.sp-top,#gv,.bk-stage')||e.touches.length!==1){tracking=false;return}
     tracking=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;
   },{passive:true});
   document.addEventListener('touchend',function(e){
@@ -1142,6 +1191,102 @@ mkCar({id:'car2',dir:'assets/songs/',pre:'song-',noun:'song',lab:['معرض ال
   window.addEventListener('resize',measure);
   new MutationObserver(function(){labels();setActive(act);render()}).observe(root,{attributes:true,attributeFilter:['dir','lang']});
   labels();measure();
+})();
+
+/* ===== interactive 3D book (CSS 3D + pointer events, no libraries) ===== */
+(function(){
+  var stage=document.getElementById('bkStage'),book=document.getElementById('bkBook');
+  if(!stage||!book)return;
+  var shadow=stage.querySelector('.bk-shadow'),front=book.querySelector('.bk-front'),back=book.querySelector('.bk-back'),
+      fxF=front.querySelector('.bk-fx'),fxB=back.querySelector('.bk-fx'),
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
+      HOME_Y=17,HOME_X=-5,K=.42,KX=.16,RX_MIN=-24,RX_MAX=10,
+      tY=HOME_Y,tX=HOME_X,y=HOME_Y,x=HOME_X,vel=0,drag=false,pid=null,px=0,py=0,pt=0,
+      idleAt=performance.now(),last=0,raf=0,onScreen=true,t0=performance.now(),amp=1;
+  /* page block: stacked silhouette layers between the two covers */
+  var N=34,frag=document.createDocumentFragment(),i,L;
+  for(i=0;i<N;i++){
+    L=document.createElement('i');L.className='bk-layer';L.setAttribute('aria-hidden','true');
+    L.style.transform='translateZ(calc(var(--bt) * '+((i/(N-1)-.5)*.94).toFixed(4)+'))';
+    frag.appendChild(L);
+  }
+  book.insertBefore(frag,front);
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function norm(a){a=a%360;if(a>180)a-=360;if(a<-180)a+=360;return a}
+  function paint(now){
+    var f=Math.sin((now-t0)/1500)*5*amp,wob=Math.sin((now-t0)/2300)*1.4*amp,
+        ry=y+wob,rad=ry*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+    book.style.transform='translate3d(0,'+f.toFixed(2)+'px,0) rotateX('+x.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+    var vf=Math.max(0,c),vb=Math.max(0,-c),g=50+s*70-(x-HOME_X)*1.2;
+    fxF.style.setProperty('--sh',((1-vf)*.5).toFixed(3));fxF.style.setProperty('--ga',(vf*.2).toFixed(3));fxF.style.setProperty('--gx',clamp(g,-10,110).toFixed(1)+'%');
+    fxB.style.setProperty('--sh',((1-vb)*.5).toFixed(3));fxB.style.setProperty('--ga',(vb*.2).toFixed(3));fxB.style.setProperty('--gx',clamp(100-g,-10,110).toFixed(1)+'%');
+    shadow.style.transform='scaleX('+(.55+.45*Math.abs(c)).toFixed(3)+')';
+    shadow.style.opacity=(.8-.12*Math.abs(x-HOME_X)/20).toFixed(2);
+  }
+  function tick(now){
+    raf=0;
+    var dt=Math.min(64,now-(last||now));last=now;
+    if(!drag){
+      if(Math.abs(vel)>.004){tY+=vel*dt;vel*=Math.exp(-dt/380);idleAt=now}
+      else vel=0;
+      /* after the user lets go: glide back to the default three-quarter pose */
+      if(now-idleAt>1300){
+        var home=HOME_Y+360*Math.round((tY-HOME_Y)/360),k=1-Math.exp(-dt/(reduce?120:520));
+        tY+=(home-tY)*k;tX+=(HOME_X-tX)*k;
+      }
+    }
+    amp+=((drag||now-idleAt<700||reduce?0:1)-amp)*(1-Math.exp(-dt/400));
+    var sm=1-Math.exp(-dt/70);
+    y+=(tY-y)*sm;x+=(tX-x)*sm;
+    paint(now);
+    var settled=!drag&&vel===0&&Math.abs(tY-y)<.01&&Math.abs(tX-x)<.01&&Math.abs(HOME_Y+360*Math.round((tY-HOME_Y)/360)-tY)<.02&&Math.abs(HOME_X-tX)<.02;
+    if(onScreen&&!(settled&&reduce))run();else last=0;
+  }
+  function run(){if(!raf)raf=requestAnimationFrame(tick)}
+  stage.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    drag=true;pid=e.pointerId;px=e.clientX;py=e.clientY;pt=e.timeStamp;vel=0;idleAt=performance.now();
+    try{stage.setPointerCapture(pid)}catch(_){}
+    stage.classList.add('drag');
+    if(e.pointerType==='mouse')e.preventDefault();   /* no text selection / native image drag */
+    run();
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==pid)return;
+    var dx=e.clientX-px,dy=e.clientY-py,dt=Math.max(1,e.timeStamp-pt);
+    tY+=dx*K;
+    if(e.pointerType==='mouse')tX=clamp(tX-dy*KX,RX_MIN,RX_MAX);   /* touch keeps vertical gestures for page scrolling */
+    vel=vel*.55+(dx*K/dt)*.45;
+    px=e.clientX;py=e.clientY;pt=e.timeStamp;idleAt=performance.now();
+    run();
+  });
+  function end(e){
+    if(!drag||(e&&e.pointerId!==pid))return;
+    drag=false;stage.classList.remove('drag');
+    try{stage.releasePointerCapture(pid)}catch(_){}
+    if(e&&e.timeStamp-pt>90)vel=0;                          /* finger rested before lifting: no fling */
+    vel=clamp(vel,-1.4,1.4);idleAt=performance.now();run();
+  }
+  stage.addEventListener('pointerup',end);
+  stage.addEventListener('pointercancel',end);
+  stage.addEventListener('lostpointercapture',end);
+  stage.addEventListener('dragstart',function(e){e.preventDefault()});
+  stage.addEventListener('contextmenu',function(e){if(e.pointerType==='touch'||e.button===0)e.preventDefault()});
+  /* keyboard: arrows turn the book, Home resets (kept away from the site's panel navigation) */
+  stage.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowLeft'){tY-=35;idleAt=performance.now();run()}
+    else if(e.key==='ArrowRight'){tY+=35;idleAt=performance.now();run()}
+    else if(e.key==='Home'){tY=HOME_Y+360*Math.round((tY-HOME_Y)/360);tX=HOME_X}
+    else return;
+    e.preventDefault();e.stopPropagation();
+  });
+  /* only animate while the screen is actually in view */
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(en){onScreen=en[0].isIntersecting;if(onScreen){last=0;run()}}).observe(stage);
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){last=0;run()}});
+  paint(performance.now());run();
 })();
 </script>
 </body>
