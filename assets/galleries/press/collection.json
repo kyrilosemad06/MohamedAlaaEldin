@@ -1,0 +1,15 @@
+{
+  "screen": "press",
+  "order": 1,
+  "title": {
+    "ar": "لقطات صحفية",
+    "en": "Press Moments"
+  },
+  "description": {
+    "ar": "لقاءات وتغطيات وصور من العمل الصحفي.",
+    "en": "Meetings, coverage and moments from press work."
+  },
+  "display_names": {
+    "d5b6abf4-91df-432a-a453-4aeea07ba566.jpg": "d5b6abf4-91df-432a-a453-4aeea07ba566.jfif"
+  }
+}

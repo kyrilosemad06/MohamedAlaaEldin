@@ -1,0 +1,12 @@
+{
+  "screen": "events",
+  "order": 1,
+  "title": {
+    "ar": "لقطات من الفعاليات والافتتاحات",
+    "en": "Event & Opening Highlights"
+  },
+  "description": {
+    "ar": "من كواليس الافتتاحات والفعاليات التي نظّمتها افتتاحات مصر.",
+    "en": "Behind the scenes of openings and events organized by Iftitahat Masr."
+  }
+}
