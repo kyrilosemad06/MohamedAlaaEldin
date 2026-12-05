@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0C'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23C9A24B' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/thmanyahsans-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/name-ruqah.png" as="image">
 <script>document.documentElement.classList.add("intro");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -637,6 +638,22 @@ html[dir=rtl] .sp{--o:100% 50%}
  .ctl-nav{top:auto;bottom:max(1.2rem,env(safe-area-inset-bottom));margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){.ctl-bg,.ctl-fig,#ctlImg,.ctl-count,.ctl-x,.ctl-nav,.cert-open,.cert-img img{transition-duration:1ms}}
+
+/* ===== hero refinement: calligraphy name, roles line, description ===== */
+.about-copy .name-h1{margin:0 0 clamp(.7rem,1.4vw,1rem);line-height:1}
+.about-copy .name-ruqah{display:block;width:100%;max-width:36rem;height:auto;aspect-ratio:2273/387;margin-inline-end:auto;filter:drop-shadow(0 0 16px rgba(201,162,75,.16))}
+.about-copy .roles{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .95rem;margin:0 0 clamp(1.1rem,2vw,1.5rem);max-width:36rem;font-family:'Helvetica Neue','Segoe UI',Arial,sans-serif;font-size:1rem;font-weight:500;letter-spacing:.2em;word-spacing:.12em;line-height:1.6;color:#D9C28A;text-transform:uppercase}
+.about-copy .roles i{font-style:normal;color:var(--gold);opacity:.55}
+html[dir=rtl] .about-copy .roles{justify-content:flex-end}
+html[dir=ltr] .about-copy .roles{justify-content:flex-start}
+.about-copy .lead{max-width:33rem;color:#D8D4CB;font-size:1.22rem;line-height:2;word-spacing:.05em;margin-bottom:clamp(1.2rem,2vw,1.6rem);text-wrap:pretty}
+@media(max-width:860px){.about-copy .name-ruqah{max-width:30rem}.about-copy .roles{max-width:none}.about-copy .lead{max-width:none}}
+@media(max-width:560px){
+ .about-copy .roles{flex-direction:column;align-items:flex-start;gap:.35rem;font-size:.95rem;letter-spacing:.16em}
+ html[dir=rtl] .about-copy .roles{align-items:flex-end}
+ .about-copy .roles i{display:none}
+ .about-copy .name-ruqah{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -649,8 +666,9 @@ html[dir=rtl] .sp{--o:100% 50%}
 <div class="viewport"><main class="rail" id="rail">
 <section class="panel panel-0" id="p-about" aria-label="نبذة عامة"><div class="inner about-grid">
 <div class="about-copy">
-  <h1><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></h1>
-  <p class="lead"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة بخبرة واسعة في الصحافة وتنظيم الفعاليات واستراتيجيات التسويق وإدارة الفروع. أجمع بين مهارات التواصل والقيادة والتفكير الإبداعي، وأتكيّف بسهولة مع بيئات العمل السريعة.</span><span class="en" lang="en">A media and public relations specialist with wide experience in journalism, event planning, marketing strategy and branch operations. I bring strong communication and leadership skills, creative thinking, and the ability to adapt in fast-moving environments.</span></p>
+  <h1 class="name-h1"><span class="ar" lang="ar"><img class="name-ruqah" src="assets/name-ruqah.png" width="2273" height="387" alt="محمد علاء الدين جلال طه" fetchpriority="high" decoding="async"></span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></h1>
+  <p class="roles" dir="ltr" lang="en"><span>MEDIA &amp; PUBLIC RELATIONS</span><i aria-hidden="true">|</i><span>BUSINESS DEVELOPMENT</span><i aria-hidden="true">|</i><span>STRATEGIC MARKETING</span></p>
+  <p class="lead"><span class="ar" lang="ar">أصنع التأثير من خلال توظيف الإعلام والتسويق والعلاقات العامة في بناء الصورة الذهنية وتعزيز حضور المؤسسات. أمتلك خبرة متنوعة في إدارة الفعاليات، وتطوير الأعمال، وقيادة الفرق، وتحويل الأفكار إلى استراتيجيات ومشروعات قابلة للتنفيذ والنمو.</span><span class="en" lang="en">A media and public relations specialist with wide experience in journalism, event planning, marketing strategy and branch operations. I bring strong communication and leadership skills, creative thinking, and the ability to adapt in fast-moving environments.</span></p>
   <ul class="facts-grid"><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="tx"><small><span class="ar" lang="ar">المقر</span><span class="en" lang="en">Based in</span></small><b><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span class="tx"><small><span class="ar" lang="ar">اللغات</span><span class="en" lang="en">Languages</span></small><b><span class="ar" lang="ar">العربية (لغة أم) · الإنجليزية (جيد)</span><span class="en" lang="en">Arabic (native), English (good)</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="tx"><small><span class="ar" lang="ar">الهاتف</span><span class="en" lang="en">Phone</span></small><b><a class="ltr" href="tel:+201026281654">+20 102 628 1654</a></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="tx"><small><span class="ar" lang="ar">البريد</span><span class="en" lang="en">Email</span></small><b><a class="ltr" href="mailto:Mo7md1234za@gmail.com">Mo7md1234za@gmail.com</a></b></span></li></ul>
   <div class="cta">
     <a class="btn solid" href="https://wa.me/201026281654" target="_blank" rel="noopener"><span class="ar" lang="ar">راسلني على واتساب</span><span class="en" lang="en">Message me on WhatsApp</span></a>
