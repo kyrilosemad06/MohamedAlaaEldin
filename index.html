@@ -30,7 +30,7 @@
 --r-card:14px;--r-pill:999px;
 --ib-s:2.6rem;--ib-m:3.2rem;--btn-h:3rem;--btn-h-sm:2.5rem;
 --gx:1.25rem;--wrap:1100px;--sec-gap:clamp(1.1rem,2.6dvh,1.75rem);
---sab:env(safe-area-inset-bottom,0px);--dock-h:4.1rem}
+--sab:env(safe-area-inset-bottom,0px);--dock-h:5.6rem}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;background:var(--bg)}
 html[lang=ar] .en{display:none}
@@ -241,40 +241,50 @@ header.top .wrap{justify-content:center}
 
 @media(max-width:520px){.facts-grid{grid-template-columns:1fr}}
 .cards-after{margin-top:2.5rem}
-/* ===== bottom navigation: full-width bar attached to the screen edge ===== */
+/* ===== bottom navigation: floating black-glass dock (icons, active item expands to show its name) ===== */
 .panel{padding-bottom:calc(var(--dock-h) + var(--sab) + 1.5rem);padding-right:0}
-.sidedock{--lw:2.9rem;position:fixed;inset:auto 0 0 0;z-index:30;direction:ltr;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:.6rem;
- padding:.6rem max(var(--gx),env(safe-area-inset-right,0px)) calc(.6rem + var(--sab)) max(var(--gx),env(safe-area-inset-left,0px));
- background:linear-gradient(180deg,#151516,#0E0E0F);border-top:1px solid var(--line-gold);box-shadow:0 -14px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
-.sidedock>.siderail{grid-column:2;grid-row:1}
+.sidedock{--lw:3.1rem;position:fixed;inset:auto 0 0 0;z-index:30;direction:ltr;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;column-gap:.6rem;
+ padding:0 max(var(--gx),env(safe-area-inset-right,0px)) calc(.9rem + var(--sab)) max(var(--gx),env(safe-area-inset-left,0px))}
+.sidedock>*{pointer-events:auto}
+.siderail,.sidedock>.lang,.sidedock>.credit{background:rgba(14,14,15,.6);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(201,162,75,.28);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+.sidedock>.siderail{grid-column:2;grid-row:1;justify-self:center}
 .sidedock>.lang{grid-column:3;grid-row:1;justify-self:end}
-.siderail{--step:clamp(3rem,6vw,5.4rem);--pad:.4rem;--ah:2.5rem;--ai:0;position:relative;display:flex;direction:ltr;padding:.2rem var(--pad)}
-.siderail .ind{position:absolute;left:calc(var(--pad) + (var(--step) - 2rem)/2);top:calc(.2rem + (var(--ah) - 1.1rem)/2);width:2rem;height:1.1rem;border-radius:var(--r-pill);background:rgba(201,162,75,.16);border:1px solid var(--gold);box-shadow:0 0 12px rgba(201,162,75,.4);transform:translateX(calc(var(--ai) * var(--step)));transition:transform 550ms cubic-bezier(.77,0,.175,1),width .2s,height .2s,left .2s,top .2s,background .2s,box-shadow .2s;pointer-events:none}
-.siderail a{position:relative;display:grid;place-items:center;width:var(--step);height:var(--ah);border-radius:var(--r-pill);text-decoration:none}
-.siderail .dot{width:.55rem;height:.55rem;border-radius:50%;background:#6c6757;transition:transform .18s,background .18s}
-.siderail a:hover .dot{background:var(--gold-hi);transform:scale(1.5)}
-.siderail a.active .dot{background:var(--gold-hi);transform:scale(1)}
-.siderail a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-1px}
-.siderail .tip{position:absolute;bottom:calc(100% + 1.5rem);left:50%;transform:translate(-50%,8px) scale(.94);transform-origin:50% 100%;opacity:0;pointer-events:none;white-space:nowrap;background:#000;color:var(--text);border:1px solid var(--gold);padding:.35rem .9rem;border-radius:var(--r-pill);font-size:1.2rem;line-height:1.5;direction:var(--d);user-select:none;-webkit-user-select:none;transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s}
-.siderail .tip::before{content:"";position:absolute;left:0;right:0;top:100%;height:1.7rem}
-.siderail a:hover .tip,.siderail a:focus-visible .tip{pointer-events:auto;opacity:1;transform:translate(-50%,0) scale(1)}
-.siderail a.active .tip{border-color:var(--gold-hi);color:var(--gold-hi);background:#16130a;font-weight:500;box-shadow:0 0 12px rgba(201,162,75,.3)}
-.siderail .scrubtip{position:absolute;bottom:calc(100% + 1.5rem);left:calc(var(--pad) + (var(--ai) + .5) * var(--step));transform:translate(-50%,10px) scale(.94);transform-origin:50% 100%;opacity:0;pointer-events:none;white-space:nowrap;background:#000;color:var(--gold-hi);border:1px solid var(--gold-hi);padding:.35rem .9rem;border-radius:var(--r-pill);font-size:1.2rem;font-weight:500;line-height:1.5;direction:var(--d);box-shadow:0 0 12px rgba(201,162,75,.3);transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1),left 550ms cubic-bezier(.77,0,.175,1)}
+.sidedock>.lang:hover{background:var(--gold);border-color:var(--gold)}
+.sidedock>.credit{padding:.55rem 1.15rem;border-radius:var(--r-pill)}
+.siderail{--step:3.2rem;--ah:2.6rem;--pad:.25rem;--ai:0;position:relative;display:flex;align-items:center;gap:.15rem;direction:ltr;padding:var(--pad);border-radius:var(--r-pill)}
+.siderail .ind{display:none}
+.siderail a{position:relative;display:flex;align-items:center;height:var(--ah);min-width:var(--ah);padding-inline:calc((var(--ah) - 1.25rem)/2);border:1px solid transparent;border-radius:var(--r-pill);color:#A9A396;text-decoration:none;transition:background .35s,color .3s,border-color .35s}
+.siderail .ic{width:1.25rem;height:1.25rem;flex:none}
+.siderail a:hover{color:var(--gold-hi);background:rgba(201,162,75,.08)}
+.siderail a.active{color:var(--gold-hi);background:rgba(201,162,75,.14);border-color:rgba(201,162,75,.5)}
+.siderail a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.siderail .lab{display:grid;grid-template-columns:0fr;opacity:0;margin-left:0;transition:grid-template-columns .45s cubic-bezier(.77,0,.175,1),opacity .3s ease,margin .45s cubic-bezier(.77,0,.175,1)}
+.siderail .lab .in{min-width:0;overflow:hidden;white-space:nowrap;direction:var(--d);font-size:1.15rem;font-weight:500;line-height:1.2}
+.siderail a.active .lab{grid-template-columns:1fr;opacity:1;margin-left:.55rem}
+.siderail .tip{position:absolute;bottom:calc(100% + 1.1rem);left:50%;transform:translate(-50%,8px) scale(.96);transform-origin:50% 100%;opacity:0;pointer-events:none;white-space:nowrap;background:rgba(0,0,0,.92);color:var(--text);border:1px solid rgba(201,162,75,.5);padding:.35rem .9rem;border-radius:var(--r-pill);font-size:1.15rem;line-height:1.5;direction:var(--d);user-select:none;-webkit-user-select:none;transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1)}
+.siderail .tip::before{content:"";position:absolute;left:0;right:0;top:100%;height:1.4rem}
+.siderail a:not(.active):hover .tip,.siderail a:not(.active):focus-visible .tip{pointer-events:auto;opacity:1;transform:translate(-50%,0) scale(1)}
+.siderail a.active .tip{display:none}
+.siderail .scrubtip{position:absolute;bottom:calc(100% + 1.1rem);left:calc(var(--pad) + (var(--ai) + .5) * var(--step));transform:translate(-50%,10px) scale(.96);transform-origin:50% 100%;opacity:0;pointer-events:none;white-space:nowrap;background:rgba(0,0,0,.92);color:var(--gold-hi);border:1px solid var(--gold-hi);padding:.35rem .9rem;border-radius:var(--r-pill);font-size:1.15rem;font-weight:500;line-height:1.5;direction:var(--d);transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1),left 550ms cubic-bezier(.77,0,.175,1)}
 .siderail.dragging .scrubtip{opacity:1;transform:translate(-50%,0) scale(1);transition:opacity 240ms ease,transform 240ms cubic-bezier(.2,.8,.2,1)}
-.siderail.dragging .ind{left:calc(var(--pad) + (var(--step) - 2.6rem)/2);top:calc(.2rem + (var(--ah) - 1.7rem)/2);width:2.6rem;height:1.7rem;background:rgba(201,162,75,.3);box-shadow:0 0 20px rgba(201,162,75,.8);transition:width .2s,height .2s,left .2s,top .2s,background .2s,box-shadow .2s}
-.siderail.dragging a .tip{opacity:0 !important}
+/* touch / phones / narrow: every icon has the same width and a golden capsule slides behind the active one (drag it to scrub) */
 @media(max-width:700px),(pointer:coarse){
- .siderail .ind{z-index:2;pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ .siderail{gap:0}
+ .siderail a{width:var(--step);min-width:0;padding-inline:0;justify-content:center}
+ .siderail a.active{background:none;border-color:transparent}
+ .siderail .lab{display:none}
+ .siderail .ind{display:block;position:absolute;z-index:2;left:calc(var(--pad) + .1rem);top:calc(var(--pad) + .1rem);width:calc(var(--step) - .2rem);height:calc(var(--ah) - .2rem);border-radius:var(--r-pill);background:rgba(201,162,75,.15);border:1px solid rgba(201,162,75,.55);transform:translateX(calc(var(--ai) * var(--step)));transition:transform 550ms cubic-bezier(.77,0,.175,1),width .2s,height .2s,left .2s,top .2s,background .2s;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
  .siderail .ind::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:56px;transform:translate(-50%,-50%)}
- .siderail.dragging .ind{cursor:grabbing}
+ .siderail.dragging .ind{cursor:grabbing;left:calc(var(--pad) + (var(--step) - 2.8rem)/2);top:calc(var(--pad) - .3rem);width:2.8rem;height:calc(var(--ah) + .6rem);background:rgba(201,162,75,.28)}
+ .siderail.dragging a .tip{opacity:0 !important}
 }
 @media(max-width:700px){
- /* phones: the dots share the full width of the bar, the language button sits at the end */
+ /* phones: the nine icons share the width left by the language button */
  .sidedock{grid-template-columns:var(--lw) minmax(0,1fr) var(--lw)}
- .siderail{--pad:.3rem;--step:calc((100vw - 2*var(--gx) - 2*var(--lw) - 1.2rem - 2*var(--pad))/9)}
+ .siderail{--step:calc((100vw - 2*var(--gx) - 2*var(--lw) - 1.2rem - 2*var(--pad))/9)}
  .brand img{height:3.8rem}
 }
-@media(prefers-reduced-motion:reduce){.siderail .tip,.siderail .scrubtip,.siderail .ind{transition-duration:1ms}}
+@media(prefers-reduced-motion:reduce){.siderail .tip,.siderail .scrubtip,.siderail .ind,.siderail .lab,.siderail a{transition-duration:1ms}}
 
 /* ===== infinite depth carousel ===== */
 .carousel{--ch:clamp(14rem,calc(100dvh - var(--hh,5rem) - 21rem),34rem);position:relative;width:100vw;margin-inline:calc(50% - 50vw);height:calc(min(var(--ch),60.2vw) + 3rem);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
@@ -716,17 +726,17 @@ html[dir=rtl] .sp{--o:100% 50%}
  #p-events .ev-jump{display:flex;margin:-.2rem auto var(--sec-gap)}
 }
 
-/* credit line: bold signature on every screen, in the bottom bar (second row on tablet / phone) */
-.credit{display:inline-flex;align-items:center;gap:.5rem;color:#D8D4CB;font-size:1.15rem;font-weight:700;letter-spacing:.02em;line-height:1.4;text-decoration:none;border-radius:var(--r-pill);transition:color .2s}
+/* credit: glass chip at the start of the dock row on wide screens, a second row under the dock elsewhere */
+.credit{display:inline-flex;align-items:center;gap:.5rem;color:#D8D4CB;font-size:1.15rem;font-weight:700;letter-spacing:.02em;line-height:1.4;text-decoration:none;white-space:nowrap;transition:color .2s}
 .credit .credit-n{font-weight:900;color:var(--gold-hi)}
 .credit svg{width:1.2rem;height:1.2rem;flex:none;color:var(--gold-hi);transition:transform .25s}
 .credit:hover{color:#fff}
 .credit:hover svg{transform:translate(2px,-2px)}
-.sidedock>.credit{grid-column:1;grid-row:1;justify-self:start;white-space:nowrap}
+.sidedock>.credit{grid-column:1;grid-row:1;justify-self:start}
 @media(max-width:1099px){
- :root{--dock-h:5.8rem}
- .sidedock{row-gap:.45rem}
- .sidedock>.credit{grid-column:1/-1;grid-row:2;justify-self:center;font-size:1.1rem}
+ :root{--dock-h:8rem}
+ .sidedock{row-gap:.5rem}
+ .sidedock>.credit{grid-column:1/-1;grid-row:2;justify-self:center;font-size:1.05rem;padding:.4rem 1rem}
 }
 
 /* publications: keep the book's perspective/shadow from widening the screen */
@@ -748,7 +758,7 @@ html[dir=rtl] .sp{--o:100% 50%}
 <header class="top"><div class="wrap">
   <a class="brand" href="#p-about"><img src="assets/logo-light.png" width="700" height="427" alt="شعار محمد علاء الدين" data-alt-ar="شعار محمد علاء الدين" data-alt-en="Mohamed Alaa Eldin logo"></a>
 </div></header>
-<div class="sidedock"><a class="credit" href="https://kyrillosemad.vercel.app/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr"><span>Designed &amp; developed by <b class="credit-n">Kyrillos Emad</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><nav class="siderail" id="side" aria-label="Sections"><span class="ind" aria-hidden="true"></span><span class="scrubtip" aria-hidden="true"></span><a href="#p-about" data-i="0"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-journalism" data-i="1"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الصحافة</span><span class="en" lang="en">Journalism</span></span></a><a href="#p-media" data-i="2"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">الإعلام</span><span class="en" lang="en">Media</span></span></a><a href="#p-lecturer" data-i="3"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="4"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="5"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="6"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="7"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي)</span><span class="en" lang="en">Publications (My Pen)</span></span></a><a href="#p-music" data-i="8"><span class="dot"></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
+<div class="sidedock"><a class="credit" href="https://kyrillosemad.vercel.app/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr"><span>Designed &amp; developed by <b class="credit-n">Kyrillos Emad</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><nav class="siderail" id="side" aria-label="Sections"><span class="ind" aria-hidden="true"></span><span class="scrubtip" aria-hidden="true"></span><a href="#p-about" data-i="0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></span><span class="tip"><span class="ar" lang="ar">نبذة عامة</span><span class="en" lang="en">Overview</span></span></a><a href="#p-journalism" data-i="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">الصحافة</span><span class="en" lang="en">Journalism</span></span></span><span class="tip"><span class="ar" lang="ar">الصحافة</span><span class="en" lang="en">Journalism</span></span></a><a href="#p-media" data-i="2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">الإعلام</span><span class="en" lang="en">Media</span></span></span><span class="tip"><span class="ar" lang="ar">الإعلام</span><span class="en" lang="en">Media</span></span></a><a href="#p-lecturer" data-i="3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></span><span class="tip"><span class="ar" lang="ar">محاضر ومونيتور</span><span class="en" lang="en">Lecturer &amp; Monitor</span></span></a><a href="#p-business" data-i="4"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></span><span class="tip"><span class="ar" lang="ar">تطوير الأعمال</span><span class="en" lang="en">Business Development</span></span></a><a href="#p-events" data-i="5"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></span><span class="tip"><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></span></a><a href="#p-awards" data-i="6"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></span><span class="tip"><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></span></a><a href="#p-books" data-i="7"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">المؤلفات (بقلمي)</span><span class="en" lang="en">Publications (My Pen)</span></span></span><span class="tip"><span class="ar" lang="ar">المؤلفات (بقلمي)</span><span class="en" lang="en">Publications (My Pen)</span></span></a><a href="#p-music" data-i="8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="lab" aria-hidden="true"><span class="in"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></span><span class="tip"><span class="ar" lang="ar">إنتاج الأغاني</span><span class="en" lang="en">Song Production</span></span></a></nav>
 <button id="lang" class="lang" type="button" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lbl">English</span></button></div>
 <div class="viewport"><main class="rail" id="rail">
 <section class="panel panel-0" id="p-about" aria-label="نبذة عامة"><div class="inner about-grid">
