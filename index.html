@@ -222,10 +222,10 @@ header.top .wrap{justify-content:center}
 .fact small{color:var(--gold);font-size:1rem;font-weight:500}
 .fact b{font-weight:500;font-size:1.1rem;overflow-wrap:anywhere}
 .fact a{text-decoration:none}.fact a:hover{color:var(--gold-hi)}
-.portrait{position:relative;margin:0 auto;height:min(calc(100dvh - var(--hh,5rem) - 8.5rem),40rem);aspect-ratio:4/5;max-width:100%;border-radius:999px 999px 1.4rem 1.4rem;overflow:hidden;border:1px solid rgba(201,162,75,.55);background:radial-gradient(ellipse 72% 58% at 50% 36%,rgba(232,203,124,.45) 0%,rgba(201,162,75,.17) 48%,transparent 78%),linear-gradient(180deg,#1c1811,#0d0d0e);box-shadow:0 0 70px rgba(201,162,75,.2),0 30px 60px rgba(0,0,0,.55)}
-.portrait::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,rgba(11,11,12,.8));pointer-events:none}
-.portrait img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:108%;max-width:none;height:auto;filter:drop-shadow(0 0 14px rgba(232,203,124,.38)) drop-shadow(0 12px 22px rgba(0,0,0,.6))}
-@media(max-width:860px){.portrait{height:auto;width:min(100%,22rem);order:-1}}
+
+
+
+
 @media(max-width:520px){.facts-grid{grid-template-columns:1fr}}
 .cards-after{margin-top:2.5rem}
 /* ===== bottom navigation dock ===== */
@@ -512,6 +512,131 @@ html[dir=rtl] .sp{--o:100% 50%}
  .cv-b{width:3rem;height:3rem}
 }
 @media(prefers-reduced-motion:reduce){.cv-bg,.cv-top,.cv-cap,.cv-img{transition-duration:1ms}}
+
+/* =====================================================================
+   v3 · About: frameless cinematic portrait + social / CV buttons
+   ===================================================================== */
+.about-copy{position:relative;z-index:2}
+.portrait{position:relative;z-index:1;isolation:isolate;margin:0 auto;height:min(calc(100dvh - var(--hh,5rem) - 8.5rem),40rem);aspect-ratio:4/5;max-width:100%;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none}
+.portrait::after{content:none}
+.portrait>img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:108%;max-width:none;height:auto;z-index:6;filter:none;-webkit-mask-image:linear-gradient(#000 91%,transparent);mask-image:linear-gradient(#000 91%,transparent)}
+@media(max-width:860px){.portrait{height:auto;width:min(100%,22rem);order:-1}}
+
+/* effects live in their own layer stack, always behind the portrait (z-index 6) */
+.pt-fx{--px:0;--py:0;position:absolute;inset:-16% -40% -8%;z-index:0;pointer-events:none;contain:paint;
+ -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 47%,#000 48%,rgba(0,0,0,.55) 74%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 47%,#000 48%,rgba(0,0,0,.55) 74%,transparent 100%)}
+.pt-defs{position:absolute;width:0;height:0;overflow:hidden}
+.pt-l{position:absolute;inset:0;transform:translate3d(calc(var(--px) * var(--d,10) * -1px),calc(var(--py) * var(--d,10) * -1px),0);will-change:transform}
+.l-glow{z-index:1}.l-w1{z-index:2}.l-w2{z-index:3}.l-w3{z-index:4}.l-pf{z-index:5}.l-pm{z-index:6}.l-pn{z-index:7}.l-rays{z-index:8}
+
+/* 2 · ambient glow behind head and shoulders, slow "breathing" */
+.pt-glow{position:absolute;left:18%;top:4%;width:64%;height:74%;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 50%,rgba(232,203,124,.55) 0,rgba(201,162,75,.30) 24%,rgba(201,162,75,.11) 46%,rgba(201,162,75,.03) 62%,transparent 72%);
+ animation:ptBreathe 8s ease-in-out infinite;will-change:transform,opacity}
+@keyframes ptBreathe{0%,100%{opacity:.7;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+
+/* 3 · golden energy waves */
+.pt-wave{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;will-change:transform}
+.pt-wave path{vector-effect:non-scaling-stroke}
+.pt-wave .t{stroke-width:1.3}.pt-wave .m{stroke-width:2}.pt-wave .g{stroke-width:9;opacity:.22}
+.pt-wave.w1{opacity:.5;animation:ptW1 36s ease-in-out infinite alternate}
+.pt-wave.w2{opacity:.7;animation:ptW2 25s ease-in-out infinite alternate}
+.pt-wave.w3{opacity:.95;animation:ptW3 18s ease-in-out infinite alternate}
+@keyframes ptW1{from{transform:translate3d(-2.2%,1.4%,0) rotate(-1.4deg) scale(1.04)}to{transform:translate3d(2.2%,-1.4%,0) rotate(1.2deg) scale(1)}}
+@keyframes ptW2{from{transform:translate3d(2%,-1.6%,0) rotate(1.1deg) scale(1)}to{transform:translate3d(-2%,1.6%,0) rotate(-1.3deg) scale(1.045)}}
+@keyframes ptW3{from{transform:translate3d(-1.6%,-1%,0) rotate(-.8deg) scale(1.02)}to{transform:translate3d(1.8%,1.4%,0) rotate(1deg) scale(1.05)}}
+
+/* 4 · floating particles (3 depth layers; soft radial edges = distance blur) */
+.pt-pl{position:absolute;inset:0}
+.pt-p{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;opacity:var(--o);animation:ptFloat var(--t) ease-in-out var(--dl) infinite alternate;will-change:transform,opacity}
+.l-pf .pt-p{background:radial-gradient(circle,rgba(201,162,75,.6),rgba(201,162,75,0) 70%)}
+.l-pm .pt-p{background:rgba(232,203,124,.95)}
+.l-pn .pt-p{background:radial-gradient(circle,#fff2bd 0,#E8CB7C 42%,rgba(232,203,124,0) 74%);box-shadow:0 0 10px 2px rgba(232,203,124,.4)}
+@keyframes ptFloat{0%{transform:translate3d(0,0,0) scale(1);opacity:calc(var(--o) * .4)}100%{transform:translate3d(var(--dx),var(--dy),0) scale(1.18);opacity:var(--o)}}
+
+/* 5 · slow cinematic light rays */
+.pt-rays{position:absolute;inset:0}
+.pt-ray{position:absolute;top:-10%;left:var(--rx);width:24%;height:118%;transform-origin:50% 0;
+ background:linear-gradient(180deg,rgba(255,226,150,.30),rgba(232,203,124,.12) 46%,transparent 88%);
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 38%,#000 62%,transparent);mask-image:linear-gradient(90deg,transparent,#000 38%,#000 62%,transparent);
+ opacity:.3;animation:ptRay var(--rt,20s) ease-in-out var(--rd,0s) infinite alternate;will-change:transform,opacity}
+@keyframes ptRay{0%{transform:rotate(var(--ra,-14deg));opacity:.18}100%{transform:rotate(calc(var(--ra,-14deg) + 8deg));opacity:.6}}
+
+/* idle panels do not animate; small screens drop the heaviest layers */
+.panel:not(.active) .pt-fx *{animation-play-state:paused}
+@media(max-width:860px){.pt-fx{inset:-10% -18% -6%}}
+@media(max-width:700px){.l-w3,.pt-ray:nth-child(4){display:none}}
+@media(prefers-reduced-motion:reduce){.pt-fx *{animation:none !important}.pt-l{transform:none}.pt-glow{opacity:.9}}
+
+/* social + CV buttons */
+.btn svg{width:1.25rem;height:1.25rem;flex:none;margin-inline-end:.55rem}
+.cv-dl{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem .8rem;margin-top:1rem;padding:.6rem .9rem;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(201,162,75,.08),rgba(201,162,75,.02));transition:border-color .2s}
+.cv-dl:hover{border-color:rgba(201,162,75,.55)}
+.cv-dl-t{display:inline-flex;align-items:center;gap:.6rem;color:var(--gold-hi);font-weight:500;font-size:1.1rem}
+.cv-dl-t svg{width:1.4rem;height:1.4rem;flex:none}
+.panel .cv-dl .btn{min-height:2.3rem;padding:.2rem 1.1rem;font-size:1.1rem;border-width:1.5px}
+
+/* =====================================================================
+   v3 · Events: video showcase (same carousel as song production)
+   ===================================================================== */
+.ev-jump{display:flex;align-items:center;gap:.6rem;margin:-.2rem auto 1rem;padding:.35rem 1.1rem;font:inherit;font-size:1.1rem;font-weight:500;color:var(--gold-hi);background:rgba(201,162,75,.06);border:1px solid rgba(201,162,75,.45);border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ev-jump svg{width:1.2rem;height:1.2rem;flex:none;transition:transform .25s}
+.ev-jump:hover{background:var(--gold);color:#0B0B0C;border-color:var(--gold)}
+.ev-jump:hover svg{transform:translateY(3px)}
+.ev-videos{margin-top:2.6rem}
+.ev-vt{text-align:center;font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:900;color:var(--gold-hi);margin-bottom:.2rem}
+#p-events .carousel{--ch:clamp(14rem,calc(100dvh - var(--hh,5rem) - 17rem),36rem)}
+
+/* =====================================================================
+   v3 · Certificates: premium gallery + lightbox
+   ===================================================================== */
+#p-awards .inner{width:min(1280px,100% - 2.5rem)}
+.awards{grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);gap:clamp(1.5rem,3.4vw,3.5rem);align-items:start}
+@media(max-width:860px){.awards{grid-template-columns:1fr}}
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.5vw,1.4rem)}
+@media(max-width:1000px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cert-grid{grid-template-columns:1fr}}
+.cert-card{margin:0;min-width:0}
+.cert-open{display:flex;flex-direction:column;width:100%;height:100%;padding:.7rem .7rem 1rem;text-align:start;font:inherit;color:inherit;cursor:zoom-in;
+ background:linear-gradient(180deg,rgba(201,162,75,.08),rgba(201,162,75,.015) 62%),#111112;border:1px solid rgba(201,162,75,.4);border-radius:18px;
+ transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s;-webkit-tap-highlight-color:transparent}
+.cert-open:hover,.cert-open:focus-visible{transform:translateY(-4px) scale(1.018);border-color:var(--gold-hi);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 36px rgba(201,162,75,.2)}
+.cert-open:focus-visible{outline-offset:3px}
+.cert-img{display:grid;place-items:center;aspect-ratio:4/3;padding:.5rem;border-radius:12px;overflow:hidden;background:#0a0a0b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.cert-img img{width:100%;height:100%;object-fit:contain;border-radius:5px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cert-open:hover .cert-img img{transform:scale(1.035)}
+.cert-meta{display:block;flex:1;padding:.9rem .35rem 0}
+.cert-t{display:block;font-size:1.3rem;font-weight:700;line-height:1.55;color:var(--text)}
+.cert-s{display:block;margin-top:.15rem;color:var(--muted);font-size:1.05rem;line-height:1.6}
+.cert-view{display:inline-flex;align-items:center;gap:.5rem;margin:.85rem .35rem 0;color:var(--gold-hi);font-size:1.1rem;font-weight:500;opacity:.85;transition:opacity .25s,gap .25s}
+.cert-view svg{width:1.25rem;height:1.25rem;flex:none}
+.cert-open:hover .cert-view,.cert-open:focus-visible .cert-view{opacity:1;gap:.8rem}
+#p-awards .courses li{padding:.85rem 0}
+
+/* certificate lightbox */
+#ctl{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:transparent;color:var(--text);direction:ltr;overflow:hidden}
+#ctl::backdrop{background:transparent}
+.ctl-bg{position:absolute;inset:0;background:rgba(6,6,7,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s ease}
+#ctl.on .ctl-bg{opacity:1}
+.ctl-stage{position:absolute;inset:0;display:grid;place-items:center;padding:4.2rem 5.5rem 5rem;cursor:zoom-out}
+.ctl-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:1rem;max-width:100%;max-height:100%;cursor:default;opacity:0;transform:scale(.96);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+#ctl.on .ctl-fig{opacity:1;transform:none}
+#ctlImg{display:block;max-width:100%;max-height:calc(100dvh - 15rem);width:auto;height:auto;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(201,162,75,.4);transition:opacity .22s ease;-webkit-user-drag:none;user-select:none}
+.ctl-cap{direction:var(--d,ltr);text-align:center;max-width:46rem;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.ctl-cap .cert-t{font-size:1.45rem;color:var(--gold-hi)}
+.ctl-cap .cert-s{font-size:1.1rem}
+.ctl-count{position:absolute;top:max(1.1rem,env(safe-area-inset-top));left:max(1.3rem,env(safe-area-inset-left));font-size:1.25rem;letter-spacing:.18em;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.7);opacity:0;transition:opacity .35s ease .08s}
+.ctl-x{position:absolute;top:max(.9rem,env(safe-area-inset-top));right:max(1.1rem,env(safe-area-inset-right));opacity:0;transition:opacity .35s ease .08s,background .2s,color .2s,border-color .2s}
+.ctl-nav{position:absolute;top:50%;margin-top:-1.6rem;opacity:0;transition:opacity .35s ease .1s,background .2s,color .2s,border-color .2s}
+.ctl-p{left:max(1.1rem,env(safe-area-inset-left))}
+.ctl-n{right:max(1.1rem,env(safe-area-inset-right))}
+#ctl.on .ctl-count,#ctl.on .ctl-x,#ctl.on .ctl-nav{opacity:1}
+@media(max-width:700px){
+ .ctl-stage{padding:4rem 1rem 8rem}
+ #ctlImg{max-height:calc(100dvh - 19rem)}
+ .ctl-nav{top:auto;bottom:max(1.2rem,env(safe-area-inset-bottom));margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.ctl-bg,.ctl-fig,#ctlImg,.ctl-count,.ctl-x,.ctl-nav,.cert-open,.cert-img img{transition-duration:1ms}}
 </style>
 </head>
 <body>
@@ -526,13 +651,20 @@ html[dir=rtl] .sp{--o:100% 50%}
 <div class="about-copy">
   <h1><span class="ar" lang="ar">محمد علاء الدين جلال طه</span><span class="en" lang="en">Mohamed Alaa Eldin Galal Taha</span></h1>
   <p class="lead"><span class="ar" lang="ar">أخصائي إعلام وعلاقات عامة بخبرة واسعة في الصحافة وتنظيم الفعاليات واستراتيجيات التسويق وإدارة الفروع. أجمع بين مهارات التواصل والقيادة والتفكير الإبداعي، وأتكيّف بسهولة مع بيئات العمل السريعة.</span><span class="en" lang="en">A media and public relations specialist with wide experience in journalism, event planning, marketing strategy and branch operations. I bring strong communication and leadership skills, creative thinking, and the ability to adapt in fast-moving environments.</span></p>
-  <ul class="facts-grid"><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="tx"><small><span class="ar" lang="ar">المقر</span><span class="en" lang="en">Based in</span></small><b><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><span class="tx"><small><span class="ar" lang="ar">رخصة القيادة</span><span class="en" lang="en">Driving license</span></small><b><span class="ar" lang="ar">خاصة (سارية)</span><span class="en" lang="en">Private (valid)</span></b></span></li><li class="fact wide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span class="tx"><small><span class="ar" lang="ar">اللغات</span><span class="en" lang="en">Languages</span></small><b><span class="ar" lang="ar">العربية (لغة أم) · الإنجليزية (جيد)</span><span class="en" lang="en">Arabic (native), English (good)</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><span class="tx"><small><span class="ar" lang="ar">الهوايات</span><span class="en" lang="en">Hobbies</span></small><b><span class="ar" lang="ar">السفر، الرياضة، الغناء</span><span class="en" lang="en">Traveling, sports, singing</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="tx"><small><span class="ar" lang="ar">الهاتف</span><span class="en" lang="en">Phone</span></small><b><a class="ltr" href="tel:+201026281654">+20 102 628 1654</a></b></span></li><li class="fact wide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="tx"><small><span class="ar" lang="ar">البريد</span><span class="en" lang="en">Email</span></small><b><a class="ltr" href="mailto:Mo7md1234za@gmail.com">Mo7md1234za@gmail.com</a></b></span></li></ul>
+  <ul class="facts-grid"><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="tx"><small><span class="ar" lang="ar">المقر</span><span class="en" lang="en">Based in</span></small><b><span class="ar" lang="ar">أسيوط، مصر</span><span class="en" lang="en">Assiut, Egypt</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span class="tx"><small><span class="ar" lang="ar">اللغات</span><span class="en" lang="en">Languages</span></small><b><span class="ar" lang="ar">العربية (لغة أم) · الإنجليزية (جيد)</span><span class="en" lang="en">Arabic (native), English (good)</span></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="tx"><small><span class="ar" lang="ar">الهاتف</span><span class="en" lang="en">Phone</span></small><b><a class="ltr" href="tel:+201026281654">+20 102 628 1654</a></b></span></li><li class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="tx"><small><span class="ar" lang="ar">البريد</span><span class="en" lang="en">Email</span></small><b><a class="ltr" href="mailto:Mo7md1234za@gmail.com">Mo7md1234za@gmail.com</a></b></span></li></ul>
   <div class="cta">
     <a class="btn solid" href="https://wa.me/201026281654" target="_blank" rel="noopener"><span class="ar" lang="ar">راسلني على واتساب</span><span class="en" lang="en">Message me on WhatsApp</span></a>
-    <a class="btn line" href="https://www.linkedin.com/in/mohammed-alaa-a08548279" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn line" href="https://www.linkedin.com/in/mohammed-alaa-a08548279" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/></svg>LinkedIn</a>
+    <!-- ضع رابط صفحتك على فيسبوك مكان الرابط التالي -->
+    <a class="btn line" id="fbLink" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21h2.9z"/></svg>Facebook</a>
+  </div>
+  <div class="cv-dl" role="group" aria-label="تحميل السيرة الذاتية">
+    <span class="cv-dl-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="ar" lang="ar">تحميل السيرة الذاتية (PDF)</span><span class="en" lang="en">Download CV (PDF)</span></span>
+    <a class="btn line" href="assets/cv/Mohamed-Alaa-CV-AR.pdf" download="السيرة الذاتية - محمد علاء.pdf" lang="ar">عربي</a>
+    <a class="btn line" href="assets/cv/Mohamed-Alaa-CV-EN.pdf" download="CV - Mohamed Alaa.pdf" lang="en">English</a>
   </div>
 </div>
-<figure class="portrait"><img src="assets/portrait.png" width="453" height="481" alt="محمد علاء الدين جلال طه" data-alt-ar="محمد علاء الدين جلال طه" data-alt-en="Mohamed Alaa Eldin Galal Taha" fetchpriority="high"></figure>
+<figure class="portrait" id="portrait"><div class="pt-fx" aria-hidden="true"><svg class="pt-defs" aria-hidden="true" focusable="false"><defs><linearGradient id="ptg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A24B" stop-opacity="0"/><stop offset=".32" stop-color="#E8CB7C" stop-opacity=".95"/><stop offset=".68" stop-color="#C9A24B" stop-opacity=".55"/><stop offset="1" stop-color="#8d6b25" stop-opacity="0"/></linearGradient><linearGradient id="ptg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d6b25" stop-opacity="0"/><stop offset=".3" stop-color="#C9A24B" stop-opacity=".7"/><stop offset=".62" stop-color="#F3DFA0" stop-opacity=".95"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/></linearGradient><filter id="ptb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs></svg><div class="pt-l l-glow" style="--d:16"><div class="pt-glow"></div></div><div class="pt-l l-w1" style="--d:6"><svg class="pt-wave w1" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="t" d="M-80 760 C 160 700, 300 520, 470 470 S 800 330, 1080 150" stroke="url(#ptg1)"/><path class="t" d="M-80 850 C 200 800, 340 610, 520 565 S 830 440, 1080 275" stroke="url(#ptg2)"/><path class="t" d="M1080 700 C 860 660, 720 520, 540 500 S 240 420, -80 250" stroke="url(#ptg1)"/></svg></div><div class="pt-l l-w2" style="--d:12"><svg class="pt-wave w2" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="t" d="M-80 620 C 180 600, 300 430, 500 400 S 820 260, 1080 215" stroke="url(#ptg2)"/><path class="t" d="M1080 830 C 840 800, 680 650, 500 620 S 200 560, -80 470" stroke="url(#ptg1)"/><path class="g" filter="url(#ptb)" d="M-80 940 C 220 905, 420 765, 600 725 S 900 645, 1080 560" stroke="url(#ptg2)"/><path class="m" d="M-80 940 C 220 905, 420 765, 600 725 S 900 645, 1080 560" stroke="url(#ptg1)"/></svg></div><div class="pt-l l-w3" style="--d:20"><svg class="pt-wave w3" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="g" filter="url(#ptb)" d="M-80 545 C 170 525, 330 365, 520 335 S 800 215, 1080 120" stroke="url(#ptg1)"/><path class="m" d="M-80 545 C 170 525, 330 365, 520 335 S 800 215, 1080 120" stroke="url(#ptg1)"/><path class="g" filter="url(#ptb)" d="M1080 610 C 860 570, 700 440, 520 430 S 230 340, -80 185" stroke="url(#ptg2)"/><path class="m" d="M1080 610 C 860 570, 700 440, 520 430 S 230 340, -80 185" stroke="url(#ptg2)"/></svg></div><div class="pt-l l-pf" style="--d:8"><div class="pt-pl"></div></div><div class="pt-l l-pm" style="--d:16"><div class="pt-pl"></div></div><div class="pt-l l-pn" style="--d:30"><div class="pt-pl"></div></div><div class="pt-l l-rays" style="--d:10"><div class="pt-rays"><i class="pt-ray" style="--rx:4%;--ra:-17deg;--rt:23s;--rd:-4s"></i><i class="pt-ray" style="--rx:27%;--ra:-9deg;--rt:19s;--rd:-11s"></i><i class="pt-ray" style="--rx:49%;--ra:-2deg;--rt:26s;--rd:-7s"></i><i class="pt-ray" style="--rx:70%;--ra:6deg;--rt:21s;--rd:-15s"></i></div></div></div><img src="assets/portrait.png" width="453" height="481" alt="محمد علاء الدين جلال طه" data-alt-ar="محمد علاء الدين جلال طه" data-alt-en="Mohamed Alaa Eldin Galal Taha" fetchpriority="high"></figure>
 </div></section>
 <section class="panel" id="p-journalism" aria-label="الصحافة"><div class="inner">
 <h2><span class="ar" lang="ar">الصحافة</span><span class="en" lang="en">Journalism</span></h2>
@@ -676,7 +808,13 @@ html[dir=rtl] .sp{--o:100% 50%}
 </div></section>
 <section class="panel" id="p-events" aria-label="تنظيم الحفلات والافتتاحات"><div class="inner">
 <h2><span class="ar" lang="ar">تنظيم الحفلات والافتتاحات</span><span class="en" lang="en">Events &amp; Openings</span></h2>
+<button class="ev-jump" id="evJump" type="button"><span class="ar" lang="ar">شاهد فيديوهات الفعاليات</span><span class="en" lang="en">Watch event videos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
 <div class="cg-list" data-screen="events"></div>
+<div class="ev-videos" id="evVideos">
+<h3 class="ev-vt"><span class="ar" lang="ar">فيديوهات من الفعاليات</span><span class="en" lang="en">Event Videos</span></h3>
+<div class="carousel wide" id="car3" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Event videos"><div class="ctrack"></div></div>
+<div class="cnav"><button class="cbtn" id="car3L" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="cnow" aria-live="polite"><h3 id="car3t"><span class="ar" lang="ar">فيديو 1</span><span class="en" lang="en">Video 1</span></h3><span id="car3n" dir="ltr">1 / 6</span></div><button class="cbtn" id="car3R" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+</div>
 </div></section>
 <section class="panel" id="p-awards" aria-label="شهادات وتكريمات"><div class="inner">
 <h2><span class="ar" lang="ar">شهادات وتكريمات</span><span class="en" lang="en">Certificates &amp; Honors</span></h2>
@@ -689,10 +827,13 @@ html[dir=rtl] .sp{--o:100% 50%}
 <li><span class="ar" lang="ar">ورشة إنتاج الإعلان التليفزيوني</span><span class="en" lang="en">TV Advertisement Production Workshop</span><small><span class="ar" lang="ar">الجامعة الأمريكية بالقاهرة</span><span class="en" lang="en">The American University in Cairo</span></small></li>
 <li><span class="ar" lang="ar">حاضنة أعمال الشركات الصغيرة والمتوسطة – أسيوط، سبتمبر 2024</span><span class="en" lang="en">SME business incubator, Assiut – September 2024</span><small><span class="ar" lang="ar">أثر بالتعاون مع بلان إنترناشونال إيجيبت</span><span class="en" lang="en">Athar with Plan International Egypt</span></small></li>
 </ul></div>
-<div class="thumbs">
-<figure><button class="thumb" type="button" data-zoom="assets/cert-degree.jpg"><img src="assets/cert-degree.jpg" loading="lazy" alt="شهادة تخرج جامعة أسيوط" data-alt-ar="شهادة تخرج جامعة أسيوط" data-alt-en="Assiut University graduation certificate"></button><figcaption><span class="ar" lang="ar">شهادة التخرج</span><span class="en" lang="en">Graduation certificate</span></figcaption></figure>
-<figure><button class="thumb" type="button" data-zoom="assets/cert-athar.jpg"><img src="assets/cert-athar.jpg" loading="lazy" alt="شهادة المشاركة في حاضنة الأعمال" data-alt-ar="شهادة المشاركة في حاضنة الأعمال" data-alt-en="Business incubator participation certificate"></button><figcaption><span class="ar" lang="ar">شهادة حاضنة الأعمال</span><span class="en" lang="en">Incubator certificate</span></figcaption></figure>
-<figure><button class="thumb" type="button" data-zoom="assets/cert-experience.jpg"><img src="assets/cert-experience.jpg" loading="lazy" alt="شهادة خبرة من الجمعية التعاونية" data-alt-ar="شهادة خبرة من الجمعية التعاونية" data-alt-en="Reference letter from the cooperative association"></button><figcaption><span class="ar" lang="ar">شهادة خبرة</span><span class="en" lang="en">Reference letter</span></figcaption></figure>
+<div class="cert-grid" id="certGrid">
+<article class="cert-card"><button class="cert-open" type="button" data-full="assets/cert-degree.jpg"><span class="cert-img"><img src="assets/cert-degree.jpg" loading="lazy" decoding="async" alt="شهادة تخرج جامعة أسيوط" data-alt-ar="شهادة تخرج جامعة أسيوط" data-alt-en="Assiut University graduation certificate"></span><span class="cert-meta"><strong class="cert-t"><span class="ar" lang="ar">شهادة التخرج</span><span class="en" lang="en">Graduation certificate</span></strong><small class="cert-s"><span class="ar" lang="ar">ليسانس الآداب – قسم الإعلام · جامعة أسيوط</span><span class="en" lang="en">Bachelor of Arts in Media · Assiut University</span></small></span><span class="cert-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="ar" lang="ar">عرض الشهادة</span><span class="en" lang="en">View Certificate</span></span></button></article>
+<article class="cert-card"><button class="cert-open" type="button" data-full="assets/cert-athar.jpg"><span class="cert-img"><img src="assets/cert-athar.jpg" loading="lazy" decoding="async" alt="شهادة المشاركة في حاضنة الأعمال" data-alt-ar="شهادة المشاركة في حاضنة الأعمال" data-alt-en="Business incubator participation certificate"></span><span class="cert-meta"><strong class="cert-t"><span class="ar" lang="ar">شهادة حاضنة الأعمال</span><span class="en" lang="en">Incubator certificate</span></strong><small class="cert-s"><span class="ar" lang="ar">حاضنة أعمال الشركات الصغيرة والمتوسطة · أثر وبلان إنترناشونال إيجيبت</span><span class="en" lang="en">SME business incubator · Athar with Plan International Egypt</span></small></span><span class="cert-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="ar" lang="ar">عرض الشهادة</span><span class="en" lang="en">View Certificate</span></span></button></article>
+<article class="cert-card"><button class="cert-open" type="button" data-full="assets/cert-experience.jpg"><span class="cert-img"><img src="assets/cert-experience.jpg" loading="lazy" decoding="async" alt="شهادة خبرة من الجمعية التعاونية" data-alt-ar="شهادة خبرة من الجمعية التعاونية" data-alt-en="Reference letter from the cooperative association"></span><span class="cert-meta"><strong class="cert-t"><span class="ar" lang="ar">شهادة خبرة</span><span class="en" lang="en">Reference letter</span></strong><small class="cert-s"><span class="ar" lang="ar">من الجمعية التعاونية</span><span class="en" lang="en">From the cooperative association</span></small></span><span class="cert-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="ar" lang="ar">عرض الشهادة</span><span class="en" lang="en">View Certificate</span></span></button></article>
+<article class="cert-card"><button class="cert-open" type="button" data-full="assets/certs/cert-gsdc-business-analysis.jpg"><span class="cert-img"><img src="assets/certs/thumbs/cert-gsdc-business-analysis.webp" loading="lazy" decoding="async" alt="شهادة ممارس معتمد في تحليل الأعمال من GSDC" data-alt-ar="شهادة ممارس معتمد في تحليل الأعمال من GSDC" data-alt-en="GSDC Practitioner Certified in Business Analysis certificate"></span><span class="cert-meta"><strong class="cert-t"><span class="ar" lang="ar">ممارس معتمد في تحليل الأعمال (PCBA)</span><span class="en" lang="en">Practitioner Certified in Business Analysis (PCBA)</span></strong><small class="cert-s"><span class="ar" lang="ar">المجلس العالمي لتطوير المهارات (GSDC) · <bdi>01/12/2023</bdi></span><span class="en" lang="en">Global Skill Development Council (GSDC) · <bdi>01/12/2023</bdi></span></small></span><span class="cert-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="ar" lang="ar">عرض الشهادة</span><span class="en" lang="en">View Certificate</span></span></button></article>
+<article class="cert-card"><button class="cert-open" type="button" data-full="assets/certs/cert-icpd-cmp.jpg"><span class="cert-img"><img src="assets/certs/thumbs/cert-icpd-cmp.webp" loading="lazy" decoding="async" alt="شهادة محترف تسويق معتمد من ICPD" data-alt-ar="شهادة محترف تسويق معتمد من ICPD" data-alt-en="ICPD Certified Marketing Professional certificate"></span><span class="cert-meta"><strong class="cert-t"><span class="ar" lang="ar">محترف تسويق معتمد (CMP)</span><span class="en" lang="en">Certified Marketing Professional (CMP)</span></strong><small class="cert-s"><span class="ar" lang="ar">معهد التطوير المهني المستمر (ICPD) · <bdi>26/07/2024</bdi></span><span class="en" lang="en">Institute for Continuing Professional Development (ICPD) · <bdi>July 26, 2024</bdi></span></small></span><span class="cert-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="ar" lang="ar">عرض الشهادة</span><span class="en" lang="en">View Certificate</span></span></button></article>
+<article class="cert-card"><button class="cert-open" type="button" data-full="assets/certs/cert-hrci-how-to-be-hr.jpg"><span class="cert-img"><img src="assets/certs/thumbs/cert-hrci-how-to-be-hr.webp" loading="lazy" decoding="async" alt="شهادة How to be HR من HRCI" data-alt-ar="شهادة How to be HR من HRCI" data-alt-en="HRCI How to be HR certificate"></span><span class="cert-meta"><strong class="cert-t"><span class="ar" lang="ar">كورس How to be HR (3 ساعات معتمدة)</span><span class="en" lang="en">How to be HR · 3 accredited credit hours</span></strong><small class="cert-s"><span class="ar" lang="ar">معهد اعتماد الموارد البشرية (HRCI) · <bdi>01/12/2022</bdi></span><span class="en" lang="en">HR Certification Institute (HRCI) · <bdi>Dec 1, 2022</bdi></span></small></span><span class="cert-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg><span class="ar" lang="ar">عرض الشهادة</span><span class="en" lang="en">View Certificate</span></span></button></article>
 </div></div></div></section>
 <section class="panel" id="p-books" aria-label="المؤلفات (بقلمي)"><div class="inner">
 <h2><span class="ar" lang="ar">المؤلفات (بقلمي)</span><span class="en" lang="en">Publications (My Pen)</span></h2>
@@ -700,8 +841,8 @@ html[dir=rtl] .sp{--o:100% 50%}
   <div class="bk-stage" id="bkStage" tabindex="0" role="group" aria-roledescription="3D book" aria-label="نفس 404">
     <div class="bk-shadow"></div>
     <div class="bk-book" id="bkBook">
-      <div class="bk-face bk-back"><img src="assets/book/back.webp" width="900" height="1272" alt="الغلاف الخلفي لكتاب نفس 404" data-alt-ar="الغلاف الخلفي لكتاب نفس 404" data-alt-en="Back cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
-      <div class="bk-face bk-front"><img src="assets/book/front.webp" width="900" height="1272" alt="الغلاف الأمامي لكتاب نفس 404" data-alt-ar="الغلاف الأمامي لكتاب نفس 404" data-alt-en="Front cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
+      <div class="bk-face bk-back"><img src="assets/book/back.webp?v=2" width="900" height="1272" alt="الغلاف الخلفي لكتاب نفس 404" data-alt-ar="الغلاف الخلفي لكتاب نفس 404" data-alt-en="Back cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
+      <div class="bk-face bk-front"><img src="assets/book/front.webp?v=2" width="900" height="1272" alt="الغلاف الأمامي لكتاب نفس 404" data-alt-ar="الغلاف الأمامي لكتاب نفس 404" data-alt-en="Front cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
     </div>
   </div>
   <p class="bk-hint"><span class="ar" lang="ar">اسحب الكتاب لتدويره</span><span class="en" lang="en">Drag the book to rotate it</span></p>
@@ -732,6 +873,7 @@ html[dir=rtl] .sp{--o:100% 50%}
 <script type="application/json" id="gal-data">[{"id":"events-highlights","screen":"events","order":1,"title":{"ar":"لقطات من الفعاليات والافتتاحات","en":"Event & Opening Highlights"},"description":{"ar":"من كواليس الافتتاحات والفعاليات التي نظّمتها افتتاحات مصر.","en":"Behind the scenes of openings and events organized by Iftitahat Masr."},"count":8,"items":[{"name":"WhatsApp Image 2026-11-30 at 7.55.32 AM.jpeg","w":720,"h":505,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.32%20AM.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.32%20AM.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.38 AM.jpeg","w":597,"h":895,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.38 AM (1).jpeg","w":720,"h":900,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%281%29.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%281%29.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.38 AM (2).jpeg","w":1599,"h":899,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%282%29.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%282%29.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.38 AM (3).jpeg","w":1600,"h":937,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%283%29.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%283%29.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.38 AM (4).jpeg","w":720,"h":960,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%284%29.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.38%20AM%20%284%29.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.39 AM.jpeg","w":720,"h":960,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.39%20AM.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.39%20AM.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.39 AM (1).jpeg","w":720,"h":960,"full":"assets/galleries/events-highlights/WhatsApp%20Image%202026-11-30%20at%207.55.39%20AM%20%281%29.jpeg","thumb":"assets/galleries/events-highlights/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.39%20AM%20%281%29.webp"}]},{"id":"events-packages","screen":"events","order":2,"title":{"ar":"باقات وخدمات افتتاحات مصر","en":"Iftitahat Masr Services & Packages"},"description":{"ar":"خدمات التنظيم والإعلان والإنتاج التي نقدّمها.","en":"The organizing, advertising and production services we offer."},"count":16,"items":[{"name":"WhatsApp Image 2026-12-04 at 2.23.55 PM (2).jpeg","w":720,"h":941,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM%20%282%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM%20%282%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.54 PM.jpeg","w":720,"h":939,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.54%20PM.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.54%20PM.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.55 PM.jpeg","w":720,"h":943,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.55 PM (1).jpeg","w":720,"h":965,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM%20%281%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM%20%281%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.55 PM (3).jpeg","w":702,"h":936,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM%20%283%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.55%20PM%20%283%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.56 PM.jpeg","w":701,"h":950,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.56 PM (1).jpeg","w":720,"h":948,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%281%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%281%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.56 PM (2).jpeg","w":688,"h":956,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%282%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%282%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.56 PM (3).jpeg","w":701,"h":952,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%283%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%283%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.56 PM (5).jpeg","w":707,"h":963,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%285%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%285%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.57 PM.jpeg","w":698,"h":958,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.57 PM (1).jpeg","w":698,"h":855,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%281%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%281%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.57 PM (2).jpeg","w":708,"h":941,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%282%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%282%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.57 PM (3).jpeg","w":720,"h":968,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%283%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%283%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.57 PM (4).jpeg","w":720,"h":953,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%284%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.57%20PM%20%284%29.webp"},{"name":"WhatsApp Image 2026-12-04 at 2.23.56 PM (4).jpeg","w":720,"h":960,"full":"assets/galleries/events-packages/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%284%29.jpeg","thumb":"assets/galleries/events-packages/thumbs/WhatsApp%20Image%202026-12-04%20at%202.23.56%20PM%20%284%29.webp"}]},{"id":"press","screen":"press","order":1,"title":{"ar":"لقطات صحفية","en":"Press Moments"},"description":{"ar":"لقاءات وتغطيات وصور من العمل الصحفي.","en":"Meetings, coverage and moments from press work."},"count":5,"items":[{"name":"d5b6abf4-91df-432a-a453-4aeea07ba566.jfif","w":720,"h":386,"full":"assets/galleries/press/d5b6abf4-91df-432a-a453-4aeea07ba566.jpg","thumb":"assets/galleries/press/thumbs/d5b6abf4-91df-432a-a453-4aeea07ba566.webp"},{"name":"moment-2.jpg","w":720,"h":1140,"full":"assets/galleries/press/moment-2.jpg","thumb":"assets/galleries/press/thumbs/moment-2.webp"},{"name":"moment-3.jpg","w":720,"h":843,"full":"assets/galleries/press/moment-3.jpg","thumb":"assets/galleries/press/thumbs/moment-3.webp"},{"name":"moment-4.jpg","w":720,"h":462,"full":"assets/galleries/press/moment-4.jpg","thumb":"assets/galleries/press/thumbs/moment-4.webp"},{"name":"WhatsApp Image 2026-11-30 at 7.55.33 AM.jpeg","w":896,"h":1200,"full":"assets/galleries/press/WhatsApp%20Image%202026-11-30%20at%207.55.33%20AM.jpeg","thumb":"assets/galleries/press/thumbs/WhatsApp%20Image%202026-11-30%20at%207.55.33%20AM.webp"}]}]</script>
 <!--GALLERIES:END-->
 <dialog id="lb"><button id="lbclose" type="button">Close</button><img alt=""></dialog>
+<dialog id="ctl"><div class="ctl-bg"></div><div class="ctl-stage"><figure class="ctl-fig"><img id="ctlImg" alt="" draggable="false"><figcaption class="ctl-cap" id="ctlCap"></figcaption></figure></div><span class="ctl-count" id="ctlCount" dir="ltr"></span><button class="cv-b ctl-x" id="ctlX" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><button class="cv-b ctl-nav ctl-p" id="ctlL" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="cv-b ctl-nav ctl-n" id="ctlR" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></dialog>
 <script>
 (function(){
   var D={
@@ -1756,6 +1898,141 @@ mkCar({id:'car2',dir:'assets/songs/',pre:'song-',noun:'song',lab:['معرض ال
     var scr=host.getAttribute('data-screen'),n=0;
     DATA.filter(function(c){return c.screen===scr&&c.items&&c.items.length}).forEach(function(c){build(host,c,++n)});
   });
+})();
+</script>
+<script>
+/* ===== v3 additions (independent of the original scripts above) ===== */
+
+/* ---- about: floating particles + restrained mouse parallax ---- */
+(function(){
+  var fig=document.getElementById('portrait');if(!fig)return;
+  var fx=fig.querySelector('.pt-fx'),panel=document.getElementById('p-about');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var small=window.matchMedia&&matchMedia('(max-width:700px)').matches;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function sgn(){return Math.random()<.5?-1:1}
+  var spec={
+    far: {n:small?5:11, s:[10,22], o:[.22,.45], t:[26,44], d:[30,80]},
+    mid: {n:small?7:16, s:[1.6,3],  o:[.3,.7],  t:[18,32], d:[24,60]},
+    near:{n:small?3:8,  s:[4,8],    o:[.55,1],  t:[13,24], d:[40,95]}
+  };
+  Object.keys(spec).forEach(function(k){
+    var host=fx.querySelector('.l-p'+k.charAt(0)+' .pt-pl'),c=spec[k],html='',i;
+    if(!host)return;
+    for(i=0;i<c.n;i++){
+      html+='<i class="pt-p" style="--x:'+rnd(2,98).toFixed(1)+'%;--y:'+rnd(4,96).toFixed(1)+'%;--s:'+rnd(c.s[0],c.s[1]).toFixed(1)+'px;--o:'+rnd(c.o[0],c.o[1]).toFixed(2)+
+        ';--t:'+rnd(c.t[0],c.t[1]).toFixed(1)+'s;--dl:-'+rnd(0,c.t[1]).toFixed(1)+'s;--dx:'+(sgn()*rnd(c.d[0],c.d[1])).toFixed(0)+'px;--dy:'+(sgn()*rnd(c.d[0],c.d[1])).toFixed(0)+'px"></i>';
+    }
+    host.innerHTML=html;
+  });
+  /* parallax only with a real mouse; touch / reduced-motion keep the static composition */
+  if(reduce||!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var tx=0,ty=0,cx=0,cy=0,raf=0;
+  function tick(){
+    cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
+    fx.style.setProperty('--px',cx.toFixed(3));fx.style.setProperty('--py',cy.toFixed(3));
+    if(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)raf=requestAnimationFrame(tick);else raf=0;
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+  panel.addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch')return;
+    var r=panel.getBoundingClientRect();
+    tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+    ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
+    kick();
+  },{passive:true});
+  panel.addEventListener('pointerleave',function(){tx=0;ty=0;kick()});
+})();
+
+/* ---- events: video carousel (re-uses the song-production carousel) ---- */
+(function(){
+  var car=document.getElementById('car3');
+  if(car&&typeof mkCar==='function'){
+    mkCar({id:'car3',dir:'assets/events-videos/',pre:'event-',noun:'video',lab:['فيديوهات الفعاليات','Event videos'],
+      C:[[79,'فيديو 1','Video 1'],[84,'فيديو 2','Video 2'],[20,'فيديو 3','Video 3'],[44,'فيديو 4','Video 4'],[71,'فيديو 5','Video 5'],[15,'فيديو 6','Video 6']]});
+  }
+  var jump=document.getElementById('evJump'),target=document.getElementById('evVideos'),panel=document.getElementById('p-events');
+  if(jump&&target&&panel){
+    jump.addEventListener('click',function(){
+      var top=panel.scrollTop+target.getBoundingClientRect().top-panel.getBoundingClientRect().top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||80)-8;
+      panel.scrollTo({top:top,behavior:'smooth'});
+    });
+  }
+})();
+
+/* ---- certificates: lightbox with prev / next ---- */
+(function(){
+  var root=document.documentElement,grid=document.getElementById('certGrid'),dlg=document.getElementById('ctl');
+  if(!grid||!dlg||!dlg.showModal)return;
+  var cards=[].slice.call(grid.querySelectorAll('.cert-open')),N=cards.length,
+      img=document.getElementById('ctlImg'),cap=document.getElementById('ctlCap'),cnt=document.getElementById('ctlCount'),
+      bX=document.getElementById('ctlX'),bL=document.getElementById('ctlL'),bR=document.getElementById('ctlR'),
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
+      i=0,isOpen=false,from=null,tok=0,closing=0,sx=0,sy=0;
+  function rtl(){return root.dir==='rtl'}
+  function ar(){return root.lang==='ar'}
+  function pad(n){return n<10?'0'+n:''+n}
+  function labels(){
+    var a=ar(),L=a?['السابق','التالي']:['Previous certificate','Next certificate'];
+    bX.setAttribute('aria-label',a?'إغلاق':'Close');
+    bL.setAttribute('aria-label',rtl()?L[1]:L[0]);bR.setAttribute('aria-label',rtl()?L[0]:L[1]);
+    dlg.setAttribute('aria-label',a?'عارض الشهادات':'Certificate viewer');
+  }
+  function show(k){
+    i=(k+N)%N;var c=cards[i],src=c.getAttribute('data-full'),t=c.querySelector('.cert-img img'),my=++tok;
+    cnt.textContent=pad(i+1)+' / '+pad(N);
+    cap.innerHTML=c.querySelector('.cert-meta').innerHTML;
+    img.style.opacity='0';
+    var pre=new Image();
+    pre.onload=pre.onerror=function(){if(my!==tok)return;img.src=src;img.alt=t?t.alt:'';img.style.opacity='1'};
+    pre.src=src;
+    [1,-1].forEach(function(d){var n=new Image();n.src=cards[(i+d+N)%N].getAttribute('data-full')});
+  }
+  function step(d){if(isOpen)show(i+d)}
+  function open(k,btn){
+    clearTimeout(closing);from=btn;labels();show(k);
+    if(!dlg.open)dlg.showModal();
+    isOpen=true;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){dlg.classList.add('on')})});
+    try{bX.focus({preventScroll:true})}catch(_){}
+  }
+  function close(){
+    if(!isOpen)return;isOpen=false;dlg.classList.remove('on');tok++;
+    closing=setTimeout(function(){
+      if(dlg.open)dlg.close();img.removeAttribute('src');
+      try{if(from)from.focus({preventScroll:true})}catch(_){}
+    },reduce?1:300);
+  }
+  cards.forEach(function(b,k){b.addEventListener('click',function(){open(k,b)})});
+  bX.addEventListener('click',close);
+  bL.addEventListener('click',function(){step(rtl()?1:-1)});
+  bR.addEventListener('click',function(){step(rtl()?-1:1)});
+  /* click on the dark area (not on the image / caption / buttons) closes */
+  dlg.addEventListener('click',function(e){if(!e.target.closest('.ctl-fig,button'))close()});
+  dlg.addEventListener('cancel',function(e){e.preventDefault();close()});
+  window.addEventListener('keydown',function(e){
+    if(!isOpen||e.altKey||e.ctrlKey||e.metaKey)return;
+    var k=e.key,h=true;
+    if(k==='Escape')close();
+    else if(k==='ArrowLeft')step(rtl()?1:-1);
+    else if(k==='ArrowRight')step(rtl()?-1:1);
+    else if(k==='Home')show(0);
+    else if(k==='End')show(N-1);
+    else h=false;
+    if(h){e.preventDefault();e.stopPropagation()}
+  },true);
+  /* swipe on touch screens; keep the page's own swipe-between-screens out of the way */
+  dlg.addEventListener('touchstart',function(e){e.stopPropagation()},{passive:true});
+  dlg.addEventListener('touchend',function(e){e.stopPropagation()},{passive:true});
+  dlg.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});
+  dlg.addEventListener('pointerup',function(e){
+    if(e.pointerType==='mouse'||!isOpen)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)step(dx>0?(rtl()?1:-1):(rtl()?-1:1));
+  });
+  new MutationObserver(function(){labels();if(isOpen)cap.innerHTML=cards[i].querySelector('.cert-meta').innerHTML})
+    .observe(root,{attributes:true,attributeFilter:['lang','dir']});
+  labels();
 })();
 </script>
 </body>
