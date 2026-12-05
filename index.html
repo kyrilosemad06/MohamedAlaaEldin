@@ -393,18 +393,17 @@ html[dir=rtl] .sp{--o:100% 50%}
 #p-media .carousel{--ch:clamp(14rem,calc(100dvh - var(--hh,5rem) - 15rem),38rem)}
 
 /* ===== interactive 3D book (isolated: everything is prefixed .bk-) ===== */
-.bk{--bh:clamp(290px,calc(100dvh - var(--hh,5rem) - 24rem),540px);--bw:calc(var(--bh)*.7075);--bt:calc(var(--bh)*.085)}
-.bk-stage{position:relative;height:calc(var(--bh)*1.14);display:grid;place-items:center;perspective:1600px;perspective-origin:50% 36%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline-offset:4px;border-radius:18px}
-.bk-stage.drag{cursor:grabbing}
-.bk-stage::before{content:"";position:absolute;inset:4% 12%;background:radial-gradient(ellipse 55% 50% at 50% 48%,rgba(201,162,75,.16),rgba(201,162,75,.05) 55%,transparent 75%);pointer-events:none}
-.bk-shadow{position:absolute;left:50%;bottom:3%;width:calc(var(--bw)*1.15);height:calc(var(--bh)*.1);margin-left:calc(var(--bw)*-.575);background:radial-gradient(ellipse at center,rgba(0,0,0,.75),rgba(0,0,0,.35) 45%,transparent 72%);filter:blur(7px);pointer-events:none;will-change:transform,opacity}
-.bk-book{position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(17deg);will-change:transform;margin-bottom:calc(var(--bh)*.03)}
+.bk{--bh:clamp(310px,calc(100dvh - var(--hh,5rem) - 21rem),590px);--bw:calc(var(--bh)*.7075);--bt:calc(var(--bh)*.08)}
+.bk-stage{position:relative;height:calc(var(--bh)*1.18);display:grid;place-items:center;perspective:2000px;perspective-origin:50% 40%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border-radius:18px}
+.bk-stage::before{content:"";position:absolute;inset:0 4%;background:radial-gradient(ellipse 50% 46% at 50% 50%,rgba(201,162,75,.13),rgba(201,162,75,.045) 55%,transparent 76%);pointer-events:none}
+.bk-shadow{position:absolute;left:50%;bottom:4%;width:calc(var(--bw)*1.12);height:calc(var(--bh)*.085);margin-left:calc(var(--bw)*-.56);background:radial-gradient(ellipse at center,rgba(0,0,0,.8),rgba(0,0,0,.4) 45%,transparent 72%);filter:blur(8px);pointer-events:none;transition:translate .9s cubic-bezier(.22,.7,.2,1);animation:bkShadow 7s ease-in-out infinite}
+.bk-book{position:relative;width:var(--bw);height:var(--bh);transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(15deg);transition:transform .9s cubic-bezier(.22,.7,.2,1);will-change:transform}
 .bk-face,.bk-layer{position:absolute;inset:0}
 .bk-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .bk-front{transform:translateZ(calc(var(--bt)/2))}
 .bk-back{transform:rotateY(180deg) translateZ(calc(var(--bt)/2))}
 .bk-face img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}
-.bk-fx{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(assets/book/slab.png) center/100% 100% no-repeat;mask:url(assets/book/slab.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent calc(var(--gx,50%) - 24%),rgba(255,255,255,var(--ga,0)) var(--gx,50%),transparent calc(var(--gx,50%) + 24%)),rgba(0,0,0,var(--sh,0))}
+.bk-fx{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(assets/book/slab.png) center/100% 100% no-repeat;mask:url(assets/book/slab.png) center/100% 100% no-repeat;background:linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(255,255,255,.07) 1.1%,rgba(0,0,0,.12) 2.6%,transparent 5%),linear-gradient(105deg,transparent calc(var(--gx,50%) - 24%),rgba(255,255,255,var(--ga,0)) var(--gx,50%),transparent calc(var(--gx,50%) + 24%)),rgba(0,0,0,var(--sh,0))}
 .bk-layer{--pg:#ece9df;-webkit-mask:url(assets/book/slab.png) center/100% 100% no-repeat;mask:url(assets/book/slab.png) center/100% 100% no-repeat;background:linear-gradient(90deg,#0a1211 0,#13241f 5%,#0d1a17 10%,var(--pg) 10.01%,var(--pg) 100%)}
 .bk-layer:nth-child(even){--pg:#d3cfc2}
 .bk-layer:nth-child(3n){--pg:#e3dfd3}
@@ -668,6 +667,14 @@ html[dir=rtl] .sp{--o:100% 50%}
  .about-copy .cv-dl-t{flex:1 1 100%}
  .about-copy .cv-dl .btn.line{flex:1 1 0;justify-content:center}
 }
+
+/* ===== book: subtle 3/4 presentation (float + hover tilt) ===== */
+.bk-float{position:relative;width:var(--bw);height:var(--bh);margin-bottom:calc(var(--bh)*.035);transform-style:preserve-3d;animation:bkFloat 7s ease-in-out infinite;will-change:transform}
+.bk-stage::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:var(--bw);height:var(--bh);margin:calc(var(--bh)*-.5 - var(--bh)*.005) 0 0 calc(var(--bw)*-.5 + var(--bw)*.05);background:rgba(0,0,0,.7);border-radius:4px;filter:blur(26px);opacity:.7;pointer-events:none}
+.bk-stage.off .bk-float,.bk-stage.off .bk-shadow{animation-play-state:paused}
+@keyframes bkFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-6px,0)}}
+@keyframes bkShadow{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.95);opacity:.68}}
+@media(prefers-reduced-motion:reduce){.bk-float,.bk-shadow{animation:none}.bk-book,.bk-shadow{transition:none}}
 </style>
 </head>
 <body>
@@ -869,14 +876,13 @@ html[dir=rtl] .sp{--o:100% 50%}
 <section class="panel" id="p-books" aria-label="المؤلفات (بقلمي)"><div class="inner">
 <h2><span class="ar" lang="ar">المؤلفات (بقلمي)</span><span class="en" lang="en">Publications (My Pen)</span></h2>
 <div class="bk">
-  <div class="bk-stage" id="bkStage" tabindex="0" role="group" aria-roledescription="3D book" aria-label="نفس 404">
+  <div class="bk-stage" id="bkStage" role="group" aria-roledescription="3D book" aria-label="نفس 404">
     <div class="bk-shadow"></div>
-    <div class="bk-book" id="bkBook">
+    <div class="bk-float"><div class="bk-book" id="bkBook">
       <div class="bk-face bk-back"><img src="assets/book/back.webp?v=2" width="900" height="1272" alt="الغلاف الخلفي لكتاب نفس 404" data-alt-ar="الغلاف الخلفي لكتاب نفس 404" data-alt-en="Back cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
       <div class="bk-face bk-front"><img src="assets/book/front.webp?v=2" width="900" height="1272" alt="الغلاف الأمامي لكتاب نفس 404" data-alt-ar="الغلاف الأمامي لكتاب نفس 404" data-alt-en="Front cover of the book Nafs 404" draggable="false" decoding="async"><i class="bk-fx"></i></div>
-    </div>
+    </div></div>
   </div>
-  <p class="bk-hint"><span class="ar" lang="ar">اسحب الكتاب لتدويره</span><span class="en" lang="en">Drag the book to rotate it</span></p>
   <div class="bk-cta"><a class="btn solid" href="https://nafs-404.vercel.app/#home" target="_blank" rel="noopener noreferrer"><span class="ar" lang="ar">زيارة موقع الكتاب</span><span class="en" lang="en">Visit the book's website</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
 </div>
 <div class="bk-desc">
@@ -1471,9 +1477,7 @@ mkCar({id:'car2',dir:'assets/songs/',pre:'song-',noun:'song',lab:['معرض ال
   var shadow=stage.querySelector('.bk-shadow'),front=book.querySelector('.bk-front'),back=book.querySelector('.bk-back'),
       fxF=front.querySelector('.bk-fx'),fxB=back.querySelector('.bk-fx'),
       reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,
-      HOME_Y=17,HOME_X=-5,K=.42,KX=.16,RX_MIN=-24,RX_MAX=10,
-      tY=HOME_Y,tX=HOME_X,y=HOME_Y,x=HOME_X,vel=0,drag=false,pid=null,px=0,py=0,pt=0,
-      idleAt=performance.now(),last=0,raf=0,onScreen=true,t0=performance.now(),amp=1;
+      HOME_Y=15,HOME_X=-6,RY=5.5,RX=3,nx=0,ny=0,raf=0;
   /* page block: stacked silhouette layers between the two covers */
   var N=34,frag=document.createDocumentFragment(),i,L;
   for(i=0;i<N;i++){
@@ -1483,81 +1487,33 @@ mkCar({id:'car2',dir:'assets/songs/',pre:'song-',noun:'song',lab:['معرض ال
   }
   book.insertBefore(frag,front);
   function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-  function norm(a){a=a%360;if(a>180)a-=360;if(a<-180)a+=360;return a}
-  function paint(now){
-    var f=Math.sin((now-t0)/1500)*5*amp,wob=Math.sin((now-t0)/2300)*1.4*amp,
-        ry=y+wob,rad=ry*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
-    book.style.transform='translate3d(0,'+f.toFixed(2)+'px,0) rotateX('+x.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
-    var vf=Math.max(0,c),vb=Math.max(0,-c),g=50+s*70-(x-HOME_X)*1.2;
-    fxF.style.setProperty('--sh',((1-vf)*.5).toFixed(3));fxF.style.setProperty('--ga',(vf*.2).toFixed(3));fxF.style.setProperty('--gx',clamp(g,-10,110).toFixed(1)+'%');
-    fxB.style.setProperty('--sh',((1-vb)*.5).toFixed(3));fxB.style.setProperty('--ga',(vb*.2).toFixed(3));fxB.style.setProperty('--gx',clamp(100-g,-10,110).toFixed(1)+'%');
-    shadow.style.transform='scaleX('+(.55+.45*Math.abs(c)).toFixed(3)+')';
-    shadow.style.opacity=(.8-.12*Math.abs(x-HOME_X)/20).toFixed(2);
-  }
-  function tick(now){
+  function paint(){
     raf=0;
-    var dt=Math.min(64,now-(last||now));last=now;
-    if(!drag){
-      if(Math.abs(vel)>.004){tY+=vel*dt;vel*=Math.exp(-dt/380);idleAt=now}
-      else vel=0;
-      /* after the user lets go: glide back to the default three-quarter pose */
-      if(now-idleAt>1300){
-        var home=HOME_Y+360*Math.round((tY-HOME_Y)/360),k=1-Math.exp(-dt/(reduce?120:520));
-        tY+=(home-tY)*k;tX+=(HOME_X-tX)*k;
-      }
-    }
-    amp+=((drag||now-idleAt<700||reduce?0:1)-amp)*(1-Math.exp(-dt/400));
-    var sm=1-Math.exp(-dt/70);
-    y+=(tY-y)*sm;x+=(tX-x)*sm;
-    paint(now);
-    var settled=!drag&&vel===0&&Math.abs(tY-y)<.01&&Math.abs(tX-x)<.01&&Math.abs(HOME_Y+360*Math.round((tY-HOME_Y)/360)-tY)<.02&&Math.abs(HOME_X-tX)<.02;
-    if(onScreen&&!(settled&&reduce))run();else last=0;
+    var ry=HOME_Y-nx*RY,rx=HOME_X-ny*RX,c=Math.cos(ry*Math.PI/180),s=Math.sin(ry*Math.PI/180),
+        g=clamp(50+s*70-(rx-HOME_X)*1.4,-10,110),vf=Math.max(0,c);
+    book.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+    fxF.style.setProperty('--sh',((1-vf)*.4).toFixed(3));
+    fxF.style.setProperty('--ga',(vf*.09).toFixed(3));
+    fxF.style.setProperty('--gx',g.toFixed(1)+'%');
+    fxB.style.setProperty('--sh','.4');fxB.style.setProperty('--ga','0');
+    shadow.style.translate=(nx*8).toFixed(1)+'px 0';
   }
-  function run(){if(!raf)raf=requestAnimationFrame(tick)}
-  stage.addEventListener('pointerdown',function(e){
-    if(e.pointerType==='mouse'&&e.button!==0)return;
-    drag=true;pid=e.pointerId;px=e.clientX;py=e.clientY;pt=e.timeStamp;vel=0;idleAt=performance.now();
-    try{stage.setPointerCapture(pid)}catch(_){}
-    stage.classList.add('drag');
-    if(e.pointerType==='mouse')e.preventDefault();   /* no text selection / native image drag */
-    run();
-  });
+  function queue(){if(!raf)raf=requestAnimationFrame(paint)}
+  paint();
+  if(reduce)return;
+  /* gentle perspective shift while a mouse / pen hovers over the book */
   stage.addEventListener('pointermove',function(e){
-    if(!drag||e.pointerId!==pid)return;
-    var dx=e.clientX-px,dy=e.clientY-py,dt=Math.max(1,e.timeStamp-pt);
-    tY+=dx*K;
-    if(e.pointerType==='mouse')tX=clamp(tX-dy*KX,RX_MIN,RX_MAX);   /* touch keeps vertical gestures for page scrolling */
-    vel=vel*.55+(dx*K/dt)*.45;
-    px=e.clientX;py=e.clientY;pt=e.timeStamp;idleAt=performance.now();
-    run();
-  });
-  function end(e){
-    if(!drag||(e&&e.pointerId!==pid))return;
-    drag=false;stage.classList.remove('drag');
-    try{stage.releasePointerCapture(pid)}catch(_){}
-    if(e&&e.timeStamp-pt>90)vel=0;                          /* finger rested before lifting: no fling */
-    vel=clamp(vel,-1.4,1.4);idleAt=performance.now();run();
-  }
-  stage.addEventListener('pointerup',end);
-  stage.addEventListener('pointercancel',end);
-  stage.addEventListener('lostpointercapture',end);
-  stage.addEventListener('dragstart',function(e){e.preventDefault()});
-  stage.addEventListener('contextmenu',function(e){if(e.pointerType==='touch'||e.button===0)e.preventDefault()});
-  /* keyboard: arrows turn the book, Home resets (kept away from the site's panel navigation) */
-  stage.addEventListener('keydown',function(e){
-    if(e.altKey||e.ctrlKey||e.metaKey)return;
-    if(e.key==='ArrowLeft'){tY-=35;idleAt=performance.now();run()}
-    else if(e.key==='ArrowRight'){tY+=35;idleAt=performance.now();run()}
-    else if(e.key==='Home'){tY=HOME_Y+360*Math.round((tY-HOME_Y)/360);tX=HOME_X}
-    else return;
-    e.preventDefault();e.stopPropagation();
-  });
-  /* only animate while the screen is actually in view */
+    if(e.pointerType==='touch')return;
+    var r=stage.getBoundingClientRect();
+    nx=clamp(((e.clientX-r.left)/r.width-.5)*2,-1,1);
+    ny=clamp(((e.clientY-r.top)/r.height-.5)*2,-1,1);
+    queue();
+  },{passive:true});
+  stage.addEventListener('pointerleave',function(){nx=0;ny=0;queue()});
+  /* pause the float while the screen is out of view */
   if(window.IntersectionObserver){
-    new IntersectionObserver(function(en){onScreen=en[0].isIntersecting;if(onScreen){last=0;run()}}).observe(stage);
+    new IntersectionObserver(function(en){stage.classList.toggle('off',!en[0].isIntersecting)}).observe(stage);
   }
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){last=0;run()}});
-  paint(performance.now());run();
 })();
 
 /* ===== two-row horizontal collection galleries + collection viewer ===== */
